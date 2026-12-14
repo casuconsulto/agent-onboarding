@@ -1,6 +1,6 @@
 {
  "name": "agent-onboarding",
- "generated_at": "2026-12-14T08:13:12Z",
+ "generated_at": "2026-12-14T08:31:58Z",
  "source_hash": "aa133e6b54b8ed18",
  "front_door": "https://agent.casuconsulto.click/WELCOME.md",
  "manifest": "https://agent.casuconsulto.click/map.json",
@@ -11,6 +11,9 @@
   "large": "https://agent.casuconsulto.click/packs/large.md"
  },
  "search_index": "https://agent.casuconsulto.click/search-index.json",
+ "authority": "https://agent.casuconsulto.click/authority.json",
+ "audit_summary": "https://agent.casuconsulto.click/audit/summary.json",
+ "proposals": "https://agent.casuconsulto.click/proposals/index.txt",
  "projects": [
   "https://agent.casuconsulto.click/projects/agent-onboarding.md",
   "https://agent.casuconsulto.click/projects/projects-hub.md",
@@ -23,5 +26,5 @@
   "https://agent.casuconsulto.click/projects/hardchats.md",
   "https://agent.casuconsulto.click/projects/themes.md"
  ],
- "welcome_token_estimate": 2804
+ "welcome_token_estimate": 3115
 }

@@ -1,7 +1,7 @@
 {
  "manifest_version": 1,
  "status": "public view; non-public entries reduced to name/tier/reachability",
- "generated_at": "2026-12-14T08:13:12Z",
+ "generated_at": "2026-12-14T08:31:58Z",
  "verified_at": "2026-12-14T00:35:00-06:00",
  "source_hash": "aa133e6b54b8ed18",
  "entries": [
@@ -257,6 +257,132 @@
    "kind": "files",
    "tier": "operator",
    "reachability": "missing"
+  }
+ ],
+ "authority": [
+  {
+   "id": "read-public",
+   "tier": "public",
+   "description": "read the public tier: WELCOME.md, map, state snapshot, packs, knowledge, project pages, proposals index",
+   "grantors": [],
+   "grant_shape": "none; no grant, no credential",
+   "credential_type": "none",
+   "default_expiry_hours": null,
+   "agent_may_hold": true,
+   "revocation": "n/a",
+   "audit": "not logged (public surface)"
+  },
+  {
+   "id": "read-operator",
+   "tier": "operator",
+   "description": "read operator-tier working state: private operator repo, operator api surfaces",
+   "grantors": [
+    "oz",
+    "tacitus"
+   ],
+   "grant_shape": "per-agent named grant, scope = repo or api namespace",
+   "credential_type": "github fine-grained token (repo-scoped, read-only) or existing api bearer, oz-minted",
+   "default_expiry_hours": 24,
+   "agent_may_hold": true,
+   "revocation": "delete token + revoke grant record; stops future reads, cannot un-read",
+   "audit": "grant issue/revoke logged; reads via github not fully loggable (stated limit)"
+  },
+  {
+   "id": "propose",
+   "tier": "operator",
+   "description": "file proposals into the append-only inbox (public inbox needs no credential; operator inbox needs read-operator plus write via branch/pr)",
+   "grantors": [
+    "oz",
+    "tacitus"
+   ],
+   "grant_shape": "per-agent named grant, scope = inbox tier or project slug",
+   "credential_type": "github fine-grained token (contents write on proposals branch only) or none for public inbox via oz/tacitus filing verbatim",
+   "default_expiry_hours": 24,
+   "agent_may_hold": true,
+   "revocation": "delete token + revoke grant record; filed proposals stay (append-only)",
+   "audit": "every filing audit-logged with grant id; proposal itself carries asserted_by"
+  },
+  {
+   "id": "preview-deploy",
+   "tier": "operator",
+   "description": "deploy a named project to its preview channel through the deployment driver; token-observed = success",
+   "grantors": [
+    "oz",
+    "tacitus"
+   ],
+   "grant_shape": "per-agent named grant, scope = exactly one project slug (no wildcard for agents)",
+   "credential_type": "existing driver/box access held by the operator environment; no new token minted for the agent",
+   "default_expiry_hours": 24,
+   "agent_may_hold": true,
+   "revocation": "revoke grant record; driver refuses ungranted scope once enforcement is wired (advisory until then, see drill proposal)",
+   "audit": "every deploy audit-logged + driver ledger entry with requester"
+  },
+  {
+   "id": "task-write",
+   "tier": "operator",
+   "description": "create/update tasks via the tasks api / casu-mcp tasks module",
+   "grantors": [
+    "oz",
+    "tacitus"
+   ],
+   "grant_shape": "per-agent named grant, scope = tasks namespace",
+   "credential_type": "existing tasks api bearer, oz-handed out of band",
+   "default_expiry_hours": 24,
+   "agent_may_hold": true,
+   "revocation": "rotate bearer + revoke grant record",
+   "audit": "writes audit-logged with grant id; task carries provenance"
+  },
+  {
+   "id": "switch-flip",
+   "tier": "oz-only",
+   "description": "flip a project's canonical switch between preview and prod",
+   "grantors": [],
+   "grant_shape": "never granted to an agent; oz's call only. oz asking an operator to flip is the call being exercised: confirm exact scope, operator executes, audit-log it. never flip unasked, never refuse oz his own switch",
+   "credential_type": "none agent-held",
+   "default_expiry_hours": null,
+   "agent_may_hold": false,
+   "revocation": "n/a",
+   "audit": "every flip audit-logged with oz as authorizer + switch ledger entry"
+  },
+  {
+   "id": "prod-deploy",
+   "tier": "oz-approved",
+   "description": "deploy to production channel / refresh prod ingest bundle",
+   "grantors": [
+    "oz"
+   ],
+   "grant_shape": "per-incident oz approval naming project + scope; grant record issued_by oz only",
+   "credential_type": "existing driver access; no agent-held token",
+   "default_expiry_hours": 4,
+   "agent_may_hold": true,
+   "revocation": "revoke grant record; approval does not carry to the next deploy",
+   "audit": "every prod deploy audit-logged + driver ledger with why-prod"
+  },
+  {
+   "id": "dns",
+   "tier": "oz-approved",
+   "description": "create/change dns records for casuconsulto.click",
+   "grantors": [
+    "oz"
+   ],
+   "grant_shape": "per-incident oz approval naming the exact record; grant record issued_by oz only",
+   "credential_type": "registrar session held by oz/operator environment; never an agent-held registrar credential",
+   "default_expiry_hours": 4,
+   "agent_may_hold": true,
+   "revocation": "revoke grant record after the named change",
+   "audit": "every change audit-logged with before/after record counts"
+  },
+  {
+   "id": "secrets",
+   "tier": "secret-pointer",
+   "description": "raw secret values (tokens, keys, passwords)",
+   "grantors": [],
+   "grant_shape": "never agent-held raw. secret-pointer entries name existence + location + grantor only; agents use credentials through approved connection flows, grant records reference name/fingerprint only",
+   "credential_type": "none agent-held raw",
+   "default_expiry_hours": null,
+   "agent_may_hold": false,
+   "revocation": "rotate the secret",
+   "audit": "any oz-private/secret access logged (who, when, what tier, what endpoint)"
   }
  ]
 }

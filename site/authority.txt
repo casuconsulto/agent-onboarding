@@ -1,0 +1,78 @@
+authority manifest — public view (spec 9, phase 4)
+generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+grants are per-agent named, scoped, expiring, revocable,
+audit-logged. credential material is oz-minted in existing
+systems and referenced by name only. full operator detail
+lives in the private operator repo.
+
+## read-public [public]
+read the public tier: WELCOME.md, map, state snapshot, packs, knowledge, project pages, proposals index
+grantors: none · agent may hold: True · default expiry h: None
+grant shape: none; no grant, no credential
+credential: none
+revocation: n/a
+audit: not logged (public surface)
+
+## read-operator [operator]
+read operator-tier working state: private operator repo, operator api surfaces
+grantors: oz, tacitus · agent may hold: True · default expiry h: 24
+grant shape: per-agent named grant, scope = repo or api namespace
+credential: github fine-grained token (repo-scoped, read-only) or existing api bearer, oz-minted
+revocation: delete token + revoke grant record; stops future reads, cannot un-read
+audit: grant issue/revoke logged; reads via github not fully loggable (stated limit)
+
+## propose [operator]
+file proposals into the append-only inbox (public inbox needs no credential; operator inbox needs read-operator plus write via branch/pr)
+grantors: oz, tacitus · agent may hold: True · default expiry h: 24
+grant shape: per-agent named grant, scope = inbox tier or project slug
+credential: github fine-grained token (contents write on proposals branch only) or none for public inbox via oz/tacitus filing verbatim
+revocation: delete token + revoke grant record; filed proposals stay (append-only)
+audit: every filing audit-logged with grant id; proposal itself carries asserted_by
+
+## preview-deploy [operator]
+deploy a named project to its preview channel through the deployment driver; token-observed = success
+grantors: oz, tacitus · agent may hold: True · default expiry h: 24
+grant shape: per-agent named grant, scope = exactly one project slug (no wildcard for agents)
+credential: existing driver/box access held by the operator environment; no new token minted for the agent
+revocation: revoke grant record; driver refuses ungranted scope once enforcement is wired (advisory until then, see drill proposal)
+audit: every deploy audit-logged + driver ledger entry with requester
+
+## task-write [operator]
+create/update tasks via the tasks api / casu-mcp tasks module
+grantors: oz, tacitus · agent may hold: True · default expiry h: 24
+grant shape: per-agent named grant, scope = tasks namespace
+credential: existing tasks api bearer, oz-handed out of band
+revocation: rotate bearer + revoke grant record
+audit: writes audit-logged with grant id; task carries provenance
+
+## switch-flip [oz-only]
+flip a project's canonical switch between preview and prod
+grantors: none · agent may hold: False · default expiry h: None
+grant shape: never granted to an agent; oz's call only. oz asking an operator to flip is the call being exercised: confirm exact scope, operator executes, audit-log it. never flip unasked, never refuse oz his own switch
+credential: none agent-held
+revocation: n/a
+audit: every flip audit-logged with oz as authorizer + switch ledger entry
+
+## prod-deploy [oz-approved]
+deploy to production channel / refresh prod ingest bundle
+grantors: oz · agent may hold: True · default expiry h: 4
+grant shape: per-incident oz approval naming project + scope; grant record issued_by oz only
+credential: existing driver access; no agent-held token
+revocation: revoke grant record; approval does not carry to the next deploy
+audit: every prod deploy audit-logged + driver ledger with why-prod
+
+## dns [oz-approved]
+create/change dns records for casuconsulto.click
+grantors: oz · agent may hold: True · default expiry h: 4
+grant shape: per-incident oz approval naming the exact record; grant record issued_by oz only
+credential: registrar session held by oz/operator environment; never an agent-held registrar credential
+revocation: revoke grant record after the named change
+audit: every change audit-logged with before/after record counts
+
+## secrets [secret-pointer]
+raw secret values (tokens, keys, passwords)
+grantors: none · agent may hold: False · default expiry h: None
+grant shape: never agent-held raw. secret-pointer entries name existence + location + grantor only; agents use credentials through approved connection flows, grant records reference name/fingerprint only
+credential: none agent-held raw
+revocation: rotate the secret
+audit: any oz-private/secret access logged (who, when, what tier, what endpoint)

@@ -1,6 +1,6 @@
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T08:13:12Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -161,6 +161,27 @@ format:
 conflicting proposals both stay visible until adjudicated; declare
 conflicts in frontmatter. operator-tier proposals go to the private
 operator repo inbox (ask oz); oz-private material has no inbox.
+
+## acting — scoped authority, audited (full: https://agent.casuconsulto.click/authority.txt)
+
+reading is free at public tier; acting needs a grant. capabilities:
+read-public (no grant) · read-operator · propose · preview-deploy
+(scope = exactly one project) · task-write · switch-flip (oz-only,
+never agent-held) · prod-deploy + dns (oz-approved only) · secrets
+(never agent-held raw). grants are per-agent named, scoped, expiring
+(default 24h), revocable, recorded in an append-only operator log;
+credential material is oz-minted in existing systems (e.g. a github
+fine-grained token) and handed over out of band — a grant references
+it by name only, never value. no shared long-lived tokens.
+
+to request authority: tell oz capability + scope + why + how long.
+before acting, check your grant; after acting, audit-log it
+(agent, capability, action, target, result, grant id) — refusals are
+audit events too. public audit counts: https://agent.casuconsulto.click/audit/summary.json.
+never do unasked: flip a switch, deploy prod, change dns, send
+messages as oz, read oz-private, or hold a raw secret. if oz asks
+you to flip/deploy, that is his call being exercised: confirm exact
+scope back, operator executes via the driver, audit-log it.
 
 ## hard rules
 

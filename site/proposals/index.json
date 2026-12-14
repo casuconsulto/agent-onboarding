@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T08:13:12Z",
+ "generated_at": "2026-12-14T08:31:58Z",
  "note": "proposed is not canon; status derived from promotions.log",
  "proposals": [
   {
@@ -10,6 +10,17 @@
    "asserted_by": "agent:drill-substitute",
    "created": "2026-12-14",
    "file": "proposals/2026-12-14-drill-fetch-twin-txt.md",
+   "conflicts_with": [],
+   "event": null
+  },
+  {
+   "id": "drill-grant-enforcement-wiring",
+   "kind": "lesson",
+   "tier": "public",
+   "status": "proposed",
+   "asserted_by": "agent:drill-substitute",
+   "created": "2026-12-14",
+   "file": "proposals/2026-12-14-drill-grant-enforcement-wiring.md",
    "conflicts_with": [],
    "event": null
   },

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T08:13:12Z",
+ "generated_at": "2026-12-14T08:31:58Z",
  "source_hash": "aa133e6b54b8ed18",
  "note": "static search index; grep/fetch yourself, no query service (spec principle 10)",
  "entries": [
@@ -1378,6 +1378,247 @@
     "theme/palette/font",
     "themes",
     "with"
+   ]
+  },
+  {
+   "id": "capability-read-public",
+   "title": "read-public",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "index",
+    "knowledge,",
+    "map,",
+    "packs,",
+    "pages,",
+    "project",
+    "proposals",
+    "public",
+    "read",
+    "read-public",
+    "snapshot,",
+    "state",
+    "the",
+    "tier:",
+    "welcome.md,"
+   ]
+  },
+  {
+   "id": "capability-read-operator",
+   "title": "read-operator",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "api",
+    "operator",
+    "operator-tier",
+    "private",
+    "read",
+    "read-operator",
+    "repo,",
+    "state:",
+    "surfaces",
+    "working"
+   ]
+  },
+  {
+   "id": "capability-propose",
+   "title": "propose",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "(public",
+    "append-only",
+    "branch/pr)",
+    "credential;",
+    "file",
+    "inbox",
+    "into",
+    "needs",
+    "no",
+    "operator",
+    "plus",
+    "proposals",
+    "propose",
+    "read-operator",
+    "the",
+    "via",
+    "write"
+   ]
+  },
+  {
+   "id": "capability-preview-deploy",
+   "title": "preview-deploy",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "=",
+    "a",
+    "channel",
+    "deploy",
+    "deployment",
+    "driver;",
+    "its",
+    "named",
+    "preview",
+    "preview-deploy",
+    "project",
+    "success",
+    "the",
+    "through",
+    "to",
+    "token-observed"
+   ]
+  },
+  {
+   "id": "capability-task-write",
+   "title": "task-write",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "/",
+    "api",
+    "casu-mcp",
+    "create/update",
+    "module",
+    "task-write",
+    "tasks",
+    "the",
+    "via"
+   ]
+  },
+  {
+   "id": "capability-switch-flip",
+   "title": "switch-flip",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "a",
+    "and",
+    "between",
+    "canonical",
+    "flip",
+    "preview",
+    "prod",
+    "project's",
+    "switch",
+    "switch-flip"
+   ]
+  },
+  {
+   "id": "capability-prod-deploy",
+   "title": "prod-deploy",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "/",
+    "bundle",
+    "channel",
+    "deploy",
+    "ingest",
+    "prod",
+    "prod-deploy",
+    "production",
+    "refresh",
+    "to"
+   ]
+  },
+  {
+   "id": "capability-dns",
+   "title": "dns",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "casuconsulto.click",
+    "create/change",
+    "dns",
+    "for",
+    "records"
+   ]
+  },
+  {
+   "id": "capability-secrets",
+   "title": "secrets",
+   "kind": "capability",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/authority.txt",
+   "keywords": [
+    "(tokens,",
+    "keys,",
+    "passwords)",
+    "raw",
+    "secret",
+    "secrets",
+    "values"
+   ]
+  },
+  {
+   "id": "proposal-drill-fetch-twin-txt",
+   "title": "drill-fetch-twin-txt",
+   "kind": "proposal",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/proposals/2026-12-14-drill-fetch-twin-txt.md",
+   "keywords": [
+    "drill-fetch-twin-txt",
+    "lesson",
+    "proposed"
+   ]
+  },
+  {
+   "id": "proposal-drill-grant-enforcement-wiring",
+   "title": "drill-grant-enforcement-wiring",
+   "kind": "proposal",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/proposals/2026-12-14-drill-grant-enforcement-wiring.md",
+   "keywords": [
+    "drill-grant-enforcement-wiring",
+    "lesson",
+    "proposed"
+   ]
+  },
+  {
+   "id": "proposal-drill-packs-budget-a",
+   "title": "drill-packs-budget-a",
+   "kind": "proposal",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/proposals/2026-12-14-drill-packs-budget-a.md",
+   "keywords": [
+    "decision",
+    "drill-packs-budget-a",
+    "proposed"
+   ]
+  },
+  {
+   "id": "proposal-drill-packs-budget-b",
+   "title": "drill-packs-budget-b",
+   "kind": "proposal",
+   "tier": "public",
+   "reachability": "direct",
+   "url": "https://agent.casuconsulto.click/proposals/2026-12-14-drill-packs-budget-b.md",
+   "keywords": [
+    "decision",
+    "drill-packs-budget-b",
+    "proposed"
    ]
   }
  ]

@@ -1,0 +1,20 @@
+{
+ "generated_at": "2026-12-14T08:31:58Z",
+ "note": "counts only; full audit log is operator-tier",
+ "events": 9,
+ "agents": [
+  "agent:drill-substitute",
+  "tacitus"
+ ],
+ "by_capability": {
+  "propose": 3,
+  "preview-deploy": 4,
+  "switch-flip": 1,
+  "task-write": 1
+ },
+ "by_result": {
+  "ok": 6,
+  "refused": 3
+ },
+ "last_event_at": "2026-12-14T08:31:18Z"
+}
