@@ -12,7 +12,7 @@ supersedes: []
 ---
 # projects hub (projects-hub)
 
-generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:12:59Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: card grid front door for the casuconsulto.click constellation, living-background identity, theme selector
 

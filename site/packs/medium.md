@@ -1,8 +1,8 @@
-<!-- medium context pack; token estimate ~5524 -->
+<!-- medium context pack; token estimate ~5560 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:12:59Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -10,6 +10,8 @@ front door: read it and you can answer questions and work with oz
 inside the system instead of making him re-explain it. the system owns
 its knowledge; agents are replaceable participants. full spec:
 https://github.com/ozmos343/agent-onboarding/blob/master/SPEC.md
+byte-identical twin at https://agent.casuconsulto.click/WELCOME.txt for fetchers that
+reject .md urls (oz ruling 2026-12-14: twin, not rename).
 
 ## how to work with oz
 
@@ -222,7 +224,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:12:59Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -358,7 +360,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:12:59Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.

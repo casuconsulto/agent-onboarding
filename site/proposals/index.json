@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T08:44:50Z",
+ "generated_at": "2026-12-14T09:12:59Z",
  "note": "proposed is not canon; status derived from promotions.log",
  "proposals": [
   {
@@ -17,12 +17,19 @@
    "id": "drill-fetch-twin-txt",
    "kind": "lesson",
    "tier": "public",
-   "status": "proposed",
+   "status": "promoted",
    "asserted_by": "agent:drill-substitute",
    "created": "2026-12-14",
    "file": "proposals/2026-12-14-drill-fetch-twin-txt.md",
    "conflicts_with": [],
-   "event": null
+   "event": {
+    "id": "drill-fetch-twin-txt",
+    "action": "promoted",
+    "by": "tacitus",
+    "reason": "oz ruling dec 14 2026: if WELCOME.md becomes a problem rename to .txt; shipped as byte-identical WELCOME.txt twin instead of rename",
+    "at": "2026-12-14T09:12:59Z",
+    "canon": "knowledge/lessons/drill-fetch-twin-txt.md"
+   }
   },
   {
    "id": "drill-grant-enforcement-wiring",
@@ -77,6 +84,14 @@
    "reason": "oz approved enforcement wiring build 2026-12-14; canon records the decision, implementation follows in tools + driver",
    "at": "2026-12-14T08:38:16Z",
    "canon": "knowledge/lessons/drill-grant-enforcement-wiring.md"
+  },
+  {
+   "id": "drill-fetch-twin-txt",
+   "action": "promoted",
+   "by": "tacitus",
+   "reason": "oz ruling dec 14 2026: if WELCOME.md becomes a problem rename to .txt; shipped as byte-identical WELCOME.txt twin instead of rename",
+   "at": "2026-12-14T09:12:59Z",
+   "canon": "knowledge/lessons/drill-fetch-twin-txt.md"
   }
  ]
 }

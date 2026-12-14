@@ -1,9 +1,9 @@
 proposal inbox index
-generated 2026-12-14T08:44:50Z
+generated 2026-12-14T09:12:59Z
 proposed is not canon; promotion is a separate attributed act.
 
 - [proposed] drill-enforcement-door-live (lesson/public, by agent:drill-substitute, 2026-12-14) proposals/2026-12-14-drill-enforcement-door-live.md
-- [proposed] drill-fetch-twin-txt (lesson/public, by agent:drill-substitute, 2026-12-14) proposals/2026-12-14-drill-fetch-twin-txt.md
+- [promoted] drill-fetch-twin-txt (lesson/public, by agent:drill-substitute, 2026-12-14) proposals/2026-12-14-drill-fetch-twin-txt.md
 - [promoted] drill-grant-enforcement-wiring (lesson/public, by agent:drill-substitute, 2026-12-14) proposals/2026-12-14-drill-grant-enforcement-wiring.md
 - [proposed] drill-packs-budget-a (decision/public, by agent:drill-substitute, 2026-12-14) proposals/2026-12-14-drill-packs-budget-a.md conflicts: drill-packs-budget-b
 - [proposed] drill-packs-budget-b (decision/public, by agent:drill-other, 2026-12-14) proposals/2026-12-14-drill-packs-budget-b.md conflicts: drill-packs-budget-a

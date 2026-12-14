@@ -127,6 +127,8 @@ front door: read it and you can answer questions and work with oz
 inside the system instead of making him re-explain it. the system owns
 its knowledge; agents are replaceable participants. full spec:
 https://github.com/ozmos343/agent-onboarding/blob/master/SPEC.md
+byte-identical twin at {CANONICAL}/WELCOME.txt for fetchers that
+reject .md urls (oz ruling 2026-12-14: twin, not rename).
 
 ## how to work with oz
 
@@ -516,10 +518,12 @@ token-observed = success; prod flip is oz's call. see
     return {
         **files_extra,
         "WELCOME.md": welcome,
+        "WELCOME.txt": welcome,
         "welcome.json": json.dumps({
             "name": "agent-onboarding", "generated_at": generated_at,
             "source_hash": digest,
             "front_door": f"{CANONICAL}/WELCOME.md",
+            "front_door_txt": f"{CANONICAL}/WELCOME.txt",
             "manifest": f"{CANONICAL}/map.json",
             "state": f"{CANONICAL}/state/current.md",
             "packs": {"small": f"{CANONICAL}/packs/small.md",

@@ -35,6 +35,11 @@ class GenerateTest(unittest.TestCase):
             exp.read_text() if exp.exists() else "",
             "| 2026-12-14 | x | [specs/blog/blog-daily-post.md](specs/blog/blog-daily-post.md) | `~/x` |")
 
+    def test_welcome_txt_twin_byte_identical(self):
+        self.assertEqual(self.files["WELCOME.txt"],
+                         self.files["WELCOME.md"])
+        self.assertIn("WELCOME.txt", self.files["WELCOME.md"])
+
     def test_welcome_token_budget(self):
         self.assertLessEqual(generate.token_estimate(self.files["WELCOME.md"]), 4000)
 
