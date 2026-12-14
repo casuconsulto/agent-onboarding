@@ -14,12 +14,17 @@ shape, deliberately boring:
 - check() is the enforcement point other tooling calls before acting.
   it refuses: unknown capability, agent holding an oz-only capability,
   missing/expired/revoked grant, out-of-scope grant.
+- enforce() is what the acting paths actually call (propose.py, the
+  deployment driver): oz/tacitus exempt by standing authority;
+  agent:*/human:* identities need a live grant, refusals are
+  audit-logged at the door, and unreachable logs fail closed.
 - no new auth service, no shared long-lived tokens (spec principle 10,
   docs/token-issuance-design.md).
 """
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -212,3 +217,83 @@ def audit_summary(log_path, generated_at):
             "events": len(events), "agents": sorted(agents),
             "by_capability": by_cap, "by_result": by_result,
             "last_event_at": events[-1]["at"] if events else None}
+
+
+# ---- enforcement (acting paths call this, not check() directly) ----------
+
+OPERATORS = {"oz", "tacitus"}
+DEFAULT_OPERATOR_DIR = "~/workspace/agent-onboarding-operator"
+
+
+def resolve_logs(grants_log=None, audit_log=None, env=None):
+    """where the grants/audit logs live. explicit arg > env
+    (AGENT_ONBOARDING_GRANTS_LOG / AGENT_ONBOARDING_AUDIT_LOG /
+    AGENT_ONBOARDING_OPERATOR_DIR) > documented default clone path."""
+    env = os.environ if env is None else env
+    base = pathlib.Path(
+        env.get("AGENT_ONBOARDING_OPERATOR_DIR") or
+        DEFAULT_OPERATOR_DIR).expanduser()
+    grants = pathlib.Path(grants_log or
+                          env.get("AGENT_ONBOARDING_GRANTS_LOG") or
+                          base / "grants" / "grants.log").expanduser()
+    audit = pathlib.Path(audit_log or
+                         env.get("AGENT_ONBOARDING_AUDIT_LOG") or
+                         base / "audit" / "audit.log").expanduser()
+    return grants, audit
+
+
+def enforce(agent, capability, scope, action, target,
+            grants_log=None, audit_log=None, caps=None, now=None):
+    """the door. returns (ok, grant_id_or_None, reason).
+
+    oz/tacitus: exempt by standing authority, nothing logged here.
+    agent:*/human:*: live grant required; refusal audit-logged before
+    returning; grants log unreachable -> fail closed (refused), audit
+    attempted anyway and its failure named in the reason. on ok the
+    caller audit-logs the completed action (ok/failed) with the
+    returned grant id — enforce() only logs refusals, so an allowed
+    action that then fails is not recorded as ok."""
+    if agent in OPERATORS:
+        return True, None, f"{agent} exempt by standing authority"
+    grants_path, audit_path = resolve_logs(grants_log, audit_log)
+    caps = caps if caps is not None else load_authority()
+
+    def refuse(gid, why):
+        try:
+            audit_append(audit_path, agent, capability, action, target,
+                         "refused", gid, why, now=now)
+        except Exception as exc:  # audit unreachable: still refuse
+            why = f"{why}; audit append also failed: {exc}"
+        return False, gid, why
+
+    if not grants_path.is_file():
+        return refuse(None, f"grants log unreachable at {grants_path}; "
+                            "failing closed for non-operator identity")
+    try:
+        ok, gid, why = check(grants_path, caps, agent, capability,
+                             scope, now)
+    except Exception as exc:
+        return refuse(None, f"grant check errored ({exc}); failing closed")
+    if not ok:
+        return refuse(gid, why)
+    # allowed: the completed action must be audit-logged by the
+    # caller, so prove the audit log is appendable before acting.
+    try:
+        audit_path.parent.mkdir(parents=True, exist_ok=True)
+        with audit_path.open("a"):
+            pass
+    except Exception as exc:
+        return False, gid, (f"audit log unreachable at {audit_path} "
+                            f"({exc}); failing closed, action not taken")
+    return True, gid, why
+
+
+def audit_outcome(agent, capability, action, target, result,
+                  grant_id=None, detail="", audit_log=None, now=None):
+    """caller-side completion audit for an enforce()-allowed action.
+    operators are not logged (standing authority, existing ledgers)."""
+    if agent in OPERATORS:
+        return None
+    _g, audit_path = resolve_logs(audit_log=audit_log)
+    return audit_append(audit_path, agent, capability, action, target,
+                        result, grant_id, detail, now=now)
