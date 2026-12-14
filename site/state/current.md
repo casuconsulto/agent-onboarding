@@ -1,6 +1,6 @@
 # current state — public snapshot
 
-generated 2026-12-14T18:35:39Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T18:37:12Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (51 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
