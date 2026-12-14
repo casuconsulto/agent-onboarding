@@ -91,12 +91,12 @@ this builds on prior oz rulings, which this spec does not reopen:
 
 one canonical entry point oz can paste into any ai:
 
-- proposed: `https://agent.casuconsulto.click/start.txt`
+- proposed: `https://agent.casuconsulto.click/WELCOME.md`
   (name is an open oz call; slug in this spec is `agent-onboarding`.)
-- also served at `/` as html for humans, and `/start.json` as the
-  machine-readable twin. txt is canonical; the others are generated.
+- also served at `/` as html for humans, and `/welcome.json` as the
+  machine-readable twin. the markdown file is canonical; the others are generated.
 
-`start.txt` budget: <= ~4k tokens. contents, in order:
+`WELCOME.md` budget: <= ~4k tokens. contents, in order:
 
 1. what this is, one paragraph, and the generated-at stamp.
 2. who oz is (public-safe version) and how to work with him: lowercase
@@ -218,7 +218,8 @@ tiered — the 2026-12-11 operator-state ruling applied generally.
 layout sketch:
 
 ```
-start.txt                  generated front door
+WELCOME.md                 generated front door (oz ruling 2026-12-14:
+                           WELCOME.md, not start.txt)
 manifest.json              the map (canonical)
 manifest.txt               generated twin
 state/
@@ -265,7 +266,7 @@ history: the old entry stays, marked superseded, pointing forward.
 api over the files (cads/tasks-shaped service on api.casuconsulto.click,
 proposed namespace `/onboard/`):
 
-- `GET /onboard/start.txt` — front door.
+- `GET /onboard/WELCOME.md` — front door.
 - `GET /onboard/manifest.json` / `.txt`
 - `GET /onboard/state` — current-state snapshot.
 - `GET /onboard/q?q=<query>&tier=<granted>&budget=<tokens>` — ranked
@@ -408,7 +409,7 @@ tacitus-only items with what would unblock each. deliverable:
 architecture handoff, folded in.
 
 **phase 1 — front door + map (v0, read-only).** repo + manifest +
-generated `start.txt` + state snapshot generator + static serving
+generated `WELCOME.md` + state snapshot generator + static serving
 (middleware pattern, preview default, switch flip is oz's). public tier
 only, plus operator token for state/decisions. success = oz can paste
 one url into a foreign ai and it can answer "what is this system, what
