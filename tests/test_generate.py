@@ -26,7 +26,7 @@ class GenerateTest(unittest.TestCase):
         self.assertLessEqual(generate.token_estimate(self.files["WELCOME.md"]), 4000)
 
     def test_non_public_entries_reduced(self):
-        pub = json.loads(self.files["manifest.json"])
+        pub = json.loads(self.files["map.json"])
         for e in pub["entries"]:
             if e["tier"] != "public":
                 self.assertEqual(set(e), {"id", "name", "kind", "tier", "reachability"}, e)

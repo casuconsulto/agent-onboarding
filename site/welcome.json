@@ -1,9 +1,9 @@
 {
  "name": "agent-onboarding",
- "generated_at": "2026-12-14T06:45:32Z",
+ "generated_at": "2026-12-14T06:45:50Z",
  "source_hash": "3788de5af267a203",
  "front_door": "https://agent.casuconsulto.click/WELCOME.md",
- "manifest": "https://agent.casuconsulto.click/manifest.json",
+ "manifest": "https://agent.casuconsulto.click/map.json",
  "state": "https://agent.casuconsulto.click/state/current.md",
  "packs": {
   "small": "https://agent.casuconsulto.click/packs/small.md",

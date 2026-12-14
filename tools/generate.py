@@ -5,7 +5,7 @@ stdlib only. inputs:
   ../manifest.json                  full map (all tiers)
   ../content/public-state.json      curated public-safe state (judgment)
   ~/workspace/deploy-budget/registry.json   project list (optional)
-outputs into ../site/: WELCOME.md, welcome.json, manifest.json,
+outputs into ../site/: WELCOME.md, welcome.json, map.json (ingest bundles own root manifest.json),
 manifest.txt, state/current.md, packs/small.md, packs/medium.md,
 index.html.
 
@@ -237,7 +237,7 @@ the system owns its knowledge; agents are replaceable participants.</p>
 <p>point an agent at <a href="/WELCOME.md">WELCOME.md</a>. humans can read it too.</p>
 <ul>
 <li><a href="/WELCOME.md">WELCOME.md</a> — bootstrap, how to work with oz, fetch recipes</li>
-<li><a href="/manifest.txt">manifest.txt</a> / <a href="/manifest.json">manifest.json</a> — the map, tier + reachability per store</li>
+<li><a href="/manifest.txt">manifest.txt</a> / <a href="/map.json">map.json</a> — the map, tier + reachability per store</li>
 <li><a href="/state/current.md">state/current.md</a> — public current-state snapshot</li>
 <li><a href="/packs/medium.md">packs/medium.md</a> — welcome + map + state in one fetch</li>
 <li><a href="https://github.com/ozmos343/agent-onboarding">github repo</a> — spec, inventory, generator</li>
@@ -251,13 +251,13 @@ the system owns its knowledge; agents are replaceable participants.</p>
             "name": "agent-onboarding", "generated_at": generated_at,
             "source_hash": digest,
             "front_door": f"{CANONICAL}/WELCOME.md",
-            "manifest": f"{CANONICAL}/manifest.json",
+            "manifest": f"{CANONICAL}/map.json",
             "state": f"{CANONICAL}/state/current.md",
             "packs": {"small": f"{CANONICAL}/packs/small.md",
                       "medium": f"{CANONICAL}/packs/medium.md"},
             "welcome_token_estimate": token_estimate(welcome),
         }, indent=1) + "\n",
-        "manifest.json": json.dumps(manifest_pub, indent=1) + "\n",
+        "map.json": json.dumps(manifest_pub, indent=1) + "\n",
         "manifest.txt": manifest_txt,
         "state/current.md": state_md,
         "packs/small.md": welcome,
