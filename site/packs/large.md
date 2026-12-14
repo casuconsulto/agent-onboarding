@@ -1,8 +1,8 @@
-<!-- large context pack; token estimate ~9813; generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00 -->
+<!-- large context pack; token estimate ~10102; generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -123,15 +123,46 @@ no proxy layer exists or is needed (oz ruling 2026-12-14).
 - public memory export: https://agent.casuconsulto.click/exports/memory-public.md
   (rule-classified, conservative; absence is not absence of knowledge)
 
-## write back
+## write back — proposal inbox (append-only, proposed is not canon)
 
-phase 2 is read-only: there is no proposal endpoint yet (phase 3). record
-decisions, discoveries, and handoffs in your reply to oz with
-provenance (who asserted, when, evidence), and oz or tacitus will
-file them. proposed is not canon; never present your suggestion as
-an established system fact. handoff shape: project, objective,
-state + how verified, artifacts (repo@commit, urls), decisions,
-constraints, blockers, open questions, next actions.
+file decisions, discoveries, and handoffs as proposals. index of
+what is already filed: https://agent.casuconsulto.click/proposals/index.txt
+(json twin: https://agent.casuconsulto.click/proposals/index.json). status there is
+derived from an append-only promotion log; a proposal is never
+edited in place, and promotion to canon is oz's or tacitus's
+attributed act, never yours.
+
+with git access:
+  git clone https://github.com/ozmos343/agent-onboarding
+  # write proposal.md (format below), then validate + file:
+  python3 tools/propose.py --repo . --tier public --file proposal.md
+  # commit + push, or open a pr. the validator refuses self-accepted
+  # status, wrong tier, people/recovery/health material, emails,
+  # and secret-shaped content.
+without git access: give oz the formatted proposal in chat, exactly,
+and oz or tacitus files it verbatim with your asserted_by intact.
+
+format:
+  ---
+  id: stable-slug
+  kind: system | project | decision | lesson | procedure | state | handoff
+  tier: public
+  status: proposed
+  asserted_by: agent:<your-name>
+  reviewed_by: null
+  created: <iso date>
+  sources: [urls, repo@commit, dates]
+  supersedes: []
+  conflicts: []
+  ---
+  # title
+  claim, reasoning, evidence. handoffs also include objective,
+  state + how verified, artifacts, decisions, constraints,
+  blockers, open questions, next actions.
+
+conflicting proposals both stay visible until adjudicated; declare
+conflicts in frontmatter. operator-tier proposals go to the private
+operator repo inbox (ask oz); oz-private material has no inbox.
 
 ## hard rules
 
@@ -161,7 +192,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -297,7 +328,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
@@ -544,7 +575,7 @@ supersedes: []
 ---
 # agent onboarding (agent-onboarding)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: front door (WELCOME.md) + map + portable knowledge store so any agent can onboard when tacitus is unavailable
 
@@ -580,7 +611,7 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
@@ -616,7 +647,7 @@ supersedes: []
 ---
 # deploy budget + driver (deploy-budget)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 
@@ -653,7 +684,7 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
@@ -689,7 +720,7 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
@@ -725,7 +756,7 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
@@ -761,7 +792,7 @@ supersedes: []
 ---
 # la.playa player (player)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web media player for oz + collaborators catalog: queue, playlists, visualizer, suno cover art, listen stats
 
@@ -798,7 +829,7 @@ supersedes: []
 ---
 # projects hub (projects-hub)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: card grid front door for the casuconsulto.click constellation, living-background identity, theme selector
 
@@ -835,7 +866,7 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
@@ -871,7 +902,7 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:11:48Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 

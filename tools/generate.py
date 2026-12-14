@@ -79,7 +79,8 @@ def spec_links(specs_readme, slug):
 
 def render(manifest, state, projects, generated_at, registry=None,
            project_content=None, knowledge=None, public_export="",
-           specs_readme=""):
+           specs_readme="", proposals=None):
+    proposals = proposals or {"index": {"proposals": []}, "txt": "", "files": {}}
     registry = registry or {}
     project_content = project_content or []
     knowledge = knowledge or []  # list of (relpath, text)
@@ -187,15 +188,46 @@ no proxy layer exists or is needed (oz ruling 2026-12-14).
 - public memory export: {CANONICAL}/exports/memory-public.md
   (rule-classified, conservative; absence is not absence of knowledge)
 
-## write back
+## write back — proposal inbox (append-only, proposed is not canon)
 
-phase 2 is read-only: there is no proposal endpoint yet (phase 3). record
-decisions, discoveries, and handoffs in your reply to oz with
-provenance (who asserted, when, evidence), and oz or tacitus will
-file them. proposed is not canon; never present your suggestion as
-an established system fact. handoff shape: project, objective,
-state + how verified, artifacts (repo@commit, urls), decisions,
-constraints, blockers, open questions, next actions.
+file decisions, discoveries, and handoffs as proposals. index of
+what is already filed: {CANONICAL}/proposals/index.txt
+(json twin: {CANONICAL}/proposals/index.json). status there is
+derived from an append-only promotion log; a proposal is never
+edited in place, and promotion to canon is oz's or tacitus's
+attributed act, never yours.
+
+with git access:
+  git clone https://github.com/ozmos343/agent-onboarding
+  # write proposal.md (format below), then validate + file:
+  python3 tools/propose.py --repo . --tier public --file proposal.md
+  # commit + push, or open a pr. the validator refuses self-accepted
+  # status, wrong tier, people/recovery/health material, emails,
+  # and secret-shaped content.
+without git access: give oz the formatted proposal in chat, exactly,
+and oz or tacitus files it verbatim with your asserted_by intact.
+
+format:
+  ---
+  id: stable-slug
+  kind: system | project | decision | lesson | procedure | state | handoff
+  tier: public
+  status: proposed
+  asserted_by: agent:<your-name>
+  reviewed_by: null
+  created: <iso date>
+  sources: [urls, repo@commit, dates]
+  supersedes: []
+  conflicts: []
+  ---
+  # title
+  claim, reasoning, evidence. handoffs also include objective,
+  state + how verified, artifacts, decisions, constraints,
+  blockers, open questions, next actions.
+
+conflicting proposals both stay visible until adjudicated; declare
+conflicts in frontmatter. operator-tier proposals go to the private
+operator repo inbox (ask oz); oz-private material has no inbox.
 
 ## hard rules
 
@@ -290,6 +322,7 @@ the system owns its knowledge; agents are replaceable participants.</p>
 <li><a href="/knowledge/system/architecture.md">knowledge/system/</a> — system knowledge entries</li>
 <li><a href="/projects/agent-onboarding.md">projects/</a> — per-project onboarding pages</li>
 <li><a href="/exports/memory-public.md">exports/memory-public.md</a> — public-tier memory export</li>
+<li><a href="/proposals/index.txt">proposals/index.txt</a> — append-only proposal inbox; proposed is not canon</li>
 <li><a href="https://github.com/ozmos343/agent-onboarding">github repo</a> — spec, inventory, generator</li>
 </ul>
 <p class="stamp">{html.escape(stamp)}</p>
@@ -371,17 +404,28 @@ token-observed = success; prod flip is oz's call. see
     if public_export:
         large_parts.append("\n---\n\n<!-- exports/memory-public.md -->\n\n" + public_export)
     large = "".join(large_parts)
-    search_index = json.dumps({
-        "generated_at": generated_at, "source_hash": digest,
-        "note": "static search index; grep/fetch yourself, no query service (spec principle 10)",
-        "entries": index_entries,
-    }, indent=1) + "\n"
+    search_index = None  # built after proposal entries are appended
     files_extra = dict(project_pages)
     for rel, text in knowledge:
         files_extra[f"knowledge/{rel}"] = text
     if public_export:
         files_extra["exports/memory-public.md"] = public_export
-    files_extra["search-index.json"] = search_index
+    files_extra["search-index.json"] = json.dumps({
+        "generated_at": generated_at, "source_hash": digest,
+        "note": "static search index; grep/fetch yourself, no query service (spec principle 10)",
+        "entries": index_entries,
+    }, indent=1) + "\n"
+    files_extra["proposals/index.json"] = json.dumps(proposals["index"], indent=1) + "\n"
+    files_extra["proposals/index.txt"] = proposals["txt"]
+    for rel, text in proposals["files"].items():
+        files_extra[rel] = text
+    for e in proposals["index"].get("proposals", []):
+        index_entries.append({
+            "id": f"proposal-{e['id']}", "title": e["id"], "kind": "proposal",
+            "tier": "public", "reachability": "direct",
+            "url": f"{CANONICAL}/{e['file']}",
+            "keywords": sorted(set((e["id"] + " " + e["kind"] + " " + e["status"]).split())),
+        })
     files_extra["packs/large.md"] = (
         f"<!-- large context pack; token estimate ~{token_estimate(large)}; {stamp} -->\n\n" + large)
     return {
@@ -435,8 +479,15 @@ def main(argv=None):
     specs_p = pathlib.Path("~/workspace/specs/README.md").expanduser()
     specs_readme = specs_p.read_text() if specs_p.exists() else ""
     generated_at = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    sys.path.insert(0, str(ROOT / "tools"))
+    import proposal_lib as pl
+    p_index, p_txt = pl.render_index(ROOT, generated_at)
+    p_files = {f"proposals/{p.name}": p.read_text()
+               for p in sorted((ROOT / "proposals").glob("*.md"))}
+    proposals = {"index": p_index, "txt": p_txt, "files": p_files}
     files = render(manifest, state, projects, generated_at, registry,
-                   project_content, knowledge, public_export, specs_readme)
+                   project_content, knowledge, public_export, specs_readme,
+                   proposals)
     est = token_estimate(files["WELCOME.md"])
     if est > 4000:
         print(f"error: WELCOME.md token estimate {est} > 4000", file=sys.stderr)

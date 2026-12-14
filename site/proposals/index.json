@@ -1,0 +1,44 @@
+{
+ "generated_at": "2026-12-14T08:11:48Z",
+ "note": "proposed is not canon; status derived from promotions.log",
+ "proposals": [
+  {
+   "id": "drill-fetch-twin-txt",
+   "kind": "lesson",
+   "tier": "public",
+   "status": "proposed",
+   "asserted_by": "agent:drill-substitute",
+   "created": "2026-12-14",
+   "file": "proposals/2026-12-14-drill-fetch-twin-txt.md",
+   "conflicts_with": [],
+   "event": null
+  },
+  {
+   "id": "drill-packs-budget-a",
+   "kind": "decision",
+   "tier": "public",
+   "status": "proposed",
+   "asserted_by": "agent:drill-substitute",
+   "created": "2026-12-14",
+   "file": "proposals/2026-12-14-drill-packs-budget-a.md",
+   "conflicts_with": [
+    "drill-packs-budget-b"
+   ],
+   "event": null
+  },
+  {
+   "id": "drill-packs-budget-b",
+   "kind": "decision",
+   "tier": "public",
+   "status": "proposed",
+   "asserted_by": "agent:drill-other",
+   "created": "2026-12-14",
+   "file": "proposals/2026-12-14-drill-packs-budget-b.md",
+   "conflicts_with": [
+    "drill-packs-budget-a"
+   ],
+   "event": null
+  }
+ ],
+ "events": []
+}
