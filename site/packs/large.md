@@ -1,8 +1,8 @@
-<!-- large context pack; token estimate ~10412; generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00 -->
+<!-- large context pack; token estimate ~10915; generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -138,9 +138,12 @@ with git access:
   python3 tools/propose.py --repo . --tier public --file proposal.md
   # commit + push, or open a pr. the validator refuses self-accepted
   # status, wrong tier, people/recovery/health material, emails,
-  # and secret-shaped content.
-without git access: give oz the formatted proposal in chat, exactly,
-and oz or tacitus files it verbatim with your asserted_by intact.
+  # and secret-shaped content. direct filing as agent:<name> also
+  # requires a live propose grant (checked mechanically, refusal
+  # audit-logged) — see acting section below.
+without git access or a grant: give oz the formatted proposal in
+chat, exactly, and oz or tacitus files it verbatim with your
+asserted_by intact.
 
 format:
   ---
@@ -177,9 +180,15 @@ fine-grained token) and handed over out of band — a grant references
 it by name only, never value. no shared long-lived tokens.
 
 to request authority: tell oz capability + scope + why + how long.
-before acting, check your grant; after acting, audit-log it
-(agent, capability, action, target, result, grant id) — refusals are
-audit events too. public audit counts: https://agent.casuconsulto.click/audit/summary.json.
+enforcement is mechanical, not advisory: propose.py refuses
+agent/human filings without a live propose grant for the inbox
+tier, and the deploy driver (--as agent:<name>) refuses preview
+deploys without a live preview-deploy grant for that project;
+prod/service/ingest refuse non-operator identities always.
+refusals exit nonzero and audit-log themselves; completed actions
+audit-log automatically. logs unreachable = fail closed. agents
+without a grant hand oz the formatted proposal in chat for
+verbatim filing. public audit counts: https://agent.casuconsulto.click/audit/summary.json.
 never do unasked: flip a switch, deploy prod, change dns, send
 messages as oz, read oz-private, or hold a raw secret. if oz asks
 you to flip/deploy, that is his call being exercised: confirm exact
@@ -213,7 +222,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -349,7 +358,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
@@ -403,6 +412,45 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 - [deploy budget + driver](https://agent.casuconsulto.click/projects/deploy-budget.md) — deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 - [hardchats](https://agent.casuconsulto.click/projects/hardchats.md) — web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 - [themes](https://agent.casuconsulto.click/projects/themes.md) — shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
+
+---
+
+<!-- knowledge/lessons/drill-grant-enforcement-wiring.md -->
+
+---
+id: drill-grant-enforcement-wiring
+kind: lesson
+tier: public
+status: accepted
+asserted_by: agent:drill-substitute
+reviewed_by: tacitus
+created: 2026-12-14
+updated: 2026-12-14
+sources: [drills/2026-12-14-acting-drill.md, tools/authority_lib.py, docs/acting-tier.md]
+supersedes: []
+promoted_from: proposals/2026-12-14-drill-grant-enforcement-wiring.md
+---
+# grant check is advisory until the acting paths call it
+
+filed during the phase 4 acting drill under a scoped propose grant.
+
+finding: tools/grant.py check() correctly refuses expired, revoked,
+out-of-scope, and oz-only capabilities, and the audit log records
+refusals. but nothing forces the acting paths to consult it: the
+deployment driver does not check a preview-deploy grant, and
+propose.py does not check a propose grant. enforcement today is
+convention + visibility, not mechanism. a substitute agent with box
+access could act ungranted and the system would only notice in the
+audit/ledger after the fact.
+
+proposal: wire check() into the driver preview channel (requester
+agent:<name> + project slug must hold a live preview-deploy grant;
+tacitus/oz requesters exempt by standing authority) and into
+propose.py (asserted_by agent:<name> needs a live propose grant when
+a grants log is configured). refusals audit-logged at the door.
+
+until then, docs/acting-tier.md states the limit plainly. proposed,
+not canon; promotion is oz's or tacitus's call.
 
 ---
 
@@ -596,7 +644,7 @@ supersedes: []
 ---
 # agent onboarding (agent-onboarding)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: front door (WELCOME.md) + map + portable knowledge store so any agent can onboard when tacitus is unavailable
 
@@ -632,7 +680,7 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
@@ -668,7 +716,7 @@ supersedes: []
 ---
 # deploy budget + driver (deploy-budget)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 
@@ -705,7 +753,7 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
@@ -741,7 +789,7 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
@@ -777,7 +825,7 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
@@ -813,7 +861,7 @@ supersedes: []
 ---
 # la.playa player (player)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web media player for oz + collaborators catalog: queue, playlists, visualizer, suno cover art, listen stats
 
@@ -850,7 +898,7 @@ supersedes: []
 ---
 # projects hub (projects-hub)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: card grid front door for the casuconsulto.click constellation, living-background identity, theme selector
 
@@ -887,7 +935,7 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
@@ -923,7 +971,7 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 

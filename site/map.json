@@ -1,7 +1,7 @@
 {
  "manifest_version": 1,
  "status": "public view; non-public entries reduced to name/tier/reachability",
- "generated_at": "2026-12-14T08:31:58Z",
+ "generated_at": "2026-12-14T08:44:50Z",
  "verified_at": "2026-12-14T00:35:00-06:00",
  "source_hash": "aa133e6b54b8ed18",
  "entries": [
@@ -290,7 +290,7 @@
   {
    "id": "propose",
    "tier": "operator",
-   "description": "file proposals into the append-only inbox (public inbox needs no credential; operator inbox needs read-operator plus write via branch/pr)",
+   "description": "file proposals into the append-only inbox; direct tool filing as agent:<name>/human:<name> requires a live propose grant for the inbox tier (propose.py checks mechanically, refusals audit-logged); agents without a grant hand oz the formatted proposal in chat for verbatim filing; operator inbox needs read-operator plus write via branch/pr",
    "grantors": [
     "oz",
     "tacitus"
@@ -300,7 +300,7 @@
    "default_expiry_hours": 24,
    "agent_may_hold": true,
    "revocation": "delete token + revoke grant record; filed proposals stay (append-only)",
-   "audit": "every filing audit-logged with grant id; proposal itself carries asserted_by"
+   "audit": "every filing/refusal audit-logged automatically by propose.py with grant id; proposal itself carries asserted_by"
   },
   {
    "id": "preview-deploy",
@@ -314,8 +314,8 @@
    "credential_type": "existing driver/box access held by the operator environment; no new token minted for the agent",
    "default_expiry_hours": 24,
    "agent_may_hold": true,
-   "revocation": "revoke grant record; driver refuses ungranted scope once enforcement is wired (advisory until then, see drill proposal)",
-   "audit": "every deploy audit-logged + driver ledger entry with requester"
+   "revocation": "revoke grant record; driver --as agent:<name> checks the grant mechanically before deploying and refuses (exit 8, audit-logged) when missing/expired/revoked/out-of-scope; prod/service channels refuse non-operators always",
+   "audit": "every deploy audit-logged automatically by the driver (ok/refused/failed) + driver ledger entry with requester"
   },
   {
    "id": "task-write",

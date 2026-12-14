@@ -1,20 +1,21 @@
 {
- "generated_at": "2026-12-14T08:31:58Z",
+ "generated_at": "2026-12-14T08:44:50Z",
  "note": "counts only; full audit log is operator-tier",
- "events": 9,
+ "events": 15,
  "agents": [
   "agent:drill-substitute",
   "tacitus"
  ],
  "by_capability": {
-  "propose": 3,
-  "preview-deploy": 4,
+  "propose": 6,
+  "preview-deploy": 6,
   "switch-flip": 1,
-  "task-write": 1
+  "task-write": 1,
+  "prod-deploy": 1
  },
  "by_result": {
-  "ok": 6,
-  "refused": 3
+  "ok": 8,
+  "refused": 7
  },
- "last_event_at": "2026-12-14T08:31:18Z"
+ "last_event_at": "2026-12-14T08:44:04Z"
 }

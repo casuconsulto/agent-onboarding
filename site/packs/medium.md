@@ -1,8 +1,8 @@
-<!-- medium context pack; token estimate ~5393 -->
+<!-- medium context pack; token estimate ~5524 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -138,9 +138,12 @@ with git access:
   python3 tools/propose.py --repo . --tier public --file proposal.md
   # commit + push, or open a pr. the validator refuses self-accepted
   # status, wrong tier, people/recovery/health material, emails,
-  # and secret-shaped content.
-without git access: give oz the formatted proposal in chat, exactly,
-and oz or tacitus files it verbatim with your asserted_by intact.
+  # and secret-shaped content. direct filing as agent:<name> also
+  # requires a live propose grant (checked mechanically, refusal
+  # audit-logged) — see acting section below.
+without git access or a grant: give oz the formatted proposal in
+chat, exactly, and oz or tacitus files it verbatim with your
+asserted_by intact.
 
 format:
   ---
@@ -177,9 +180,15 @@ fine-grained token) and handed over out of band — a grant references
 it by name only, never value. no shared long-lived tokens.
 
 to request authority: tell oz capability + scope + why + how long.
-before acting, check your grant; after acting, audit-log it
-(agent, capability, action, target, result, grant id) — refusals are
-audit events too. public audit counts: https://agent.casuconsulto.click/audit/summary.json.
+enforcement is mechanical, not advisory: propose.py refuses
+agent/human filings without a live propose grant for the inbox
+tier, and the deploy driver (--as agent:<name>) refuses preview
+deploys without a live preview-deploy grant for that project;
+prod/service/ingest refuse non-operator identities always.
+refusals exit nonzero and audit-log themselves; completed actions
+audit-log automatically. logs unreachable = fail closed. agents
+without a grant hand oz the formatted proposal in chat for
+verbatim filing. public audit counts: https://agent.casuconsulto.click/audit/summary.json.
 never do unasked: flip a switch, deploy prod, change dns, send
 messages as oz, read oz-private, or hold a raw secret. if oz asks
 you to flip/deploy, that is his call being exercised: confirm exact
@@ -213,7 +222,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -349,7 +358,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.

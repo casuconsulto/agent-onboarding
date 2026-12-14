@@ -1,5 +1,5 @@
 authority manifest — public view (spec 9, phase 4)
-generated 2026-12-14T08:31:58Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T08:44:50Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 grants are per-agent named, scoped, expiring, revocable,
 audit-logged. credential material is oz-minted in existing
 systems and referenced by name only. full operator detail
@@ -22,20 +22,20 @@ revocation: delete token + revoke grant record; stops future reads, cannot un-re
 audit: grant issue/revoke logged; reads via github not fully loggable (stated limit)
 
 ## propose [operator]
-file proposals into the append-only inbox (public inbox needs no credential; operator inbox needs read-operator plus write via branch/pr)
+file proposals into the append-only inbox; direct tool filing as agent:<name>/human:<name> requires a live propose grant for the inbox tier (propose.py checks mechanically, refusals audit-logged); agents without a grant hand oz the formatted proposal in chat for verbatim filing; operator inbox needs read-operator plus write via branch/pr
 grantors: oz, tacitus · agent may hold: True · default expiry h: 24
 grant shape: per-agent named grant, scope = inbox tier or project slug
 credential: github fine-grained token (contents write on proposals branch only) or none for public inbox via oz/tacitus filing verbatim
 revocation: delete token + revoke grant record; filed proposals stay (append-only)
-audit: every filing audit-logged with grant id; proposal itself carries asserted_by
+audit: every filing/refusal audit-logged automatically by propose.py with grant id; proposal itself carries asserted_by
 
 ## preview-deploy [operator]
 deploy a named project to its preview channel through the deployment driver; token-observed = success
 grantors: oz, tacitus · agent may hold: True · default expiry h: 24
 grant shape: per-agent named grant, scope = exactly one project slug (no wildcard for agents)
 credential: existing driver/box access held by the operator environment; no new token minted for the agent
-revocation: revoke grant record; driver refuses ungranted scope once enforcement is wired (advisory until then, see drill proposal)
-audit: every deploy audit-logged + driver ledger entry with requester
+revocation: revoke grant record; driver --as agent:<name> checks the grant mechanically before deploying and refuses (exit 8, audit-logged) when missing/expired/revoked/out-of-scope; prod/service channels refuse non-operators always
+audit: every deploy audit-logged automatically by the driver (ok/refused/failed) + driver ledger entry with requester
 
 ## task-write [operator]
 create/update tasks via the tasks api / casu-mcp tasks module

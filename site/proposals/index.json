@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-14T08:31:58Z",
+ "generated_at": "2026-12-14T08:44:50Z",
  "note": "proposed is not canon; status derived from promotions.log",
  "proposals": [
+  {
+   "id": "drill-enforcement-door-live",
+   "kind": "lesson",
+   "tier": "public",
+   "status": "proposed",
+   "asserted_by": "agent:drill-substitute",
+   "created": "2026-12-14",
+   "file": "proposals/2026-12-14-drill-enforcement-door-live.md",
+   "conflicts_with": [],
+   "event": null
+  },
   {
    "id": "drill-fetch-twin-txt",
    "kind": "lesson",
@@ -17,12 +28,19 @@
    "id": "drill-grant-enforcement-wiring",
    "kind": "lesson",
    "tier": "public",
-   "status": "proposed",
+   "status": "promoted",
    "asserted_by": "agent:drill-substitute",
    "created": "2026-12-14",
    "file": "proposals/2026-12-14-drill-grant-enforcement-wiring.md",
    "conflicts_with": [],
-   "event": null
+   "event": {
+    "id": "drill-grant-enforcement-wiring",
+    "action": "promoted",
+    "by": "tacitus",
+    "reason": "oz approved enforcement wiring build 2026-12-14; canon records the decision, implementation follows in tools + driver",
+    "at": "2026-12-14T08:38:16Z",
+    "canon": "knowledge/lessons/drill-grant-enforcement-wiring.md"
+   }
   },
   {
    "id": "drill-packs-budget-a",
@@ -51,5 +69,14 @@
    "event": null
   }
  ],
- "events": []
+ "events": [
+  {
+   "id": "drill-grant-enforcement-wiring",
+   "action": "promoted",
+   "by": "tacitus",
+   "reason": "oz approved enforcement wiring build 2026-12-14; canon records the decision, implementation follows in tools + driver",
+   "at": "2026-12-14T08:38:16Z",
+   "canon": "knowledge/lessons/drill-grant-enforcement-wiring.md"
+  }
+ ]
 }
