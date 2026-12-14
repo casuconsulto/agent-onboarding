@@ -1,13 +1,27 @@
 {
  "name": "agent-onboarding",
- "generated_at": "2026-12-14T07:00:47Z",
- "source_hash": "7fa0ace237e27971",
+ "generated_at": "2026-12-14T07:32:46Z",
+ "source_hash": "aa133e6b54b8ed18",
  "front_door": "https://agent.casuconsulto.click/WELCOME.md",
  "manifest": "https://agent.casuconsulto.click/map.json",
  "state": "https://agent.casuconsulto.click/state/current.md",
  "packs": {
   "small": "https://agent.casuconsulto.click/packs/small.md",
-  "medium": "https://agent.casuconsulto.click/packs/medium.md"
+  "medium": "https://agent.casuconsulto.click/packs/medium.md",
+  "large": "https://agent.casuconsulto.click/packs/large.md"
  },
- "welcome_token_estimate": 2319
+ "search_index": "https://agent.casuconsulto.click/search-index.json",
+ "projects": [
+  "https://agent.casuconsulto.click/projects/agent-onboarding.md",
+  "https://agent.casuconsulto.click/projects/projects-hub.md",
+  "https://agent.casuconsulto.click/projects/docs.md",
+  "https://agent.casuconsulto.click/projects/blog.md",
+  "https://agent.casuconsulto.click/projects/player.md",
+  "https://agent.casuconsulto.click/projects/gigglebitch.md",
+  "https://agent.casuconsulto.click/projects/renoise-tracker.md",
+  "https://agent.casuconsulto.click/projects/deploy-budget.md",
+  "https://agent.casuconsulto.click/projects/hardchats.md",
+  "https://agent.casuconsulto.click/projects/themes.md"
+ ],
+ "welcome_token_estimate": 2516
 }

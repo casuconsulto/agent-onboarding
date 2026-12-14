@@ -19,8 +19,17 @@ class GenerateTest(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest = generate.load(ROOT / "manifest.json")
         cls.state = generate.load(ROOT / "content" / "public-state.json")
-        cls.files = generate.render(cls.manifest, cls.state,
-                                    ["blog", "rng"], "2026-12-14T00:00:00Z")
+        cls.projects = generate.load(ROOT / "content" / "projects.json")["projects"]
+        knowledge = [(str(p.relative_to(ROOT / "knowledge")), p.read_text())
+                     for p in sorted((ROOT / "knowledge").rglob("*.md"))]
+        exp = ROOT / "exports" / "memory-public.md"
+        cls.files = generate.render(
+            cls.manifest, cls.state, ["blog", "rng"], "2026-12-14T00:00:00Z",
+            {"blog": {"canonical_host": "blog.casuconsulto.click",
+                      "preview_host": "blog.preview.casuconsulto.click"}},
+            cls.projects, knowledge,
+            exp.read_text() if exp.exists() else "",
+            "| 2026-12-14 | x | [specs/blog/blog-daily-post.md](specs/blog/blog-daily-post.md) | `~/x` |")
 
     def test_welcome_token_budget(self):
         self.assertLessEqual(generate.token_estimate(self.files["WELCOME.md"]), 4000)
@@ -51,6 +60,54 @@ class GenerateTest(unittest.TestCase):
     def test_no_external_fonts(self):
         self.assertNotIn("fonts.googleapis", self.files["index.html"])
         self.assertNotIn("http://", self.files["index.html"])
+
+
+
+class Phase2Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        GenerateTest.setUpClass()
+        cls.files = GenerateTest.files
+
+    def test_packs_exist_with_token_estimates(self):
+        for size in ("small", "medium", "large"):
+            text = self.files[f"packs/{size}.md"]
+            self.assertIn("token estimate ~", text[:200], size)
+        self.assertLess(len(self.files["packs/small.md"]),
+                        len(self.files["packs/medium.md"]))
+        self.assertLess(len(self.files["packs/medium.md"]),
+                        len(self.files["packs/large.md"]))
+
+    def test_search_index_public_urls_only(self):
+        idx = json.loads(self.files["search-index.json"])
+        self.assertGreater(len(idx["entries"]), 30)
+        for e in idx["entries"]:
+            if e["tier"] != "public":
+                self.assertIsNone(e["url"], e)
+
+    def test_project_pages(self):
+        pages = [k for k in self.files if k.startswith("projects/")]
+        self.assertEqual(len(pages), 10)
+        for rel in pages:
+            self.assertIn("kind: project", self.files[rel])
+            self.assertIn("verify live:", self.files[rel])
+
+    def test_knowledge_frontmatter(self):
+        pages = [k for k in self.files if k.startswith("knowledge/")]
+        self.assertGreaterEqual(len(pages), 6)
+        for rel in pages:
+            meta = generate.parse_frontmatter(self.files[rel])
+            for k in ("id", "kind", "tier", "status", "asserted_by",
+                      "created", "updated", "sources"):
+                self.assertIn(k, meta, f"{rel} missing {k}")
+            self.assertEqual(meta["tier"], "public", rel)
+
+    def test_welcome_points_at_phase2(self):
+        w = self.files["WELCOME.md"]
+        for needle in ("search-index.json", "packs/large.md",
+                       "knowledge/system/", "projects/<slug>.md",
+                       "exports/memory-public.md"):
+            self.assertIn(needle, w)
 
 
 if __name__ == "__main__":

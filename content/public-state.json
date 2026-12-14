@@ -1,6 +1,6 @@
 {
  "active_fronts": [
-  "agent-onboarding phase 1: public front door (WELCOME.md) + map + state snapshot, static-first; operator tier in a private repo (oz ruling 2026-12-14)",
+  "agent-onboarding phase 2: knowledge store + search index + packs + tiered memory export, static-first; operator tier in a private repo (oz ruling 2026-12-14)",
   "casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern",
   "blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod"
  ],
@@ -9,6 +9,11 @@
   "operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly"
  ],
  "decisions": [
+  {
+   "by": "oz",
+   "date": "2026-12-14",
+   "decision": "phase 2 go: store + query as static index/packs, tiered memory export with denylist gate"
+  },
   {
    "by": "oz",
    "date": "2026-12-14",

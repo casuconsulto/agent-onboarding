@@ -52,7 +52,37 @@ def fetch_recipe(e):
             f"relay that to oz, do not guess credentials.")
 
 
-def render(manifest, state, projects, generated_at):
+def parse_frontmatter(text):
+    meta = {}
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end > 0:
+            for line in text[3:end].splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+    return meta
+
+
+def spec_links(specs_readme, slug):
+    """rows from specs history index whose link path mentions the slug."""
+    out = []
+    if not specs_readme:
+        return out
+    for line in specs_readme.splitlines():
+        if line.startswith("| 20") and f"specs/{slug}/" in line:
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) >= 3:
+                out.append((cells[0], cells[1], cells[2]))
+    return out
+
+
+def render(manifest, state, projects, generated_at, registry=None,
+           project_content=None, knowledge=None, public_export="",
+           specs_readme=""):
+    registry = registry or {}
+    project_content = project_content or []
+    knowledge = knowledge or []  # list of (relpath, text)
     entries = manifest["entries"]
     pub = [public_entry(e) for e in entries]
     digest = hashlib.sha256(json.dumps(
@@ -145,11 +175,21 @@ no proxy layer exists or is needed (oz ruling 2026-12-14).
 - project specs: `git clone https://github.com/ozmos343/specs`
 - any repo: `git clone https://github.com/ozmos343/<name>`
 - context packs: {CANONICAL}/packs/small.md (this file) ·
-  {CANONICAL}/packs/medium.md (welcome + map + state)
+  {CANONICAL}/packs/medium.md (welcome + map + state + project index) ·
+  {CANONICAL}/packs/large.md (+ system knowledge + project pages +
+  public memory export). each pack states its token estimate.
+- search index: {CANONICAL}/search-index.json — every public entry
+  with id/title/kind/url/keywords; grep it yourself, no query service.
+- knowledge entries: {CANONICAL}/knowledge/system/ (architecture,
+  tiers, deploy pattern, provenance, maintenance, fetch recipes)
+- per-project onboarding: {CANONICAL}/projects/<slug>.md for top
+  projects; full project list is in the map/state.
+- public memory export: {CANONICAL}/exports/memory-public.md
+  (rule-classified, conservative; absence is not absence of knowledge)
 
 ## write back
 
-phase 1 is read-only: there is no proposal endpoint yet. record
+phase 2 is read-only: there is no proposal endpoint yet (phase 3). record
 decisions, discoveries, and handoffs in your reply to oz with
 provenance (who asserted, when, evidence), and oz or tacitus will
 file them. proposed is not canon; never present your suggestion as
@@ -231,7 +271,6 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
                 lines.append(f"{k}: {e[k]}")
         lines.append("")
     manifest_txt = "\n".join(lines)
-    medium = welcome + "\n---\n\n" + manifest_txt + "\n---\n\n" + state_md
     index = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -246,13 +285,107 @@ the system owns its knowledge; agents are replaceable participants.</p>
 <li><a href="/WELCOME.md">WELCOME.md</a> — bootstrap, how to work with oz, fetch recipes</li>
 <li><a href="/manifest.txt">manifest.txt</a> / <a href="/map.json">map.json</a> — the map, tier + reachability per store</li>
 <li><a href="/state/current.md">state/current.md</a> — public current-state snapshot</li>
-<li><a href="/packs/medium.md">packs/medium.md</a> — welcome + map + state in one fetch</li>
+<li><a href="/packs/medium.md">packs/medium.md</a> / <a href="/packs/large.md">packs/large.md</a> — context packs by token budget</li>
+<li><a href="/search-index.json">search-index.json</a> — static index, grep it yourself</li>
+<li><a href="/knowledge/system/architecture.md">knowledge/system/</a> — system knowledge entries</li>
+<li><a href="/projects/agent-onboarding.md">projects/</a> — per-project onboarding pages</li>
+<li><a href="/exports/memory-public.md">exports/memory-public.md</a> — public-tier memory export</li>
 <li><a href="https://github.com/ozmos343/agent-onboarding">github repo</a> — spec, inventory, generator</li>
 </ul>
 <p class="stamp">{html.escape(stamp)}</p>
 </body></html>
 """
+    project_pages = {}
+    index_entries = []
+    for e in pub:
+        index_entries.append({
+            "id": e["id"], "title": e["name"], "kind": e["kind"],
+            "tier": e["tier"], "reachability": e["reachability"],
+            "url": e.get("location") if e["tier"] == "public" else None,
+            "keywords": sorted(set((e["name"] + " " + e.get("contains", "")).lower().split())),
+        })
+    for rel, text in knowledge:
+        meta = parse_frontmatter(text)
+        index_entries.append({
+            "id": meta.get("id", rel), "title": rel, "kind": meta.get("kind", "system"),
+            "tier": meta.get("tier", "public"), "reachability": "direct",
+            "url": f"{CANONICAL}/knowledge/{rel}",
+            "keywords": sorted(set(text.lower().split()))[:200],
+        })
+    proj_index_lines = []
+    for pc in project_content:
+        slug = pc["slug"]
+        reg = registry.get(slug, {})
+        canon = reg.get("canonical_host")
+        prev = reg.get("preview_host")
+        specs = spec_links(specs_readme, slug)
+        spec_md = "\n".join(f"- {d}: {t} — {link}" for d, t, link in specs) or \
+            "- no spec indexed under this slug; check https://github.com/ozmos343/specs"
+        page = f"""---
+id: project-{slug}
+kind: project
+tier: public
+status: accepted
+asserted_by: tacitus
+reviewed_by: null
+created: 2026-12-14
+updated: 2026-12-14
+sources: [deploy-budget registry, specs history index, content/projects.json]
+supersedes: []
+---
+# {pc['name']} ({slug})
+
+{stamp}
+
+what: {pc['what']}
+
+repo: {pc['repo']}
+canonical: {('https://' + canon + '/') if canon else 'none registered'}
+preview: {('https://' + prev + '/') if prev else 'none registered'}
+
+state: {pc['state']}
+
+specs:
+{spec_md}
+
+verify live: `{pc['verify']}`
+conventions: born-preview switch pattern; deploys via driver only,
+token-observed = success; prod flip is oz's call. see
+{CANONICAL}/knowledge/system/deploy-switch-pattern.md
+"""
+        project_pages[f"projects/{slug}.md"] = page
+        proj_index_lines.append(f"- [{pc['name']}]({CANONICAL}/projects/{slug}.md) — {pc['what']}")
+        index_entries.append({
+            "id": f"project-{slug}", "title": pc["name"], "kind": "project",
+            "tier": "public", "reachability": "direct",
+            "url": f"{CANONICAL}/projects/{slug}.md",
+            "keywords": sorted(set((pc["name"] + " " + pc["what"]).lower().split())),
+        })
+    medium = welcome + "\n---\n\n" + manifest_txt + "\n---\n\n" + state_md + \
+        "\n---\n\n# top projects\n\n" + "\n".join(proj_index_lines) + "\n"
+    large_parts = [medium]
+    for rel, text in knowledge:
+        large_parts.append(f"\n---\n\n<!-- knowledge/{rel} -->\n\n" + text)
+    for rel in sorted(project_pages):
+        large_parts.append(f"\n---\n\n<!-- {rel} -->\n\n" + project_pages[rel])
+    if public_export:
+        large_parts.append("\n---\n\n<!-- exports/memory-public.md -->\n\n" + public_export)
+    large = "".join(large_parts)
+    search_index = json.dumps({
+        "generated_at": generated_at, "source_hash": digest,
+        "note": "static search index; grep/fetch yourself, no query service (spec principle 10)",
+        "entries": index_entries,
+    }, indent=1) + "\n"
+    files_extra = dict(project_pages)
+    for rel, text in knowledge:
+        files_extra[f"knowledge/{rel}"] = text
+    if public_export:
+        files_extra["exports/memory-public.md"] = public_export
+    files_extra["search-index.json"] = search_index
+    files_extra["packs/large.md"] = (
+        f"<!-- large context pack; token estimate ~{token_estimate(large)}; {stamp} -->\n\n" + large)
     return {
+        **files_extra,
         "WELCOME.md": welcome,
         "welcome.json": json.dumps({
             "name": "agent-onboarding", "generated_at": generated_at,
@@ -261,14 +394,17 @@ the system owns its knowledge; agents are replaceable participants.</p>
             "manifest": f"{CANONICAL}/map.json",
             "state": f"{CANONICAL}/state/current.md",
             "packs": {"small": f"{CANONICAL}/packs/small.md",
-                      "medium": f"{CANONICAL}/packs/medium.md"},
+                      "medium": f"{CANONICAL}/packs/medium.md",
+                      "large": f"{CANONICAL}/packs/large.md"},
+            "search_index": f"{CANONICAL}/search-index.json",
+            "projects": [f"{CANONICAL}/projects/{pc['slug']}.md" for pc in project_content],
             "welcome_token_estimate": token_estimate(welcome),
         }, indent=1) + "\n",
         "map.json": json.dumps(manifest_pub, indent=1) + "\n",
         "manifest.txt": manifest_txt,
         "state/current.md": state_md,
-        "packs/small.md": welcome,
-        "packs/medium.md": medium,
+        "packs/small.md": f"<!-- small context pack; token estimate ~{token_estimate(welcome)} -->\n\n" + welcome,
+        "packs/medium.md": f"<!-- medium context pack; token estimate ~{token_estimate(medium)} -->\n\n" + medium,
         "index.html": index,
     }
 
@@ -281,13 +417,26 @@ def main(argv=None):
     args = ap.parse_args(argv)
     manifest = load(ROOT / "manifest.json")
     state = load(ROOT / "content" / "public-state.json")
+    registry = {}
     try:
-        projects = list(load(args.registry)["projects"].keys())
+        registry = load(args.registry)["projects"]
+        projects = list(registry.keys())
     except Exception as exc:  # registry optional; absence is stated, not fatal
         print(f"warning: registry not read ({exc})", file=sys.stderr)
         projects = []
+    project_content = load(ROOT / "content" / "projects.json")["projects"]
+    knowledge = []
+    kdir = ROOT / "knowledge"
+    if kdir.exists():
+        for p in sorted(kdir.rglob("*.md")):
+            knowledge.append((str(p.relative_to(kdir)), p.read_text()))
+    exp = ROOT / "exports" / "memory-public.md"
+    public_export = exp.read_text() if exp.exists() else ""
+    specs_p = pathlib.Path("~/workspace/specs/README.md").expanduser()
+    specs_readme = specs_p.read_text() if specs_p.exists() else ""
     generated_at = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    files = render(manifest, state, projects, generated_at)
+    files = render(manifest, state, projects, generated_at, registry,
+                   project_content, knowledge, public_export, specs_readme)
     est = token_estimate(files["WELCOME.md"])
     if est > 4000:
         print(f"error: WELCOME.md token estimate {est} > 4000", file=sys.stderr)

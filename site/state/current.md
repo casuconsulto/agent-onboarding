@@ -1,13 +1,13 @@
 # current state — public snapshot
 
-generated 2026-12-14T07:00:47Z · source-hash 7fa0ace237e27971 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T07:32:46Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## active fronts
 
-- agent-onboarding phase 1: public front door (WELCOME.md) + map + state snapshot, static-first; operator tier in a private repo (oz ruling 2026-12-14)
+- agent-onboarding phase 2: knowledge store + search index + packs + tiered memory export, static-first; operator tier in a private repo (oz ruling 2026-12-14)
 - casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern
 - blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod
 
@@ -18,11 +18,11 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## decisions (provenance-labeled)
 
+- 2026-12-14 (oz): phase 2 go: store + query as static index/packs, tiered memory export with denylist gate
 - 2026-12-14 (oz): front door is WELCOME.md, not start.txt
 - 2026-12-14 (oz): static-first: instructions/fetch recipes over proxying; no new api service in phase 1
 - 2026-12-14 (oz): operator tier in a private repo; public repo holds schema + public tier + map only
 - 2026-12-13 (oz): new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call
-- 2026-12-11 (oz): minimize tacitus entanglement; operator role documented for any sufficiently capable agent
 
 ## owed verifications
 

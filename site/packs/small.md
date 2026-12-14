@@ -1,6 +1,8 @@
+<!-- small context pack; token estimate ~2516 -->
+
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T07:00:47Z · source-hash 7fa0ace237e27971 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T07:32:46Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -79,7 +81,7 @@ values never in this system. reachability is stated per entry;
 ## current state (full: https://agent.casuconsulto.click/state/current.md)
 
 active fronts:
-- agent-onboarding phase 1: public front door (WELCOME.md) + map + state snapshot, static-first; operator tier in a private repo (oz ruling 2026-12-14)
+- agent-onboarding phase 2: knowledge store + search index + packs + tiered memory export, static-first; operator tier in a private repo (oz ruling 2026-12-14)
 - casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern
 - blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod
 
@@ -88,11 +90,11 @@ blockers:
 - operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
 
 recent decisions:
+- 2026-12-14 (oz): phase 2 go: store + query as static index/packs, tiered memory export with denylist gate
 - 2026-12-14 (oz): front door is WELCOME.md, not start.txt
 - 2026-12-14 (oz): static-first: instructions/fetch recipes over proxying; no new api service in phase 1
 - 2026-12-14 (oz): operator tier in a private repo; public repo holds schema + public tier + map only
 - 2026-12-13 (oz): new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call
-- 2026-12-11 (oz): minimize tacitus entanglement; operator role documented for any sufficiently capable agent
 
 ## fetch recipes — get dynamic data yourself
 
@@ -109,11 +111,21 @@ no proxy layer exists or is needed (oz ruling 2026-12-14).
 - project specs: `git clone https://github.com/ozmos343/specs`
 - any repo: `git clone https://github.com/ozmos343/<name>`
 - context packs: https://agent.casuconsulto.click/packs/small.md (this file) ·
-  https://agent.casuconsulto.click/packs/medium.md (welcome + map + state)
+  https://agent.casuconsulto.click/packs/medium.md (welcome + map + state + project index) ·
+  https://agent.casuconsulto.click/packs/large.md (+ system knowledge + project pages +
+  public memory export). each pack states its token estimate.
+- search index: https://agent.casuconsulto.click/search-index.json — every public entry
+  with id/title/kind/url/keywords; grep it yourself, no query service.
+- knowledge entries: https://agent.casuconsulto.click/knowledge/system/ (architecture,
+  tiers, deploy pattern, provenance, maintenance, fetch recipes)
+- per-project onboarding: https://agent.casuconsulto.click/projects/<slug>.md for top
+  projects; full project list is in the map/state.
+- public memory export: https://agent.casuconsulto.click/exports/memory-public.md
+  (rule-classified, conservative; absence is not absence of knowledge)
 
 ## write back
 
-phase 1 is read-only: there is no proposal endpoint yet. record
+phase 2 is read-only: there is no proposal endpoint yet (phase 3). record
 decisions, discoveries, and handoffs in your reply to oz with
 provenance (who asserted, when, evidence), and oz or tacitus will
 file them. proposed is not canon; never present your suggestion as
