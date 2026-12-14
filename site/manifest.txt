@@ -1,5 +1,5 @@
 agent onboarding manifest — public view
-generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T07:00:47Z · source-hash 7fa0ace237e27971 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub

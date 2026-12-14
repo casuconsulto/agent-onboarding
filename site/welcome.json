@@ -1,7 +1,7 @@
 {
  "name": "agent-onboarding",
- "generated_at": "2026-12-14T06:51:25Z",
- "source_hash": "58dc03c3b224544b",
+ "generated_at": "2026-12-14T07:00:47Z",
+ "source_hash": "7fa0ace237e27971",
  "front_door": "https://agent.casuconsulto.click/WELCOME.md",
  "manifest": "https://agent.casuconsulto.click/map.json",
  "state": "https://agent.casuconsulto.click/state/current.md",
@@ -9,5 +9,5 @@
   "small": "https://agent.casuconsulto.click/packs/small.md",
   "medium": "https://agent.casuconsulto.click/packs/medium.md"
  },
- "welcome_token_estimate": 2222
+ "welcome_token_estimate": 2319
 }

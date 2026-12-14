@@ -1,6 +1,6 @@
 # current state — public snapshot
 
-generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T07:00:47Z · source-hash 7fa0ace237e27971 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
@@ -26,9 +26,9 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## owed verifications
 
-- cold-agent drill against the front door (spec section 10.5) — not yet run
 - manifest reachability re-verified from outside tacitus's environment
 - player api namespace pin-down (404 at /player/ on 2026-12-14)
+- next cold-agent drill: task forcing manifest+state fetch, acting-tier proof (phase 4)
 
 ## registered projects
 

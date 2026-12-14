@@ -37,9 +37,9 @@
  ],
  "note": "curated public-safe state inputs. judgment lives here; rendering is generated. update same-session when state changes (spec 5.4).",
  "owed_verifications": [
-  "cold-agent drill against the front door (spec section 10.5) \u2014 not yet run",
   "manifest reachability re-verified from outside tacitus's environment",
-  "player api namespace pin-down (404 at /player/ on 2026-12-14)"
+  "player api namespace pin-down (404 at /player/ on 2026-12-14)",
+  "next cold-agent drill: task forcing manifest+state fetch, acting-tier proof (phase 4)"
  ],
  "unknown": [
   "live switch modes and deploy ledger (operator api, token required; not in this public snapshot)",

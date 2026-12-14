@@ -166,7 +166,11 @@ constraints, blockers, open questions, next actions.
   secrets into chat; tokens are handed over out of band and revoked
   after use.
 - do not flip switches to prod, deploy outside the driver, or send
-  messages as oz without his clear go-ahead on exact text.
+  messages as oz without his clear go-ahead on exact text. if oz
+  himself tells you to flip or deploy, that is his call being
+  exercised: confirm the exact scope back to him, then the operator
+  executes via the driver. never refuse oz his own switch; never
+  flip unasked. deploys are the operator's job, never oz's step.
 
 ## what you cannot reach from here
 
@@ -174,6 +178,9 @@ stated plainly, not implied: {", ".join(unreachable)}. these live
 behind tacitus, oz's grant, or do not exist yet. if a task needs
 them, tell oz exactly which one and why; that request is the system
 working as designed, not a failure.
+
+reminder, because foreign agents miss it: lowercase always, except
+proper nouns and names — including your replies to oz.
 """
     state_md = f"""# current state — public snapshot
 

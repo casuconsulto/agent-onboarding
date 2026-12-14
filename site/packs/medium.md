@@ -1,6 +1,6 @@
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T07:00:47Z · source-hash 7fa0ace237e27971 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -130,7 +130,11 @@ constraints, blockers, open questions, next actions.
   secrets into chat; tokens are handed over out of band and revoked
   after use.
 - do not flip switches to prod, deploy outside the driver, or send
-  messages as oz without his clear go-ahead on exact text.
+  messages as oz without his clear go-ahead on exact text. if oz
+  himself tells you to flip or deploy, that is his call being
+  exercised: confirm the exact scope back to him, then the operator
+  executes via the driver. never refuse oz his own switch; never
+  flip unasked. deploys are the operator's job, never oz's step.
 
 ## what you cannot reach from here
 
@@ -139,10 +143,13 @@ behind tacitus, oz's grant, or do not exist yet. if a task needs
 them, tell oz exactly which one and why; that request is the system
 working as designed, not a failure.
 
+reminder, because foreign agents miss it: lowercase always, except
+proper nouns and names — including your replies to oz.
+
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T07:00:47Z · source-hash 7fa0ace237e27971 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -278,7 +285,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T07:00:47Z · source-hash 7fa0ace237e27971 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
@@ -304,9 +311,9 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## owed verifications
 
-- cold-agent drill against the front door (spec section 10.5) — not yet run
 - manifest reachability re-verified from outside tacitus's environment
 - player api namespace pin-down (404 at /player/ on 2026-12-14)
+- next cold-agent drill: task forcing manifest+state fetch, acting-tier proof (phase 4)
 
 ## registered projects
 
