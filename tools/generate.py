@@ -79,8 +79,17 @@ def spec_links(specs_readme, slug):
 
 def render(manifest, state, projects, generated_at, registry=None,
            project_content=None, knowledge=None, public_export="",
-           specs_readme="", proposals=None):
+           specs_readme="", proposals=None, authority=None, audit=None):
     proposals = proposals or {"index": {"proposals": []}, "txt": "", "files": {}}
+    if authority is None:
+        try:
+            authority = load(ROOT / "content" / "authority.json")["capabilities"]
+        except Exception:
+            authority = []
+    audit = audit or {"generated_at": generated_at, "events": 0,
+                      "note": "counts only; full audit log is operator-tier",
+                      "agents": [], "by_capability": {}, "by_result": {},
+                      "last_event_at": None}
     registry = registry or {}
     project_content = project_content or []
     knowledge = knowledge or []  # list of (relpath, text)
@@ -229,6 +238,27 @@ conflicting proposals both stay visible until adjudicated; declare
 conflicts in frontmatter. operator-tier proposals go to the private
 operator repo inbox (ask oz); oz-private material has no inbox.
 
+## acting — scoped authority, audited (full: {CANONICAL}/authority.txt)
+
+reading is free at public tier; acting needs a grant. capabilities:
+read-public (no grant) · read-operator · propose · preview-deploy
+(scope = exactly one project) · task-write · switch-flip (oz-only,
+never agent-held) · prod-deploy + dns (oz-approved only) · secrets
+(never agent-held raw). grants are per-agent named, scoped, expiring
+(default 24h), revocable, recorded in an append-only operator log;
+credential material is oz-minted in existing systems (e.g. a github
+fine-grained token) and handed over out of band — a grant references
+it by name only, never value. no shared long-lived tokens.
+
+to request authority: tell oz capability + scope + why + how long.
+before acting, check your grant; after acting, audit-log it
+(agent, capability, action, target, result, grant id) — refusals are
+audit events too. public audit counts: {CANONICAL}/audit/summary.json.
+never do unasked: flip a switch, deploy prod, change dns, send
+messages as oz, read oz-private, or hold a raw secret. if oz asks
+you to flip/deploy, that is his call being exercised: confirm exact
+scope back, operator executes via the driver, audit-log it.
+
 ## hard rules
 
 - never invent state you could fetch. cite source + date for system
@@ -285,6 +315,9 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 {chr(10).join('- ' + x for x in state['unknown'])}
 """
+    sys.path.insert(0, str(ROOT / "tools"))
+    import authority_lib as _al
+    authority_pub = _al.public_reduction({c["id"]: c for c in authority})
     manifest_pub = {
         "manifest_version": 1,
         "status": "public view; non-public entries reduced to name/tier/reachability",
@@ -292,7 +325,32 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
         "verified_at": manifest.get("verified_at"),
         "source_hash": digest,
         "entries": pub,
+        "authority": authority_pub,
     }
+    auth_lines = ["authority manifest — public view (spec 9, phase 4)", stamp,
+                  "grants are per-agent named, scoped, expiring, revocable,",
+                  "audit-logged. credential material is oz-minted in existing",
+                  "systems and referenced by name only. full operator detail",
+                  "lives in the private operator repo.", ""]
+    for c in authority_pub:
+        auth_lines.append(f"## {c['id']} [{c['tier']}]")
+        auth_lines.append(c["description"])
+        auth_lines.append(f"grantors: {', '.join(c['grantors']) or 'none'}"
+                          f" · agent may hold: {c['agent_may_hold']}"
+                          f" · default expiry h: {c['default_expiry_hours']}")
+        auth_lines.append(f"grant shape: {c['grant_shape']}")
+        auth_lines.append(f"credential: {c['credential_type']}")
+        auth_lines.append(f"revocation: {c['revocation']}")
+        auth_lines.append(f"audit: {c['audit']}")
+        auth_lines.append("")
+    authority_txt = "\n".join(auth_lines)
+    audit_txt = ("audit summary — public counts only\n" + stamp + "\n"
+                 f"events: {audit['events']} · agents: "
+                 f"{', '.join(audit['agents']) or 'none'} · "
+                 f"last event: {audit['last_event_at']}\n"
+                 f"by capability: {audit['by_capability']}\n"
+                 f"by result: {audit['by_result']}\n"
+                 "full audit log is operator-tier (append-only).\n")
     lines = ["agent onboarding manifest — public view", stamp,
              f"{len(pub)} entries. non-public entries: name/tier/reachability only.", ""]
     for e in pub:
@@ -323,6 +381,8 @@ the system owns its knowledge; agents are replaceable participants.</p>
 <li><a href="/projects/agent-onboarding.md">projects/</a> — per-project onboarding pages</li>
 <li><a href="/exports/memory-public.md">exports/memory-public.md</a> — public-tier memory export</li>
 <li><a href="/proposals/index.txt">proposals/index.txt</a> — append-only proposal inbox; proposed is not canon</li>
+<li><a href="/authority.txt">authority.txt</a> / <a href="/authority.json">authority.json</a> — scoped acting capabilities, grantors, expiry, audit</li>
+<li><a href="/audit/summary.json">audit/summary.json</a> — per-agent audit counts (full log is operator-tier)</li>
 <li><a href="https://github.com/ozmos343/agent-onboarding">github repo</a> — spec, inventory, generator</li>
 </ul>
 <p class="stamp">{html.escape(stamp)}</p>
@@ -410,11 +470,21 @@ token-observed = success; prod flip is oz's call. see
         files_extra[f"knowledge/{rel}"] = text
     if public_export:
         files_extra["exports/memory-public.md"] = public_export
-    files_extra["search-index.json"] = json.dumps({
-        "generated_at": generated_at, "source_hash": digest,
-        "note": "static search index; grep/fetch yourself, no query service (spec principle 10)",
-        "entries": index_entries,
-    }, indent=1) + "\n"
+    files_extra["authority.json"] = json.dumps({
+        "authority_version": 1, "generated_at": generated_at,
+        "source_hash": digest,
+        "note": "public view; grants + audit log are operator-tier, append-only",
+        "capabilities": authority_pub}, indent=1) + "\n"
+    files_extra["authority.txt"] = authority_txt
+    files_extra["audit/summary.json"] = json.dumps(audit, indent=1) + "\n"
+    files_extra["audit/summary.txt"] = audit_txt
+    for c in authority_pub:
+        index_entries.append({
+            "id": f"capability-{c['id']}", "title": c["id"],
+            "kind": "capability", "tier": "public", "reachability": "direct",
+            "url": f"{CANONICAL}/authority.txt",
+            "keywords": sorted(set((c["id"] + " " + c["description"]).lower().split())),
+        })
     files_extra["proposals/index.json"] = json.dumps(proposals["index"], indent=1) + "\n"
     files_extra["proposals/index.txt"] = proposals["txt"]
     for rel, text in proposals["files"].items():
@@ -426,6 +496,12 @@ token-observed = success; prod flip is oz's call. see
             "url": f"{CANONICAL}/{e['file']}",
             "keywords": sorted(set((e["id"] + " " + e["kind"] + " " + e["status"]).split())),
         })
+    # serialize last: capability + proposal entries append above
+    files_extra["search-index.json"] = json.dumps({
+        "generated_at": generated_at, "source_hash": digest,
+        "note": "static search index; grep/fetch yourself, no query service (spec principle 10)",
+        "entries": index_entries,
+    }, indent=1) + "\n"
     files_extra["packs/large.md"] = (
         f"<!-- large context pack; token estimate ~{token_estimate(large)}; {stamp} -->\n\n" + large)
     return {
@@ -441,6 +517,9 @@ token-observed = success; prod flip is oz's call. see
                       "medium": f"{CANONICAL}/packs/medium.md",
                       "large": f"{CANONICAL}/packs/large.md"},
             "search_index": f"{CANONICAL}/search-index.json",
+            "authority": f"{CANONICAL}/authority.json",
+            "audit_summary": f"{CANONICAL}/audit/summary.json",
+            "proposals": f"{CANONICAL}/proposals/index.txt",
             "projects": [f"{CANONICAL}/projects/{pc['slug']}.md" for pc in project_content],
             "welcome_token_estimate": token_estimate(welcome),
         }, indent=1) + "\n",
@@ -485,9 +564,14 @@ def main(argv=None):
     p_files = {f"proposals/{p.name}": p.read_text()
                for p in sorted((ROOT / "proposals").glob("*.md"))}
     proposals = {"index": p_index, "txt": p_txt, "files": p_files}
+    import authority_lib as al
+    audit_log = pathlib.Path(
+        "~/workspace/agent-onboarding-operator/audit/audit.log").expanduser()
+    audit = al.audit_summary(audit_log, generated_at) \
+        if audit_log.exists() else None
     files = render(manifest, state, projects, generated_at, registry,
                    project_content, knowledge, public_export, specs_readme,
-                   proposals)
+                   proposals, audit=audit)
     est = token_estimate(files["WELCOME.md"])
     if est > 4000:
         print(f"error: WELCOME.md token estimate {est} > 4000", file=sys.stderr)

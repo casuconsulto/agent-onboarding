@@ -9,9 +9,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import generate  # noqa: E402
 
+# secret shapes are SECRET_RE's job; bare key-prefix substrings
+# false-positive on words like task-write (phase 4)
 DENYLIST = ["sponsor", "cravings", "sabrina", "medication", "iop ",
-            "recovery meeting", "ghp_", "sk-", "bearer ey", "-----begin"]
-SECRET_RE = re.compile(r"(ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN)")
+            "recovery meeting", "-----begin"]
+SECRET_RE = re.compile(
+    r"(ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN"
+    r"|\bbearer\s+[A-Za-z0-9._-]{20,})", re.I)
 
 
 class GenerateTest(unittest.TestCase):
