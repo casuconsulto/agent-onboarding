@@ -12,7 +12,7 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-14T07:32:46Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T07:33:35Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
