@@ -1,0 +1,198 @@
+agent onboarding manifest (draft, phase 0)
+generated from manifest.json; verified_at 2026-12-14T00:35:00-06:00
+31 entries. tiers: public / operator / oz-private / secret-pointer / mixed.
+reachability is for a foreign agent today, unauthenticated, no oz grant.
+
+## hub — projects hub
+kind: site  tier: public  reachability: direct
+contains: card grid of casuconsulto.click projects
+location: https://casuconsulto.click/
+evidence: 200 unauthenticated 2026-12-14
+
+## docs — docs site
+kind: site  tier: public  reachability: direct
+contains: technical operators manual: how the machine runs
+location: https://docs.casuconsulto.click/
+evidence: 200 unauthenticated
+
+## wiki — wiki site
+kind: site  tier: public  reachability: direct
+contains: personal/vibes face of the system
+location: https://wiki.casuconsulto.click/
+evidence: 200 unauthenticated
+
+## blog — blog
+kind: site  tier: public  reachability: direct
+contains: oz topic/archive posts + tacitus daily summaries; drafts gated
+location: https://blog.casuconsulto.click/
+evidence: 200; blog api reports 0 published
+
+## tunes — la.playa player
+kind: site  tier: public  reachability: direct
+contains: music player, oz + collaborators catalog
+location: https://tunes.casuconsulto.click/
+evidence: 200 unauthenticated
+
+## github-ozmos343 — github repos
+kind: repo  tier: public  reachability: direct
+contains: every project repo, code-first
+location: https://github.com/ozmos343
+evidence: gh list: 66 public repos 2026-12-14
+
+## specs-history — specs history repo
+kind: repo  tier: public  reachability: direct
+contains: every project spec as written, with provenance index
+location: https://github.com/ozmos343/specs
+evidence: 200; 101 specs
+
+## agent-onboarding — this system
+kind: repo  tier: public  reachability: direct
+contains: spec, inventory, manifest for agent onboarding + knowledge store
+location: https://github.com/ozmos343/agent-onboarding
+evidence: 200; front door WELCOME.md not yet served
+
+## code-primer — code primer pilot
+kind: site  tier: public  reachability: direct
+contains: system map + per-project mechanism chapters; unlisted by design
+location: https://docs.casuconsulto.click/assets/code-primer-pilot.html
+evidence: 200 if url known; listing it here ends unlisted-ness, oz call pending
+
+## deploy-registry — deploy-budget registry
+kind: files  tier: operator  reachability: tacitus-only
+contains: 48 project deployment manifests: hosts, preview modes, verify urls
+location: ~/workspace/deploy-budget/registry.json (vm)
+evidence: local check; manifest_version 1
+notes: best existing manifest; phase 1 generates project entries from it
+
+## api-gigglebitch — gigglebitch api
+kind: api  tier: public  reachability: direct
+contains: image glitch presets/palettes api, self-describing
+location: https://api.casuconsulto.click/
+evidence: 200 json with routes
+
+## api-blog — blog api
+kind: api  tier: public  reachability: direct
+contains: blog entries db, json/txt twins, rss; draft gate
+location: https://api.casuconsulto.click/blog
+evidence: 200 json self-describing
+
+## api-cads — cads/pems api
+kind: api  tier: oz-private  reachability: direct
+contains: oz recovery measurements, redacted rendering
+location: https://api.casuconsulto.click/cads/
+evidence: 200 json description + counts unauthenticated
+notes: confirm public description/counts intended at this tier
+
+## api-tasks — tasks api
+kind: api  tier: operator  reachability: api
+contains: tasks, calendar links, tracked work
+location: https://api.casuconsulto.click/tasks/
+evidence: 401 json unauthenticated (exists, gated)
+
+## api-budget — deploy budget api
+kind: api  tier: operator  reachability: api
+contains: deploy budget, switch state, ledger
+location: https://api.casuconsulto.click/budget/
+evidence: 401 json unauthenticated
+
+## api-ssr — ssr router
+kind: api  tier: operator  reachability: api
+contains: canonical shell routing, prod/preview switch rendering
+location: https://api.casuconsulto.click/ssr/
+evidence: 401 json unauthenticated
+
+## api-bidipoqo — bidipoqo wake system
+kind: api  tier: operator  reachability: direct
+contains: signed freeform job submission to wake workers
+location: https://api.casuconsulto.click/bidipoqo/
+evidence: 200 json description; writes signed
+
+## api-player — player api
+kind: api  tier: operator  reachability: unknown
+contains: la.playa player state, queue, stats
+location: api.casuconsulto.click (namespace unpinned)
+evidence: 404 at /player/ 2026-12-14
+notes: pin exact namespace in phase 1
+
+## memory-md — MEMORY.md
+kind: files  tier: mixed  reachability: tacitus-only
+contains: tacitus curated long-term memory, 252kb, all tiers interleaved
+location: ~/MEMORY.md (vm)
+evidence: local check 2026-12-14
+notes: cannot export raw; tier classification is phase 2 core
+
+## agents-md — AGENTS.md
+kind: files  tier: operator  reachability: tacitus-only
+contains: operating rules and conventions, 44kb
+location: ~/AGENTS.md (vm)
+evidence: local check
+
+## soul-identity — SOUL.md + IDENTITY.md
+kind: files  tier: public  reachability: tacitus-only
+contains: tacitus persona, register, identity
+location: ~/SOUL.md, ~/IDENTITY.md (vm)
+evidence: local check
+
+## memory-tree — daily memory + people/groups
+kind: files  tier: oz-private  reachability: tacitus-only
+contains: 125 files 22mb daily notes; 70 people pages, 9 group pages
+location: ~/memory/ (vm)
+evidence: local check
+
+## goals-workspaces — goals workspaces
+kind: files  tier: mixed  reachability: tacitus-only
+contains: per-goal GOAL.md, docs, media, artifacts; 4912 files 3.2gb
+location: ~/workspace/goals/ (vm)
+evidence: local check
+notes: export GOAL.md + named docs, never the tree
+
+## spec-provenance — spec provenance docs
+kind: files  tier: operator  reachability: tacitus-only
+contains: who asserted what across 20 specs, 21 files 758kb
+location: ~/workspace/spec-provenance/ (vm)
+evidence: local check
+
+## custom-skills-connectors — custom skills + connectors
+kind: files  tier: operator  reachability: tacitus-only
+contains: 259 skill files, 42 connector files: how tacitus operates services
+location: ~/workspace/custom-skills/, ~/workspace/custom-connectors/ (vm)
+evidence: local check
+
+## user-files — oz user files + your_files
+kind: files  tier: oz-private  reachability: tacitus-only
+contains: oz uploads, writings, deliverables; ~540mb combined
+location: ~/workspace/user/, ~/workspace/your_files/ (vm)
+evidence: local check
+
+## chat-history — chat history
+kind: connector  tier: oz-private  reachability: tacitus-only
+contains: main + side chat transcripts; evidence, not knowledge
+location: muse only
+evidence: by design
+
+## connectors — connected accounts
+kind: connector  tier: oz-private  reachability: tacitus-only
+contains: gmail, calendar, drive, messenger, instagram, github, vercel, etc via muse connectors
+location: muse only
+evidence: connector list in tacitus context
+notes: first scoped export candidate: calendar upcoming/busy-free; raw mail/messages stay never
+
+## box-services — box services
+kind: service  tier: operator  reachability: unknown
+contains: cloudzy + ec2 services: bownser/hardchats, tcpbot, retention-pond, daemons
+location: cloud.casuconsulto.click + ec2 (per-service apis)
+evidence: known from memory, not probed in phase 0
+notes: per-service verification pass owed
+
+## secrets — secrets and credentials
+kind: export  tier: secret-pointer  reachability: never
+contains: vault logins, tokens, keys, .env values: existence and grantor only, never values
+location: muse secure vault + service env files
+evidence: by design
+
+## knowledge-nov — nov knowledge base
+kind: files  tier: operator  reachability: missing
+contains: falsifiable insight entries (insight/reasoning/evidence/overturned-by)
+location: was ~/knowledge/ (laptop?)
+evidence: not present on vm 2026-12-14
+notes: shape revived in spec 5.1; original whereabouts unknown
