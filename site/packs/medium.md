@@ -1,8 +1,8 @@
-<!-- medium context pack; token estimate ~5690 -->
+<!-- medium context pack; token estimate ~5723 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T17:33:21Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -39,7 +39,7 @@ https://docs.casuconsulto.click/ · wiki (the person running it)
 https://wiki.casuconsulto.click/ · blog https://blog.casuconsulto.click/
 · player https://tunes.casuconsulto.click/ · apis under
 https://api.casuconsulto.click/ · code https://github.com/ozmos343
-(50 registered projects: agenda, agent-onboarding, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tasks, tasks-preview, themes, wiki, wordspace.)
+(51 registered projects: agenda, agent-onboarding, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tacitus, tasks, tasks-preview, themes, wiki, wordspace.)
 
 ## the map (summary; full: https://agent.casuconsulto.click/manifest.txt)
 
@@ -177,9 +177,11 @@ read-public (no grant) · read-operator · propose · preview-deploy
 never agent-held) · prod-deploy + dns (oz-approved only) · secrets
 (never agent-held raw). grants are per-agent named, scoped, expiring
 (default 24h), revocable, recorded in an append-only operator log;
-credential material is oz-minted in existing systems (e.g. a github
-fine-grained token) and handed over out of band — a grant references
-it by name only, never value. no shared long-lived tokens.
+credential material is oz-minted (casu tokens via tools/token.py or
+the passcode-gated web minter, or existing-system credentials like a
+github fine-grained token) and handed over out of band — a grant
+references it by name/fingerprint only, never value; token hashes
+only at rest. no shared long-lived tokens.
 
 to request authority: tell oz capability + scope + why + how long.
 enforcement is mechanical, not advisory: propose.py refuses
@@ -224,7 +226,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T17:33:21Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -360,9 +362,9 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T17:33:21Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
-deploy-budget registry (50 projects), content/public-state.json (curated).
+deploy-budget registry (51 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## active fronts
@@ -393,7 +395,7 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## registered projects
 
-50 registered projects: agenda, agent-onboarding, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tasks, tasks-preview, themes, wiki, wordspace
+51 registered projects: agenda, agent-onboarding, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tacitus, tasks, tasks-preview, themes, wiki, wordspace
 
 ## unknown / not checked
 

@@ -1,8 +1,8 @@
 # current state — public snapshot
 
-generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T17:33:21Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
-deploy-budget registry (50 projects), content/public-state.json (curated).
+deploy-budget registry (51 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## active fronts
@@ -33,7 +33,7 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## registered projects
 
-50 registered projects: agenda, agent-onboarding, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tasks, tasks-preview, themes, wiki, wordspace
+51 registered projects: agenda, agent-onboarding, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tacitus, tasks, tasks-preview, themes, wiki, wordspace
 
 ## unknown / not checked
 

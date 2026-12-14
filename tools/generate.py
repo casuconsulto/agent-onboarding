@@ -251,9 +251,11 @@ read-public (no grant) · read-operator · propose · preview-deploy
 never agent-held) · prod-deploy + dns (oz-approved only) · secrets
 (never agent-held raw). grants are per-agent named, scoped, expiring
 (default 24h), revocable, recorded in an append-only operator log;
-credential material is oz-minted in existing systems (e.g. a github
-fine-grained token) and handed over out of band — a grant references
-it by name only, never value. no shared long-lived tokens.
+credential material is oz-minted (casu tokens via tools/token.py or
+the passcode-gated web minter, or existing-system credentials like a
+github fine-grained token) and handed over out of band — a grant
+references it by name/fingerprint only, never value; token hashes
+only at rest. no shared long-lived tokens.
 
 to request authority: tell oz capability + scope + why + how long.
 enforcement is mechanical, not advisory: propose.py refuses

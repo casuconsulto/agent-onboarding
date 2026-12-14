@@ -2,17 +2,28 @@
 id: token-issuance-design
 kind: procedure
 tier: public
-status: proposed
+status: built
 asserted_by: tacitus
 reviewed_by: null
 created: 2026-12-14
 sources: [SPEC.md sections 9, 13.5]
 supersedes: []
 ---
-# token issuance for operator reads — design only (phase 3)
+# token issuance for operator reads — built dec 14 2026
 
-not built. no auth service exists tonight; this is the shape so phase 4
-doesn't improvise it.
+built (oz dec 14 2026, for the discord control surface phase-3
+llm token gate): `tools/token.py` local driver over
+`tools/token_lib.py`, and a passcode-gated web minter in casu-mcp
+at `https://mcp.casuconsulto.click/token-minter` reusing the
+dashboard passcode hash. casu tokens (`casu_tok_*`) are shown once,
+hash-only at rest in the operator grants log (`token_minted`
+events + ordinary grant events per capability scope), scoped
+(`context:public|operator|oz-private`, capability ids), expiring,
+revocable; `verify_token()` is the consumer contract. the design
+below is the record it was built from; where they differ (a casu
+token now exists alongside github/api credentials; oz-private is
+mintable as a scope but oz-issued only, <=24h, per incident), the
+built behavior wins.
 
 ## problem
 
