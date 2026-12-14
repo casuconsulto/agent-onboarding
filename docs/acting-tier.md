@@ -1,0 +1,99 @@
+---
+id: acting-tier
+kind: procedure
+tier: public
+status: accepted
+asserted_by: tacitus
+reviewed_by: null
+created: 2026-12-14
+sources: [SPEC.md sections 9, 11 phase 4, docs/token-issuance-design.md, oz phase-4 go-ahead 2026-12-14]
+supersedes: []
+---
+# acting tier — scoped credentials + per-agent audit (phase 4)
+
+context is not hands. phase 4 gives a substitute agent a way to act
+inside the system under scoped, expiring, revocable, audited authority
+— without a new auth service and without shared long-lived tokens.
+
+## pieces
+
+- **authority manifest**: `content/authority.json` is canonical
+  (capability, tier, grantors, grant shape, credential type, expiry,
+  revocation, audit). public-safe reduction served at
+  `https://agent.casuconsulto.click/authority.json` (+ `.txt` twin)
+  and embedded in `map.json`. operator detail (credential locations,
+  minting steps) lives in the private operator repo `authority.md`.
+- **grants log**: append-only jsonl in the operator repo
+  (`grants/grants.log`). issued/revoked events, never edited. a grant
+  records agent, capability, scope, issued_by, issued_at, expires_at,
+  credential_ref (name/fingerprint only — secret-shaped values are
+  refused by tooling), reason. tooling: `tools/grant.py
+  issue|revoke|list|check`. check enforces expiry, revocation, scope,
+  and the never-agent-held capabilities.
+- **audit log**: append-only jsonl in the operator repo
+  (`audit/audit.log`): at, agent, capability, action, target, result
+  (ok|refused|failed), grant_id, detail. tooling: `tools/audit.py
+  append|list|summary`. the public site serves counts only
+  (`audit/summary.json`); targets and details stay operator-tier.
+- **credential material** stays in existing systems: github
+  fine-grained tokens oz mints, existing api bearers oz hands over out
+  of band, driver/box access held by the operator environment. the
+  grant record is the authorization ledger; it never holds a value.
+
+## capabilities (summary; authority.json is canonical)
+
+read-public (no grant) · read-operator · propose · preview-deploy
+(scope = exactly one project slug, no wildcard) · task-write ·
+switch-flip (oz-only, never agent-held; oz asking is the call being
+exercised — confirm scope, operator executes, audit it) · prod-deploy
+(oz-approved, grantor oz only) · dns (oz-approved, grantor oz only) ·
+secrets (never agent-held raw; secret-pointer only).
+
+## how a substitute agent requests authority
+
+1. state exactly: capability, scope, why, for how long. in chat with
+   oz, or as a proposal of kind `state` if oz is not present.
+2. oz (or tacitus under standing rules, where the manifest allows)
+   issues the grant record and hands over credential material out of
+   band. never ask oz to paste a secret into chat if a safer channel
+   exists; if chat is the channel, rotate after the incident.
+3. before acting, check the grant (`tools/grant.py check` or ask the
+   operator to). after acting, audit-log it. a refusal is also an
+   audit event.
+4. when done or expired, the grant is revoked and the token deleted.
+   revocation stops future reads; it cannot un-read. scope as if
+   anything read is retained by the agent's provider.
+
+## oz steps: mint a github fine-grained token for a substitute agent
+
+oz does this himself; agents never create tokens. ~2 minutes.
+
+read-operator (read the private operator repo):
+1. github.com → settings → developer settings → personal access
+   tokens → fine-grained tokens → generate new token.
+2. name it for the agent + incident, e.g. `agent-drill-substitute-2026-12-14`.
+3. expiration: shortest useful, default 1 day (custom, max per
+   manifest). resource owner: ozmos343.
+4. repository access: only select repositories →
+   `agent-onboarding-operator` (add `agent-onboarding` only if the
+   agent must push proposals there).
+5. permissions: repository → contents: read-only. everything else
+   no access. (metadata read is automatic.)
+6. generate, copy once, hand to the agent out of band. record the
+   grant (`tools/grant.py issue --credential-ref 'github fine-grained
+   token: <name>'`) — name only, never the value.
+7. after the incident: delete the token in the same settings page,
+   revoke the grant record.
+
+propose-write variant: contents read-and-write, and the agent works
+on a `proposals/<agent>` branch or opens a pr — never direct canon
+writes, never force-push. same expiry/revocation discipline.
+
+## honest limits
+
+- enforcement is tooling-advisory until the driver and propose path
+  call check() themselves; the drill filed that as a proposal. a
+  determined agent with box access can act ungranted — the audit log
+  and grant ledger make that visible, not impossible.
+- reads via github are not fully loggable; stated, not hidden.
+- no self-serve issuance. oz-issued manually (spec 13.5 default).
