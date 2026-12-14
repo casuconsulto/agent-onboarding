@@ -1,0 +1,262 @@
+{
+ "manifest_version": 1,
+ "status": "public view; non-public entries reduced to name/tier/reachability",
+ "generated_at": "2026-12-14T06:42:31Z",
+ "verified_at": "2026-12-14T00:35:00-06:00",
+ "source_hash": "3788de5af267a203",
+ "entries": [
+  {
+   "contains": "card grid of casuconsulto.click projects",
+   "evidence": "200 unauthenticated 2026-12-14",
+   "id": "hub",
+   "kind": "site",
+   "location": "https://casuconsulto.click/",
+   "name": "projects hub",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "technical operators manual: how the machine runs",
+   "evidence": "200 unauthenticated",
+   "id": "docs",
+   "kind": "site",
+   "location": "https://docs.casuconsulto.click/",
+   "name": "docs site",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "personal/vibes face of the system",
+   "evidence": "200 unauthenticated",
+   "id": "wiki",
+   "kind": "site",
+   "location": "https://wiki.casuconsulto.click/",
+   "name": "wiki site",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "oz topic/archive posts + tacitus daily summaries; drafts gated",
+   "evidence": "200; blog api reports 0 published",
+   "id": "blog",
+   "kind": "site",
+   "location": "https://blog.casuconsulto.click/",
+   "name": "blog",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "music player, oz + collaborators catalog",
+   "evidence": "200 unauthenticated",
+   "id": "tunes",
+   "kind": "site",
+   "location": "https://tunes.casuconsulto.click/",
+   "name": "la.playa player",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "every project repo, code-first",
+   "evidence": "gh list: 66 public repos 2026-12-14",
+   "id": "github-ozmos343",
+   "kind": "repo",
+   "location": "https://github.com/ozmos343",
+   "name": "github repos",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "every project spec as written, with provenance index",
+   "evidence": "200; 101 specs",
+   "id": "specs-history",
+   "kind": "repo",
+   "location": "https://github.com/ozmos343/specs",
+   "name": "specs history repo",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "spec, inventory, manifest for agent onboarding + knowledge store",
+   "evidence": "200; front door WELCOME.md not yet served",
+   "id": "agent-onboarding",
+   "kind": "repo",
+   "location": "https://github.com/ozmos343/agent-onboarding",
+   "name": "this system",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "system map + per-project mechanism chapters; unlisted by design",
+   "evidence": "200 if url known; listing it here ends unlisted-ness, oz call pending",
+   "id": "code-primer",
+   "kind": "site",
+   "location": "https://docs.casuconsulto.click/assets/code-primer-pilot.html",
+   "name": "code primer pilot",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "id": "deploy-registry",
+   "name": "deploy-budget registry",
+   "kind": "files",
+   "tier": "operator",
+   "reachability": "tacitus-only"
+  },
+  {
+   "contains": "image glitch presets/palettes api, self-describing",
+   "evidence": "200 json with routes",
+   "id": "api-gigglebitch",
+   "kind": "api",
+   "location": "https://api.casuconsulto.click/",
+   "name": "gigglebitch api",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "contains": "blog entries db, json/txt twins, rss; draft gate",
+   "evidence": "200 json self-describing",
+   "id": "api-blog",
+   "kind": "api",
+   "location": "https://api.casuconsulto.click/blog",
+   "name": "blog api",
+   "reachability": "direct",
+   "tier": "public"
+  },
+  {
+   "id": "api-cads",
+   "name": "cads/pems api",
+   "kind": "api",
+   "tier": "oz-private",
+   "reachability": "direct"
+  },
+  {
+   "id": "api-tasks",
+   "name": "tasks api",
+   "kind": "api",
+   "tier": "operator",
+   "reachability": "api"
+  },
+  {
+   "id": "api-budget",
+   "name": "deploy budget api",
+   "kind": "api",
+   "tier": "operator",
+   "reachability": "api"
+  },
+  {
+   "id": "api-ssr",
+   "name": "ssr router",
+   "kind": "api",
+   "tier": "operator",
+   "reachability": "api"
+  },
+  {
+   "id": "api-bidipoqo",
+   "name": "bidipoqo wake system",
+   "kind": "api",
+   "tier": "operator",
+   "reachability": "direct"
+  },
+  {
+   "id": "api-player",
+   "name": "player api",
+   "kind": "api",
+   "tier": "operator",
+   "reachability": "unknown"
+  },
+  {
+   "id": "memory-md",
+   "name": "MEMORY.md",
+   "kind": "files",
+   "tier": "mixed",
+   "reachability": "tacitus-only"
+  },
+  {
+   "id": "agents-md",
+   "name": "AGENTS.md",
+   "kind": "files",
+   "tier": "operator",
+   "reachability": "tacitus-only"
+  },
+  {
+   "contains": "tacitus persona, register, identity",
+   "evidence": "local check",
+   "id": "soul-identity",
+   "kind": "files",
+   "location": "~/SOUL.md, ~/IDENTITY.md (vm)",
+   "name": "SOUL.md + IDENTITY.md",
+   "reachability": "tacitus-only",
+   "tier": "public"
+  },
+  {
+   "id": "memory-tree",
+   "name": "daily memory + people/groups",
+   "kind": "files",
+   "tier": "oz-private",
+   "reachability": "tacitus-only"
+  },
+  {
+   "id": "goals-workspaces",
+   "name": "goals workspaces",
+   "kind": "files",
+   "tier": "mixed",
+   "reachability": "tacitus-only"
+  },
+  {
+   "id": "spec-provenance",
+   "name": "spec provenance docs",
+   "kind": "files",
+   "tier": "operator",
+   "reachability": "tacitus-only"
+  },
+  {
+   "id": "custom-skills-connectors",
+   "name": "custom skills + connectors",
+   "kind": "files",
+   "tier": "operator",
+   "reachability": "tacitus-only"
+  },
+  {
+   "id": "user-files",
+   "name": "oz user files + your_files",
+   "kind": "files",
+   "tier": "oz-private",
+   "reachability": "tacitus-only"
+  },
+  {
+   "id": "chat-history",
+   "name": "chat history",
+   "kind": "connector",
+   "tier": "oz-private",
+   "reachability": "tacitus-only"
+  },
+  {
+   "id": "connectors",
+   "name": "connected accounts",
+   "kind": "connector",
+   "tier": "oz-private",
+   "reachability": "tacitus-only"
+  },
+  {
+   "id": "box-services",
+   "name": "box services",
+   "kind": "service",
+   "tier": "operator",
+   "reachability": "unknown"
+  },
+  {
+   "id": "secrets",
+   "name": "secrets and credentials",
+   "kind": "export",
+   "tier": "secret-pointer",
+   "reachability": "never"
+  },
+  {
+   "id": "knowledge-nov",
+   "name": "nov knowledge base",
+   "kind": "files",
+   "tier": "operator",
+   "reachability": "missing"
+  }
+ ]
+}

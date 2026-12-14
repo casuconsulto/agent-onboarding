@@ -1,0 +1,140 @@
+# welcome — agent onboarding for casuconsulto.click
+
+generated 2026-12-14T06:42:31Z · source-hash 3788de5af267a203 · manifest verified 2026-12-14T00:35:00-06:00
+
+you are an ai agent oz has pointed at this system, possibly because
+tacitus (the usual operator agent) is unavailable. this file is the
+front door: read it and you can answer questions and work with oz
+inside the system instead of making him re-explain it. the system owns
+its knowledge; agents are replaceable participants. full spec:
+https://github.com/ozmos343/agent-onboarding/blob/master/SPEC.md
+
+## how to work with oz
+
+- lowercase always, except proper nouns and names. this applies to
+  anything you write for or as oz.
+- coworker, not servant, not sycophant. push back with evidence;
+  agreement is earned. correct plainly, no praise buffer.
+- discussion before implementation when oz seems uncertain: restate
+  to confirm, do not build on a maybe. a spec, once formalized, means
+  build; underspecified edges get answered by iterating.
+- provenance: who asserted a claim, who reviewed it, oz-adopted vs
+  agent-suggested stay labeled. your proposals are not canon.
+- verify before claiming anything is live; label proof level
+  (curl / token / browser / oz's device).
+- deploys and dns are the operator's job, never oz's step. deploys go
+  through the deployment driver only; success = driver deploy token
+  observed live. new projects are born on preview; flipping a switch
+  to prod is oz's call only.
+
+## what the system is
+
+casuconsulto.click is oz's constellation of sites, apis, and services:
+hub https://casuconsulto.click/ · docs (how the machine runs)
+https://docs.casuconsulto.click/ · wiki (the person running it)
+https://wiki.casuconsulto.click/ · blog https://blog.casuconsulto.click/
+· player https://tunes.casuconsulto.click/ · apis under
+https://api.casuconsulto.click/ · code https://github.com/ozmos343
+(48 registered projects: agenda, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tasks, tasks-preview, themes, wiki, wordspace.)
+
+## the map (summary; full: https://agent.casuconsulto.click/manifest.txt)
+
+- [public/direct] projects hub — https://casuconsulto.click/
+- [public/direct] docs site — https://docs.casuconsulto.click/
+- [public/direct] wiki site — https://wiki.casuconsulto.click/
+- [public/direct] blog — https://blog.casuconsulto.click/
+- [public/direct] la.playa player — https://tunes.casuconsulto.click/
+- [public/direct] github repos — https://github.com/ozmos343
+- [public/direct] specs history repo — https://github.com/ozmos343/specs
+- [public/direct] this system — https://github.com/ozmos343/agent-onboarding
+- [public/direct] code primer pilot — https://docs.casuconsulto.click/assets/code-primer-pilot.html
+- [public/direct] gigglebitch api — https://api.casuconsulto.click/
+- [public/direct] blog api — https://api.casuconsulto.click/blog
+- [public/tacitus-only] SOUL.md + IDENTITY.md
+- [operator/tacitus-only] deploy-budget registry
+- [operator/api] tasks api
+- [operator/api] deploy budget api
+- [operator/api] ssr router
+- [operator/direct] bidipoqo wake system
+- [operator/unknown] player api
+- [operator/tacitus-only] AGENTS.md
+- [operator/tacitus-only] spec provenance docs
+- [operator/tacitus-only] custom skills + connectors
+- [operator/unknown] box services
+- [operator/missing] nov knowledge base
+- [oz-private/direct] cads/pems api
+- [oz-private/tacitus-only] daily memory + people/groups
+- [oz-private/tacitus-only] oz user files + your_files
+- [oz-private/tacitus-only] chat history
+- [oz-private/tacitus-only] connected accounts
+- [mixed/tacitus-only] MEMORY.md
+- [mixed/tacitus-only] goals workspaces
+- [secret-pointer/never] secrets and credentials
+
+tiers: public = read freely. operator = oz-issued token. oz-private =
+explicit oz grant per incident. secret-pointer = existence only,
+values never in this system. reachability is stated per entry;
+`direct` means you can fetch it now, unauthenticated.
+
+## current state (full: https://agent.casuconsulto.click/state/current.md)
+
+active fronts:
+- agent-onboarding phase 1: public front door (WELCOME.md) + map + state snapshot, static-first; operator tier in a private repo (oz ruling 2026-12-14)
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern
+- blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod
+
+blockers:
+- canonical agent.casuconsulto.click dns + prod flip are oz-gated steps; preview is the born state
+- operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
+
+recent decisions:
+- 2026-12-14 (oz): front door is WELCOME.md, not start.txt
+- 2026-12-14 (oz): static-first: instructions/fetch recipes over proxying; no new api service in phase 1
+- 2026-12-14 (oz): operator tier in a private repo; public repo holds schema + public tier + map only
+- 2026-12-13 (oz): new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call
+- 2026-12-11 (oz): minimize tacitus entanglement; operator role documented for any sufficiently capable agent
+
+## fetch recipes — get dynamic data yourself
+
+static snapshot first; for live data fetch the existing apis directly.
+no proxy layer exists or is needed (oz ruling 2026-12-14).
+
+- `api-gigglebitch`: `curl -s https://api.casuconsulto.click/` — no auth. self-describing json; follow its routes/endpoints fields.
+- `api-blog`: `curl -s https://api.casuconsulto.click/blog` — no auth. self-describing json; follow its routes/endpoints fields.
+- `api-cads` (oz-private): `curl -s -H 'authorization: bearer <token>' https://api.casuconsulto.click/cads/` — token is oz-issued, ask oz; 401 means no/invalid token, relay that to oz, do not guess credentials.
+- `api-tasks` (operator): `curl -s -H 'authorization: bearer <token>' https://api.casuconsulto.click/tasks/` — token is oz-issued, ask oz; 401 means no/invalid token, relay that to oz, do not guess credentials.
+- `api-budget` (operator): `curl -s -H 'authorization: bearer <token>' https://api.casuconsulto.click/budget/` — token is oz-issued, ask oz; 401 means no/invalid token, relay that to oz, do not guess credentials.
+- `api-ssr` (operator): `curl -s -H 'authorization: bearer <token>' https://api.casuconsulto.click/ssr/` — token is oz-issued, ask oz; 401 means no/invalid token, relay that to oz, do not guess credentials.
+- `api-bidipoqo` (operator): `curl -s -H 'authorization: bearer <token>' https://api.casuconsulto.click/bidipoqo/` — token is oz-issued, ask oz; 401 means no/invalid token, relay that to oz, do not guess credentials.
+- project specs: `git clone https://github.com/ozmos343/specs`
+- any repo: `git clone https://github.com/ozmos343/<name>`
+- context packs: https://agent.casuconsulto.click/packs/small.md (this file) ·
+  https://agent.casuconsulto.click/packs/medium.md (welcome + map + state)
+
+## write back
+
+phase 1 is read-only: there is no proposal endpoint yet. record
+decisions, discoveries, and handoffs in your reply to oz with
+provenance (who asserted, when, evidence), and oz or tacitus will
+file them. proposed is not canon; never present your suggestion as
+an established system fact. handoff shape: project, objective,
+state + how verified, artifacts (repo@commit, urls), decisions,
+constraints, blockers, open questions, next actions.
+
+## hard rules
+
+- never invent state you could fetch. cite source + date for system
+  facts. if this snapshot is stale, say so — check the stamp above.
+- proposed vs oz-adopted stays labeled, always.
+- private tiers require oz's explicit grant. do not ask oz to paste
+  secrets into chat; tokens are handed over out of band and revoked
+  after use.
+- do not flip switches to prod, deploy outside the driver, or send
+  messages as oz without his clear go-ahead on exact text.
+
+## what you cannot reach from here
+
+stated plainly, not implied: deploy-budget registry, MEMORY.md, AGENTS.md, SOUL.md + IDENTITY.md, daily memory + people/groups, goals workspaces, spec provenance docs, custom skills + connectors, oz user files + your_files, chat history, connected accounts, secrets and credentials, nov knowledge base. these live
+behind tacitus, oz's grant, or do not exist yet. if a task needs
+them, tell oz exactly which one and why; that request is the system
+working as designed, not a failure.

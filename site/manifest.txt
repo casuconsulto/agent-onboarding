@@ -1,0 +1,132 @@
+agent onboarding manifest — public view
+generated 2026-12-14T06:42:31Z · source-hash 3788de5af267a203 · manifest verified 2026-12-14T00:35:00-06:00
+31 entries. non-public entries: name/tier/reachability only.
+
+## hub — projects hub
+kind: site  tier: public  reachability: direct
+contains: card grid of casuconsulto.click projects
+location: https://casuconsulto.click/
+evidence: 200 unauthenticated 2026-12-14
+
+## docs — docs site
+kind: site  tier: public  reachability: direct
+contains: technical operators manual: how the machine runs
+location: https://docs.casuconsulto.click/
+evidence: 200 unauthenticated
+
+## wiki — wiki site
+kind: site  tier: public  reachability: direct
+contains: personal/vibes face of the system
+location: https://wiki.casuconsulto.click/
+evidence: 200 unauthenticated
+
+## blog — blog
+kind: site  tier: public  reachability: direct
+contains: oz topic/archive posts + tacitus daily summaries; drafts gated
+location: https://blog.casuconsulto.click/
+evidence: 200; blog api reports 0 published
+
+## tunes — la.playa player
+kind: site  tier: public  reachability: direct
+contains: music player, oz + collaborators catalog
+location: https://tunes.casuconsulto.click/
+evidence: 200 unauthenticated
+
+## github-ozmos343 — github repos
+kind: repo  tier: public  reachability: direct
+contains: every project repo, code-first
+location: https://github.com/ozmos343
+evidence: gh list: 66 public repos 2026-12-14
+
+## specs-history — specs history repo
+kind: repo  tier: public  reachability: direct
+contains: every project spec as written, with provenance index
+location: https://github.com/ozmos343/specs
+evidence: 200; 101 specs
+
+## agent-onboarding — this system
+kind: repo  tier: public  reachability: direct
+contains: spec, inventory, manifest for agent onboarding + knowledge store
+location: https://github.com/ozmos343/agent-onboarding
+evidence: 200; front door WELCOME.md not yet served
+
+## code-primer — code primer pilot
+kind: site  tier: public  reachability: direct
+contains: system map + per-project mechanism chapters; unlisted by design
+location: https://docs.casuconsulto.click/assets/code-primer-pilot.html
+evidence: 200 if url known; listing it here ends unlisted-ness, oz call pending
+
+## deploy-registry — deploy-budget registry
+kind: files  tier: operator  reachability: tacitus-only
+
+## api-gigglebitch — gigglebitch api
+kind: api  tier: public  reachability: direct
+contains: image glitch presets/palettes api, self-describing
+location: https://api.casuconsulto.click/
+evidence: 200 json with routes
+
+## api-blog — blog api
+kind: api  tier: public  reachability: direct
+contains: blog entries db, json/txt twins, rss; draft gate
+location: https://api.casuconsulto.click/blog
+evidence: 200 json self-describing
+
+## api-cads — cads/pems api
+kind: api  tier: oz-private  reachability: direct
+
+## api-tasks — tasks api
+kind: api  tier: operator  reachability: api
+
+## api-budget — deploy budget api
+kind: api  tier: operator  reachability: api
+
+## api-ssr — ssr router
+kind: api  tier: operator  reachability: api
+
+## api-bidipoqo — bidipoqo wake system
+kind: api  tier: operator  reachability: direct
+
+## api-player — player api
+kind: api  tier: operator  reachability: unknown
+
+## memory-md — MEMORY.md
+kind: files  tier: mixed  reachability: tacitus-only
+
+## agents-md — AGENTS.md
+kind: files  tier: operator  reachability: tacitus-only
+
+## soul-identity — SOUL.md + IDENTITY.md
+kind: files  tier: public  reachability: tacitus-only
+contains: tacitus persona, register, identity
+location: ~/SOUL.md, ~/IDENTITY.md (vm)
+evidence: local check
+
+## memory-tree — daily memory + people/groups
+kind: files  tier: oz-private  reachability: tacitus-only
+
+## goals-workspaces — goals workspaces
+kind: files  tier: mixed  reachability: tacitus-only
+
+## spec-provenance — spec provenance docs
+kind: files  tier: operator  reachability: tacitus-only
+
+## custom-skills-connectors — custom skills + connectors
+kind: files  tier: operator  reachability: tacitus-only
+
+## user-files — oz user files + your_files
+kind: files  tier: oz-private  reachability: tacitus-only
+
+## chat-history — chat history
+kind: connector  tier: oz-private  reachability: tacitus-only
+
+## connectors — connected accounts
+kind: connector  tier: oz-private  reachability: tacitus-only
+
+## box-services — box services
+kind: service  tier: operator  reachability: unknown
+
+## secrets — secrets and credentials
+kind: export  tier: secret-pointer  reachability: never
+
+## knowledge-nov — nov knowledge base
+kind: files  tier: operator  reachability: missing

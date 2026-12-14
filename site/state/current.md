@@ -1,0 +1,41 @@
+# current state — public snapshot
+
+generated 2026-12-14T06:42:31Z · source-hash 3788de5af267a203 · manifest verified 2026-12-14T00:35:00-06:00
+sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
+deploy-budget registry (48 projects), content/public-state.json (curated).
+stale_after: 7d — if generated-at is older, treat as history, not state.
+
+## active fronts
+
+- agent-onboarding phase 1: public front door (WELCOME.md) + map + state snapshot, static-first; operator tier in a private repo (oz ruling 2026-12-14)
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern
+- blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod
+
+## blockers
+
+- canonical agent.casuconsulto.click dns + prod flip are oz-gated steps; preview is the born state
+- operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
+
+## decisions (provenance-labeled)
+
+- 2026-12-14 (oz): front door is WELCOME.md, not start.txt
+- 2026-12-14 (oz): static-first: instructions/fetch recipes over proxying; no new api service in phase 1
+- 2026-12-14 (oz): operator tier in a private repo; public repo holds schema + public tier + map only
+- 2026-12-13 (oz): new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call
+- 2026-12-11 (oz): minimize tacitus entanglement; operator role documented for any sufficiently capable agent
+
+## owed verifications
+
+- cold-agent drill against the front door (spec section 10.5) — not yet run
+- manifest reachability re-verified from outside tacitus's environment
+- player api namespace pin-down (404 at /player/ on 2026-12-14)
+
+## registered projects
+
+48 registered projects: agenda, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tasks, tasks-preview, themes, wiki, wordspace
+
+## unknown / not checked
+
+- live switch modes and deploy ledger (operator api, token required; not in this public snapshot)
+- box service health beyond public surfaces (not probed for this snapshot)
+- anything in operator or oz-private tiers: absent here by design, not by omission
