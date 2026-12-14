@@ -1,0 +1,7 @@
+# agent-onboarding
+
+comprehensive agent onboarding + portable, agent-first knowledge store for casuconsulto.click.
+
+the system owns its knowledge. agents are replaceable participants; tacitus is the reference operator, not a runtime dependency.
+
+spec: [SPEC.md](SPEC.md) (v0, 2026-12-14). status: spec, phase 0 inventory next.
