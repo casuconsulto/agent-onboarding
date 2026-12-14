@@ -1,14 +1,34 @@
 {
  "active_fronts": [
-  "agent-onboarding phase 2: knowledge store + search index + packs + tiered memory export, static-first; operator tier in a private repo (oz ruling 2026-12-14)",
-  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern",
-  "blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod"
+  "agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz",
+  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 50 registered projects under the prod/preview switch pattern",
+  "blog: daily generated post + oz topic/archive posts, draft-gated"
  ],
  "blockers": [
-  "canonical agent.casuconsulto.click is live serving preview by switch; prod flip is oz\u2019s call",
-  "operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly"
+  "true foreign-agent acting proof still needs an oz-minted token + a write-capable foreign agent; mechanics proven with simulated identity, enforcement binds declared identity until credential scoping lands",
+  "task-write path for foreign agents is not wired yet; proposals are the write-back route today"
  ],
  "decisions": [
+  {
+   "by": "oz",
+   "date": "2026-12-14",
+   "decision": "flip agent-onboarding switch to prod"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-14",
+   "decision": "WELCOME.md stays the front door; WELCOME.txt is a byte-identical twin for fetchers that reject .md, rename only if .md becomes a problem"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-14",
+   "decision": "phase 4 go: scoped acting credentials + acting drill; enforcement wiring after (driver/propose check grants mechanically)"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-14",
+   "decision": "phase 3 go: append-only proposal inbox + promotion flow; proposed is never canon"
+  },
   {
    "by": "oz",
    "date": "2026-12-14",
@@ -33,18 +53,14 @@
    "by": "oz",
    "date": "2026-12-13",
    "decision": "new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call"
-  },
-  {
-   "by": "oz",
-   "date": "2026-12-11",
-   "decision": "minimize tacitus entanglement; operator role documented for any sufficiently capable agent"
   }
  ],
  "note": "curated public-safe state inputs. judgment lives here; rendering is generated. update same-session when state changes (spec 5.4).",
  "owed_verifications": [
   "manifest reachability re-verified from outside tacitus's environment",
   "player api namespace pin-down (404 at /player/ on 2026-12-14)",
-  "next cold-agent drill: task forcing manifest+state fetch, acting-tier proof (phase 4)"
+  "next cold-agent drill: task forcing manifest+state fetch; monthly cadence + freshness regeneration not yet scheduled",
+  "open oz calls: cads public description/counts intended? code-primer listed in map or kept unlisted?"
  ],
  "unknown": [
   "live switch modes and deploy ledger (operator api, token required; not in this public snapshot)",

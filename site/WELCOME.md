@@ -1,6 +1,6 @@
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -81,20 +81,20 @@ values never in this system. reachability is stated per entry;
 ## current state (full: https://agent.casuconsulto.click/state/current.md)
 
 active fronts:
-- agent-onboarding phase 2: knowledge store + search index + packs + tiered memory export, static-first; operator tier in a private repo (oz ruling 2026-12-14)
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern
-- blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod
+- agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 50 registered projects under the prod/preview switch pattern
+- blog: daily generated post + oz topic/archive posts, draft-gated
 
 blockers:
-- canonical agent.casuconsulto.click is live serving preview by switch; prod flip is oz’s call
-- operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
+- true foreign-agent acting proof still needs an oz-minted token + a write-capable foreign agent; mechanics proven with simulated identity, enforcement binds declared identity until credential scoping lands
+- task-write path for foreign agents is not wired yet; proposals are the write-back route today
 
 recent decisions:
+- 2026-12-14 (oz): flip agent-onboarding switch to prod
+- 2026-12-14 (oz): WELCOME.md stays the front door; WELCOME.txt is a byte-identical twin for fetchers that reject .md, rename only if .md becomes a problem
+- 2026-12-14 (oz): phase 4 go: scoped acting credentials + acting drill; enforcement wiring after (driver/propose check grants mechanically)
+- 2026-12-14 (oz): phase 3 go: append-only proposal inbox + promotion flow; proposed is never canon
 - 2026-12-14 (oz): phase 2 go: store + query as static index/packs, tiered memory export with denylist gate
-- 2026-12-14 (oz): front door is WELCOME.md, not start.txt
-- 2026-12-14 (oz): static-first: instructions/fetch recipes over proxying; no new api service in phase 1
-- 2026-12-14 (oz): operator tier in a private repo; public repo holds schema + public tier + map only
-- 2026-12-13 (oz): new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call
 
 ## fetch recipes — get dynamic data yourself
 

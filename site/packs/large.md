@@ -1,8 +1,8 @@
-<!-- large context pack; token estimate ~11123; generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00 -->
+<!-- large context pack; token estimate ~11253; generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -83,20 +83,20 @@ values never in this system. reachability is stated per entry;
 ## current state (full: https://agent.casuconsulto.click/state/current.md)
 
 active fronts:
-- agent-onboarding phase 2: knowledge store + search index + packs + tiered memory export, static-first; operator tier in a private repo (oz ruling 2026-12-14)
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern
-- blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod
+- agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 50 registered projects under the prod/preview switch pattern
+- blog: daily generated post + oz topic/archive posts, draft-gated
 
 blockers:
-- canonical agent.casuconsulto.click is live serving preview by switch; prod flip is oz’s call
-- operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
+- true foreign-agent acting proof still needs an oz-minted token + a write-capable foreign agent; mechanics proven with simulated identity, enforcement binds declared identity until credential scoping lands
+- task-write path for foreign agents is not wired yet; proposals are the write-back route today
 
 recent decisions:
+- 2026-12-14 (oz): flip agent-onboarding switch to prod
+- 2026-12-14 (oz): WELCOME.md stays the front door; WELCOME.txt is a byte-identical twin for fetchers that reject .md, rename only if .md becomes a problem
+- 2026-12-14 (oz): phase 4 go: scoped acting credentials + acting drill; enforcement wiring after (driver/propose check grants mechanically)
+- 2026-12-14 (oz): phase 3 go: append-only proposal inbox + promotion flow; proposed is never canon
 - 2026-12-14 (oz): phase 2 go: store + query as static index/packs, tiered memory export with denylist gate
-- 2026-12-14 (oz): front door is WELCOME.md, not start.txt
-- 2026-12-14 (oz): static-first: instructions/fetch recipes over proxying; no new api service in phase 1
-- 2026-12-14 (oz): operator tier in a private repo; public repo holds schema + public tier + map only
-- 2026-12-13 (oz): new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call
 
 ## fetch recipes — get dynamic data yourself
 
@@ -224,7 +224,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -360,35 +360,36 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## active fronts
 
-- agent-onboarding phase 2: knowledge store + search index + packs + tiered memory export, static-first; operator tier in a private repo (oz ruling 2026-12-14)
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern
-- blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod
+- agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 50 registered projects under the prod/preview switch pattern
+- blog: daily generated post + oz topic/archive posts, draft-gated
 
 ## blockers
 
-- canonical agent.casuconsulto.click is live serving preview by switch; prod flip is oz’s call
-- operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
+- true foreign-agent acting proof still needs an oz-minted token + a write-capable foreign agent; mechanics proven with simulated identity, enforcement binds declared identity until credential scoping lands
+- task-write path for foreign agents is not wired yet; proposals are the write-back route today
 
 ## decisions (provenance-labeled)
 
+- 2026-12-14 (oz): flip agent-onboarding switch to prod
+- 2026-12-14 (oz): WELCOME.md stays the front door; WELCOME.txt is a byte-identical twin for fetchers that reject .md, rename only if .md becomes a problem
+- 2026-12-14 (oz): phase 4 go: scoped acting credentials + acting drill; enforcement wiring after (driver/propose check grants mechanically)
+- 2026-12-14 (oz): phase 3 go: append-only proposal inbox + promotion flow; proposed is never canon
 - 2026-12-14 (oz): phase 2 go: store + query as static index/packs, tiered memory export with denylist gate
-- 2026-12-14 (oz): front door is WELCOME.md, not start.txt
-- 2026-12-14 (oz): static-first: instructions/fetch recipes over proxying; no new api service in phase 1
-- 2026-12-14 (oz): operator tier in a private repo; public repo holds schema + public tier + map only
-- 2026-12-13 (oz): new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call
 
 ## owed verifications
 
 - manifest reachability re-verified from outside tacitus's environment
 - player api namespace pin-down (404 at /player/ on 2026-12-14)
-- next cold-agent drill: task forcing manifest+state fetch, acting-tier proof (phase 4)
+- next cold-agent drill: task forcing manifest+state fetch; monthly cadence + freshness regeneration not yet scheduled
+- open oz calls: cads public description/counts intended? code-primer listed in map or kept unlisted?
 
 ## registered projects
 
@@ -671,7 +672,7 @@ supersedes: []
 ---
 # agent onboarding (agent-onboarding)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: front door (WELCOME.md) + map + portable knowledge store so any agent can onboard when tacitus is unavailable
 
@@ -707,7 +708,7 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
@@ -743,7 +744,7 @@ supersedes: []
 ---
 # deploy budget + driver (deploy-budget)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 
@@ -780,7 +781,7 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
@@ -816,7 +817,7 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
@@ -852,7 +853,7 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
@@ -888,7 +889,7 @@ supersedes: []
 ---
 # la.playa player (player)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web media player for oz + collaborators catalog: queue, playlists, visualizer, suno cover art, listen stats
 
@@ -925,7 +926,7 @@ supersedes: []
 ---
 # projects hub (projects-hub)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: card grid front door for the casuconsulto.click constellation, living-background identity, theme selector
 
@@ -962,7 +963,7 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
@@ -998,7 +999,7 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-14T09:15:01Z · source-hash aa133e6b54b8ed18 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T09:23:47Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 
