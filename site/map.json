@@ -1,9 +1,9 @@
 {
  "manifest_version": 1,
  "status": "public view; non-public entries reduced to name/tier/reachability",
- "generated_at": "2026-12-14T06:45:59Z",
+ "generated_at": "2026-12-14T06:51:25Z",
  "verified_at": "2026-12-14T00:35:00-06:00",
- "source_hash": "3788de5af267a203",
+ "source_hash": "58dc03c3b224544b",
  "entries": [
   {
    "contains": "card grid of casuconsulto.click projects",

@@ -1,6 +1,6 @@
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T06:45:59Z · source-hash 3788de5af267a203 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -84,7 +84,7 @@ active fronts:
 - blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod
 
 blockers:
-- canonical agent.casuconsulto.click dns + prod flip are oz-gated steps; preview is the born state
+- canonical agent.casuconsulto.click is live serving preview by switch; prod flip is oz’s call
 - operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
 
 recent decisions:
@@ -142,7 +142,7 @@ working as designed, not a failure.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-14T06:45:59Z · source-hash 3788de5af267a203 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -278,7 +278,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-14T06:45:59Z · source-hash 3788de5af267a203 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
@@ -291,7 +291,7 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## blockers
 
-- canonical agent.casuconsulto.click dns + prod flip are oz-gated steps; preview is the born state
+- canonical agent.casuconsulto.click is live serving preview by switch; prod flip is oz’s call
 - operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
 
 ## decisions (provenance-labeled)

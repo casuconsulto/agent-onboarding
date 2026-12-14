@@ -1,6 +1,6 @@
 # current state — public snapshot
 
-generated 2026-12-14T06:45:59Z · source-hash 3788de5af267a203 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-14T06:51:25Z · source-hash 58dc03c3b224544b · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (50 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
@@ -13,7 +13,7 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## blockers
 
-- canonical agent.casuconsulto.click dns + prod flip are oz-gated steps; preview is the born state
+- canonical agent.casuconsulto.click is live serving preview by switch; prod flip is oz’s call
 - operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly
 
 ## decisions (provenance-labeled)

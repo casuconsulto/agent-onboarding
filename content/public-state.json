@@ -1,1 +1,49 @@
-{"active_fronts":["agent-onboarding phase 1: public front door (WELCOME.md) + map + state snapshot, static-first; operator tier in a private repo (oz ruling 2026-12-14)","casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern","blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod"],"blockers":["canonical agent.casuconsulto.click dns + prod flip are oz-gated steps; preview is the born state","operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly"],"decisions":[{"by":"oz","date":"2026-12-14","decision":"front door is WELCOME.md, not start.txt"},{"by":"oz","date":"2026-12-14","decision":"static-first: instructions/fetch recipes over proxying; no new api service in phase 1"},{"by":"oz","date":"2026-12-14","decision":"operator tier in a private repo; public repo holds schema + public tier + map only"},{"by":"oz","date":"2026-12-13","decision":"new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call"},{"by":"oz","date":"2026-12-11","decision":"minimize tacitus entanglement; operator role documented for any sufficiently capable agent"}],"note":"curated public-safe state inputs. judgment lives here; rendering is generated. update same-session when state changes (spec 5.4).","owed_verifications":["cold-agent drill against the front door (spec section 10.5) — not yet run","manifest reachability re-verified from outside tacitus's environment","player api namespace pin-down (404 at /player/ on 2026-12-14)"],"unknown":["live switch modes and deploy ledger (operator api, token required; not in this public snapshot)","box service health beyond public surfaces (not probed for this snapshot)","anything in operator or oz-private tiers: absent here by design, not by omission"]}
+{
+ "active_fronts": [
+  "agent-onboarding phase 1: public front door (WELCOME.md) + map + state snapshot, static-first; operator tier in a private repo (oz ruling 2026-12-14)",
+  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes and ~48 registered projects under the prod/preview switch pattern",
+  "blog: daily generated post + oz topic/archive posts, draft-gated, switch on preview until oz flips prod"
+ ],
+ "blockers": [
+  "canonical agent.casuconsulto.click is live serving preview by switch; prod flip is oz\u2019s call",
+  "operator-tier and oz-private knowledge have no foreign-agent access path yet (phase 2+); the map says so plainly"
+ ],
+ "decisions": [
+  {
+   "by": "oz",
+   "date": "2026-12-14",
+   "decision": "front door is WELCOME.md, not start.txt"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-14",
+   "decision": "static-first: instructions/fetch recipes over proxying; no new api service in phase 1"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-14",
+   "decision": "operator tier in a private repo; public repo holds schema + public tier + map only"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-13",
+   "decision": "new projects deploy prod+preview, switch defaults to preview; flipping to prod is oz's call"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-11",
+   "decision": "minimize tacitus entanglement; operator role documented for any sufficiently capable agent"
+  }
+ ],
+ "note": "curated public-safe state inputs. judgment lives here; rendering is generated. update same-session when state changes (spec 5.4).",
+ "owed_verifications": [
+  "cold-agent drill against the front door (spec section 10.5) \u2014 not yet run",
+  "manifest reachability re-verified from outside tacitus's environment",
+  "player api namespace pin-down (404 at /player/ on 2026-12-14)"
+ ],
+ "unknown": [
+  "live switch modes and deploy ledger (operator api, token required; not in this public snapshot)",
+  "box service health beyond public surfaces (not probed for this snapshot)",
+  "anything in operator or oz-private tiers: absent here by design, not by omission"
+ ]
+}
