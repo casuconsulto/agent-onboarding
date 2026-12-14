@@ -212,9 +212,12 @@ with git access:
   python3 tools/propose.py --repo . --tier public --file proposal.md
   # commit + push, or open a pr. the validator refuses self-accepted
   # status, wrong tier, people/recovery/health material, emails,
-  # and secret-shaped content.
-without git access: give oz the formatted proposal in chat, exactly,
-and oz or tacitus files it verbatim with your asserted_by intact.
+  # and secret-shaped content. direct filing as agent:<name> also
+  # requires a live propose grant (checked mechanically, refusal
+  # audit-logged) — see acting section below.
+without git access or a grant: give oz the formatted proposal in
+chat, exactly, and oz or tacitus files it verbatim with your
+asserted_by intact.
 
 format:
   ---
@@ -251,9 +254,15 @@ fine-grained token) and handed over out of band — a grant references
 it by name only, never value. no shared long-lived tokens.
 
 to request authority: tell oz capability + scope + why + how long.
-before acting, check your grant; after acting, audit-log it
-(agent, capability, action, target, result, grant id) — refusals are
-audit events too. public audit counts: {CANONICAL}/audit/summary.json.
+enforcement is mechanical, not advisory: propose.py refuses
+agent/human filings without a live propose grant for the inbox
+tier, and the deploy driver (--as agent:<name>) refuses preview
+deploys without a live preview-deploy grant for that project;
+prod/service/ingest refuse non-operator identities always.
+refusals exit nonzero and audit-log themselves; completed actions
+audit-log automatically. logs unreachable = fail closed. agents
+without a grant hand oz the formatted proposal in chat for
+verbatim filing. public audit counts: {CANONICAL}/audit/summary.json.
 never do unasked: flip a switch, deploy prod, change dns, send
 messages as oz, read oz-private, or hold a raw secret. if oz asks
 you to flip/deploy, that is his call being exercised: confirm exact

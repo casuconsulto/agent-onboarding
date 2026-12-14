@@ -57,9 +57,11 @@ secrets (never agent-held raw; secret-pointer only).
    issues the grant record and hands over credential material out of
    band. never ask oz to paste a secret into chat if a safer channel
    exists; if chat is the channel, rotate after the incident.
-3. before acting, check the grant (`tools/grant.py check` or ask the
-   operator to). after acting, audit-log it. a refusal is also an
-   audit event.
+3. act through the sanctioned paths with your identity declared
+   (`propose.py` as `agent:<name>`, driver `--as agent:<name>`):
+   the tools check the grant mechanically and audit-log the
+   outcome, refusals included. `tools/grant.py check` remains as a
+   pre-flight probe.
 4. when done or expired, the grant is revoked and the token deleted.
    revocation stops future reads; it cannot un-read. scope as if
    anything read is retained by the agent's provider.
@@ -89,11 +91,51 @@ propose-write variant: contents read-and-write, and the agent works
 on a `proposals/<agent>` branch or opens a pr — never direct canon
 writes, never force-push. same expiry/revocation discipline.
 
+## enforcement (mechanical since 2026-12-14, oz approved)
+
+the phase 4 drill proposal (`drill-grant-enforcement-wiring`,
+promoted to canon) named the gap: check() existed but the acting
+paths didn't call it. now they do, via `authority_lib.enforce()`:
+
+- **propose.py**: filing as `agent:<name>`/`human:<name>` requires
+  a live `propose` grant with scope = inbox tier (`public` or
+  `operator`). refusal exits 1, files nothing, audit-logs itself.
+  successful filing audit-logs `ok` with the grant id; a filing
+  that fails after the door audit-logs `failed`. oz/tacitus exempt.
+  agents without a grant use the chat-filing route (oz/tacitus
+  files verbatim). `--check` stays pure validation.
+- **deploy driver**: `--as <identity>` (default `tacitus`, exempt,
+  default path unchanged). non-operator preview deploys require a
+  live `preview-deploy` grant scoped to exactly that project slug,
+  checked before anything deploys (dry-run included — it is the
+  grant probe; an allowed dry-run audit-logs nothing). prod and
+  service channels refuse non-operator identities always
+  (oz-approved; operator executes). refusal exits 8, deploys
+  nothing, audit-logs itself; completed agent deploys audit-log
+  `ok`/`failed` automatically. ledger requester becomes the
+  `--as` identity unless `--requester` was set explicitly.
+- **ingest**: mutating commands (ship/submit/activate/rollback)
+  refuse non-operator `--as` (or an `agent:`/`human:` requester)
+  always, exit 8, audit-logged. local `bundle` builds ungated.
+- **fail closed**: grants/audit logs or authority tooling
+  unreachable for a non-operator identity = refused, never
+  waved through. log locations: `$AGENT_ONBOARDING_GRANTS_LOG` /
+  `$AGENT_ONBOARDING_AUDIT_LOG` / `$AGENT_ONBOARDING_OPERATOR_DIR`,
+  default `~/workspace/agent-onboarding-operator`; driver finds
+  the tools via `$AGENT_ONBOARDING_TOOLS`, default
+  `~/workspace/agent-onboarding/tools`.
+- no manual audit step remains on the propose/driver paths.
+
 ## honest limits
 
-- enforcement is tooling-advisory until the driver and propose path
-  call check() themselves; the drill filed that as a proposal. a
-  determined agent with box access can act ungranted — the audit log
-  and grant ledger make that visible, not impossible.
+- enforcement binds the declared identity (`asserted_by`, `--as`).
+  a determined agent with box access can lie about identity or
+  bypass the tools entirely — git history, the driver ledger, and
+  the audit log make that visible, not impossible. credential
+  scoping (github tokens, box access) is the hard boundary; this
+  is the mechanical door + visibility layer.
+- task-write and other api capabilities are not yet wired into
+  their acting paths; propose + preview-deploy + prod/ingest
+  refusal are.
 - reads via github are not fully loggable; stated, not hidden.
 - no self-serve issuance. oz-issued manually (spec 13.5 default).
