@@ -126,7 +126,7 @@ def cmd_sync(a):
         ["ssh", "-i", "/home/hatch/.ssh/id_ed25519",
          "-o", "IdentitiesOnly=yes",
          "-o", "StrictHostKeyChecking=accept-new",
-         "-o", "ProxyCommand=none", EC2, f"cat {EC2_LOG} 2>/dev/null"],
+         "-o", "ProxyCommand=none", EC2, f"cat {EC2_LOG} 2>/dev/null || true"],
         capture_output=True, text=True)
     if remote.returncode != 0:
         print(f"sync: ec2 read failed: {remote.stderr.strip()}",
