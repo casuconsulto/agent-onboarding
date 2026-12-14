@@ -1,0 +1,14 @@
+# memory export — public tier
+
+generated 2026-12-14T07:31:31Z by tools/classify_export.py; ambiguous defaults more private (spec 5.4)
+rule-classified public entries from MEMORY.md/AGENTS.md. classification is conservative; absence here is not absence of knowledge.
+
+entries: 4
+
+- **Installable offline local apps (oz, Dec 13, 2026 ~16:35 CST):** trackist and all apps that make sense for it should offer install as local apps — launchable directly on his laptop, not just mobile — offline-capable, with saving tracks for offline playing/editing if desired; trackist player and tracker both offline. Ground truth at request: trackist + player already have manifests (ids / and /player, standalone) and 192/512 icons, but no service worker and no install-prompt UI, so neither loads offline; current module autosaves to IndexedDB and a VirtualFS (js/vfs.js, TrackerVirtualFS) already stores local songs; chiptune library is 849 files / 47M, so offline tracks should be explicit per-track saves, not blanket precache. la.playa already did the full offline sequence Dec 11 (sw shell + downloads + local files); wordspace/cybergnosis are PWAs. Scope/build order not yet ruled.
+
+- **Suno style tags (oz, Dec 9, 2026):** minimal description that hits the vibe, modelled on his old ʎʇılıq∀ʇsuı tag (two sentences, one job per clause, ~389 chars) — not over-the-top adjective-heavy tags. Never name artists outright (Suno doesn't like it); translate what makes an artist's music theirs into descriptive moves. Glitch, plunderphonics and musique concrète elements stay in.
+
+- *Ozmos Chronicles*: generative music/lyric project via Suno AI, original lyrics + a Drive archive of 215+ personal guitar recordings as audio seeds (11 Vogon Verse epubs). For ~9 months, ~95% of what oz has listened to is his own Suno-made music; he can identify AI music by ear. Spitballing an AI-music detection method with Gemini, pro-transparency, plans to have Gemini write it to the RAG. Suno tracks upload under `suno/🤔`; handmade music under `👁️`. Loose end: index rows 152–155 link to missing .md files (those tracks are Google Docs).
+
+- **Lyrics/ideas database (Nov 18, 2026):** oz wants a database of his lyrics, style/vibe descriptions, and audio seeds, seeded with everything he's written so far (252 drive lyrics: 161 ozmos + 91 old), with a space to explore/search it. He dumps ideas as they occur; the system occasionally prompts him with his own fragments — to finish them, or to stick two together and see what comes of it. Audio seeds get model-described (tempo/key/instruments/mood/vibe) and the description stored searchable, like his screenshot-indexer but for music. **Hard rule: never any AI-written lyrics unless specifically requested** (e.g. human vs ai or human + ai tracks). The system retrieves, juxtaposes, and prompts — it does not write lyrics.
