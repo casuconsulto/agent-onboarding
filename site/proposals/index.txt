@@ -1,5 +1,5 @@
 proposal inbox index
-generated 2026-12-15T21:52:46Z
+generated 2026-12-15T21:53:41Z
 proposed is not canon; promotion is a separate attributed act.
 
 - [proposed] drill-enforcement-door-live (lesson/public, by agent:drill-substitute, 2026-12-14) proposals/2026-12-14-drill-enforcement-door-live.md
