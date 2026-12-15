@@ -1,8 +1,8 @@
-<!-- small context pack; token estimate ~3361 -->
+<!-- small context pack; token estimate ~3546 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-14T18:37:12Z · source-hash 50d7ed3c43e9d012 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-15T21:52:46Z · source-hash 11fbe67b094a45a7 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -39,7 +39,7 @@ https://docs.casuconsulto.click/ · wiki (the person running it)
 https://wiki.casuconsulto.click/ · blog https://blog.casuconsulto.click/
 · player https://tunes.casuconsulto.click/ · apis under
 https://api.casuconsulto.click/ · code https://github.com/ozmos343
-(51 registered projects: agenda, agent-onboarding, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tacitus, tasks, tasks-preview, themes, wiki, wordspace.)
+(54 registered projects: agenda, agent-onboarding, ai-or-nah, aohell, art-plates, baph, blog, blog-api, blog-api-preview, cads, cads-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, game, gigglebitch, hardchats, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond-page, rhymecrafter, rng, roland-rack, suno-explorer, tacitus, tasks, tasks-preview, themes, wiki, wordspace.)
 
 ## the map (summary; full: https://agent.casuconsulto.click/manifest.txt)
 
@@ -83,20 +83,22 @@ values never in this system. reachability is stated per entry;
 ## current state (full: https://agent.casuconsulto.click/state/current.md)
 
 active fronts:
-- agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 50 registered projects under the prod/preview switch pattern
-- blog: daily generated post + oz topic/archive posts, draft-gated
+- agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz; weekly freshness regeneration scheduled (oz approved 2026-12-14)
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 54 registered projects under the prod/preview switch pattern (registry count checked 2026-12-15)
+- blog: live on prod (oz flipped 2026-12-14); tacitus daily posts auto-publish with no pre-review, intentional oz/joint posts keep their draft gate (oz, 2026-12-14)
+- bacchus-nauer: layered dsl language-kit spec landed 2026-12-15 (oz tapped spec-first; go core as central generator, python + javascript drivers); slice 1 not yet commissioned
+- themes v2: theme-as-directory-bundle spec + slice 1 built and preview-verified 2026-12-15 (24 themes, byte-parity, prod untouched); slice 2 and prod batches are oz's calls
 
 blockers:
 - true foreign-agent acting proof still needs an oz-minted token + a write-capable foreign agent; mechanics proven with simulated identity, enforcement binds declared identity until credential scoping lands
 - task-write path for foreign agents is not wired yet; proposals are the write-back route today
 
 recent decisions:
+- 2026-12-15 (oz): bacchus-nauer dsl kit: go core as central generator with python + javascript drivers (ts reference declined); definition is the only authored artifact
+- 2026-12-14 (oz): weekly freshness regeneration for agent-onboarding approved; token minting built (local driver + passcode-gated web minter), oz-minted token still owed for foreign acting proof
 - 2026-12-14 (oz): flip agent-onboarding switch to prod
 - 2026-12-14 (oz): WELCOME.md stays the front door; WELCOME.txt is a byte-identical twin for fetchers that reject .md, rename only if .md becomes a problem
 - 2026-12-14 (oz): phase 4 go: scoped acting credentials + acting drill; enforcement wiring after (driver/propose check grants mechanically)
-- 2026-12-14 (oz): phase 3 go: append-only proposal inbox + promotion flow; proposed is never canon
-- 2026-12-14 (oz): phase 2 go: store + query as static index/packs, tiered memory export with denylist gate
 
 ## fetch recipes — get dynamic data yourself
 
