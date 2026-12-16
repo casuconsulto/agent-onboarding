@@ -12,7 +12,7 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-16T22:03:49Z · source-hash 60d73aee8381d36e · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-16T22:04:35Z · source-hash 60d73aee8381d36e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
