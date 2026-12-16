@@ -12,7 +12,7 @@ supersedes: []
 ---
 # la.playa player (player)
 
-generated 2026-12-15T21:53:41Z · source-hash 11fbe67b094a45a7 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-16T22:03:49Z · source-hash 60d73aee8381d36e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web media player for oz + collaborators catalog: queue, playlists, visualizer, suno cover art, listen stats
 
