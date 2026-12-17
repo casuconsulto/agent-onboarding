@@ -1,5 +1,5 @@
 authority manifest — public view (spec 9, phase 4)
-generated 2026-12-17T22:03:45Z · source-hash 96d633fc2acec90e · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-17T22:04:22Z · source-hash 96d633fc2acec90e · manifest verified 2026-12-14T00:35:00-06:00
 grants are per-agent named, scoped, expiring, revocable,
 audit-logged. credential material is oz-minted in existing
 systems and referenced by name only. full operator detail
