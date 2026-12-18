@@ -12,7 +12,7 @@ supersedes: []
 ---
 # deploy budget + driver (deploy-budget)
 
-generated 2026-12-18T22:04:23Z · source-hash 1523f3e2a01f584a · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-18T22:05:49Z · source-hash 1523f3e2a01f584a · manifest verified 2026-12-14T00:35:00-06:00
 
 what: deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 

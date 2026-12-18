@@ -1,6 +1,6 @@
 {
  "authority_version": 1,
- "generated_at": "2026-12-18T22:04:23Z",
+ "generated_at": "2026-12-18T22:05:49Z",
  "source_hash": "1523f3e2a01f584a",
  "note": "public view; grants + audit log are operator-tier, append-only",
  "capabilities": [

@@ -12,7 +12,7 @@ supersedes: []
 ---
 # agent onboarding (agent-onboarding)
 
-generated 2026-12-18T22:04:23Z · source-hash 1523f3e2a01f584a · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-18T22:05:49Z · source-hash 1523f3e2a01f584a · manifest verified 2026-12-14T00:35:00-06:00
 
 what: front door (WELCOME.md) + map + portable knowledge store so any agent can onboard when tacitus is unavailable
 
