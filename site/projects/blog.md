@@ -12,7 +12,7 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-17T22:04:22Z · source-hash 96d633fc2acec90e · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-18T22:04:23Z · source-hash 1523f3e2a01f584a · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
