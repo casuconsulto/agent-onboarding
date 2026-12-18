@@ -1,16 +1,21 @@
 {
  "active_fronts": [
   "agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz; daily freshness regeneration scheduled (oz approved 2026-12-14, moved weekly to daily 2026-12-16)",
-  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 57 registered projects under the prod/preview switch pattern (registry count checked 2026-12-17; poop-structures added preview-only 2026-12-17 on oz's go, canonical host reserved not live; retention-pond registered prod; euthymia preview-only since 2026-12-16)",
+  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 62 registered projects under the prod/preview switch pattern (registry count checked 2026-12-18; sigsegv added preview-only 2026-12-18, canonical host reserved not live; shell/relay registry entries added in the 2026-12-18 vercel exit; poop-structures preview-only since 2026-12-17, canonical host reserved not live; retention-pond registered prod; euthymia preview-only since 2026-12-16)",
   "blog: live on prod (oz flipped 2026-12-14); tacitus daily posts auto-publish with no pre-review, intentional oz/joint posts keep their draft gate (oz, 2026-12-14); joint oz+tacitus hip-hop love letter published 2026-12-17",
   "bacchus-nauer: layered dsl language-kit spec landed 2026-12-15 (oz tapped spec-first; go core as central generator, python + javascript drivers); slice 1 flipped to prod by oz 2026-12-15, slice 2 (clauses) built and preview-verified 2026-12-16 (conformance fixtures 103x3); slice 2 prod flip is oz's call",
-  "themes v2: theme-as-directory-bundle spec + slice 1 built and preview-verified 2026-12-15 (24 themes, byte-parity); fonts shipped to prod 2026-12-16; slice 2 and remaining prod batches are oz's calls"
+  "themes v2: theme-as-directory-bundle spec + slice 1 built and preview-verified 2026-12-15 (24 themes, byte-parity); fonts shipped to prod 2026-12-16; global component registry (theme-selector + pet registered live, living-background + site-guide declared) and living pet behaviours shipped 2026-12-18, oz eyeball owed; slice 2 and remaining prod batches are oz's calls"
  ],
  "blockers": [
   "true foreign-agent acting proof still needs an oz-minted token + a write-capable foreign agent; mechanics proven with simulated identity, enforcement binds declared identity until credential scoping lands",
   "task-write path for foreign agents is not wired yet; proposals are the write-back route today"
  ],
  "decisions": [
+  {
+   "by": "oz",
+   "date": "2026-12-18",
+   "decision": "vercel is out; deploys go through the driver process and registry manifests to the box (canonical statics + shim routes), driver prod channel retired and hard-refused"
+  },
   {
    "by": "oz",
    "date": "2026-12-17",
