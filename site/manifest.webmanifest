@@ -1,0 +1,22 @@
+{
+  "name": "agent onboarding \u00b7 casuconsulto",
+  "short_name": "agent-onboarding",
+  "description": "the front door for an ai agent working with oz inside casuconsulto.click. the system owns its knowledge; agents are replaceable participants.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0e11",
+  "theme_color": "#0b0e11",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

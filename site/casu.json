@@ -1,0 +1,17 @@
+{
+  "embed": {
+    "web": true,
+    "identity": {
+      "title": "agent onboarding \u00b7 casuconsulto",
+      "description": "the front door for an ai agent working with oz inside casuconsulto.click. the system owns its knowledge; agents are replaceable participants.",
+      "canonical_url": "https://agent.casuconsulto.click/",
+      "image": "https://agent.casuconsulto.click/og-image.png",
+      "image_alt": "agent onboarding \u00b7 casuconsulto title card",
+      "twitter_card": "summary_large_image",
+      "theme_color": "#0b0e11",
+      "favicon": "/favicon.svg",
+      "manifest": "/manifest.webmanifest"
+    },
+    "image_asset": "og-image.png"
+  }
+}
