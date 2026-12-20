@@ -82,7 +82,7 @@ OPERATOR_SIGNALS = [
     "127.0.0.1", "endpoint", "bearer", "webhook", "daemon", "bouncer",
 ]
 PUBLIC_SIGNALS = [
-    "casuconsulto.click", "github.com/ozmos343", "open source",
+    "casuconsulto.click", "github.com/ozmos343", "github.com/casuconsulto", "open source",
     "public repo", "blog", "essay", "journal", "music", "album",
     "track", "song", "lyrics", "suno", "soundcloud", "spotify",
     "gigglebitch", "trackist", "etymography", "wordspace", "hub",

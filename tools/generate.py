@@ -126,7 +126,7 @@ tacitus (the usual operator agent) is unavailable. this file is the
 front door: read it and you can answer questions and work with oz
 inside the system instead of making him re-explain it. the system owns
 its knowledge; agents are replaceable participants. full spec:
-https://github.com/ozmos343/agent-onboarding/blob/master/SPEC.md
+https://github.com/casuconsulto/agent-onboarding/blob/master/SPEC.md
 byte-identical twin at {CANONICAL}/WELCOME.txt for fetchers that
 reject .md urls (oz ruling 2026-12-14: twin, not rename).
 
@@ -155,7 +155,7 @@ hub https://casuconsulto.click/ · docs (how the machine runs)
 https://docs.casuconsulto.click/ · wiki (the person running it)
 https://wiki.casuconsulto.click/ · blog https://blog.casuconsulto.click/
 · player https://tunes.casuconsulto.click/ · apis under
-https://api.casuconsulto.click/ · code https://github.com/ozmos343
+https://api.casuconsulto.click/ · code https://github.com/casuconsulto
 ({proj_line}.)
 
 ## the map (summary; full: {CANONICAL}/manifest.txt)
@@ -184,8 +184,8 @@ static snapshot first; for live data fetch the existing apis directly.
 no proxy layer exists or is needed (oz ruling 2026-12-14).
 
 {chr(10).join(recipes)}
-- project specs: `git clone https://github.com/ozmos343/specs`
-- any repo: `git clone https://github.com/ozmos343/<name>`
+- project specs: `git clone https://github.com/casuconsulto/specs`
+- any repo: `git clone https://github.com/casuconsulto/<name>`
 - context packs: {CANONICAL}/packs/small.md (this file) ·
   {CANONICAL}/packs/medium.md (welcome + map + state + project index) ·
   {CANONICAL}/packs/large.md (+ system knowledge + project pages +
@@ -209,7 +209,7 @@ edited in place, and promotion to canon is oz's or tacitus's
 attributed act, never yours.
 
 with git access:
-  git clone https://github.com/ozmos343/agent-onboarding
+  git clone https://github.com/casuconsulto/agent-onboarding
   # write proposal.md (format below), then validate + file:
   python3 tools/propose.py --repo . --tier public --file proposal.md
   # commit + push, or open a pr. the validator refuses self-accepted
@@ -413,7 +413,7 @@ the system owns its knowledge; agents are replaceable participants.</p>
 <li><a href="/proposals/index.txt">proposals/index.txt</a> — append-only proposal inbox; proposed is not canon</li>
 <li><a href="/authority.txt">authority.txt</a> / <a href="/authority.json">authority.json</a> — scoped acting capabilities, grantors, expiry, audit</li>
 <li><a href="/audit/summary.json">audit/summary.json</a> — per-agent audit counts (full log is operator-tier)</li>
-<li><a href="https://github.com/ozmos343/agent-onboarding">github repo</a> — spec, inventory, generator</li>
+<li><a href="https://github.com/casuconsulto/agent-onboarding">github repo</a> — spec, inventory, generator</li>
 </ul>
 <p class="stamp">{html.escape(stamp)}</p>
 </body></html>
@@ -443,7 +443,7 @@ the system owns its knowledge; agents are replaceable participants.</p>
         prev = reg.get("preview_host")
         specs = spec_links(specs_readme, slug)
         spec_md = "\n".join(f"- {d}: {t} — {link}" for d, t, link in specs) or \
-            "- no spec indexed under this slug; check https://github.com/ozmos343/specs"
+            "- no spec indexed under this slug; check https://github.com/casuconsulto/specs"
         page = f"""---
 id: project-{slug}
 kind: project
