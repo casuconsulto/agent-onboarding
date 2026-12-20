@@ -12,18 +12,18 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
-repo: https://github.com/ozmos343/hardchats
+repo: https://github.com/casuconsulto/hardchats
 canonical: https://hardchats.casuconsulto.click/
 preview: https://hardchats.preview.casuconsulto.click/
 
 state: live; multi-protocol backends are the next front
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -sI https://hardchats.casuconsulto.click/`
 conventions: born-preview switch pattern; deploys via driver only,

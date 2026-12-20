@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T22:05:48Z",
- "source_hash": "c1445f21aae48681",
+ "generated_at": "2026-12-20T22:04:31Z",
+ "source_hash": "18cdb73ce9a4319e",
  "note": "static search index; grep/fetch yourself, no query service (spec principle 10)",
  "entries": [
   {
@@ -94,12 +94,12 @@
    ]
   },
   {
-   "id": "github-ozmos343",
+   "id": "github-casuconsulto",
    "title": "github repos",
    "kind": "repo",
    "tier": "public",
    "reachability": "direct",
-   "url": "https://github.com/ozmos343",
+   "url": "https://github.com/casuconsulto",
    "keywords": [
     "code-first",
     "every",
@@ -115,7 +115,7 @@
    "kind": "repo",
    "tier": "public",
    "reachability": "direct",
-   "url": "https://github.com/ozmos343/specs",
+   "url": "https://github.com/casuconsulto/specs",
    "keywords": [
     "as",
     "every",
@@ -136,7 +136,7 @@
    "kind": "repo",
    "tier": "public",
    "reachability": "direct",
-   "url": "https://github.com/ozmos343/agent-onboarding",
+   "url": "https://github.com/casuconsulto/agent-onboarding",
    "keywords": [
     "+",
     "agent",
@@ -737,7 +737,7 @@
     "for",
     "generated",
     "handoffs",
-    "https://github.com/ozmos343/agent-onboarding/blob/master/spec.md]",
+    "https://github.com/casuconsulto/agent-onboarding/blob/master/spec.md]",
     "id:",
     "inbox),",
     "index),",

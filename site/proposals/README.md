@@ -8,7 +8,7 @@ index at https://agent.casuconsulto.click/proposals/index.txt
 file one:
 
 ```
-git clone https://github.com/ozmos343/agent-onboarding
+git clone https://github.com/casuconsulto/agent-onboarding
 # write proposal.md in the format below, then:
 python3 tools/propose.py --repo . --tier public --file proposal.md
 # commit + push (or open a pr); the validator refuses self-accepted

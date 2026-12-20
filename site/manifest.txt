@@ -1,5 +1,5 @@
 agent onboarding manifest — public view
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -32,22 +32,22 @@ contains: music player, oz + collaborators catalog
 location: https://tunes.casuconsulto.click/
 evidence: 200 unauthenticated
 
-## github-ozmos343 — github repos
+## github-casuconsulto — github repos
 kind: repo  tier: public  reachability: direct
 contains: every project repo, code-first
-location: https://github.com/ozmos343
-evidence: gh list: 66 public repos 2026-12-14
+location: https://github.com/casuconsulto
+evidence: org created by oz 2026-12-19; 87 repos transferred from ozmos343 same evening
 
 ## specs-history — specs history repo
 kind: repo  tier: public  reachability: direct
 contains: every project spec as written, with provenance index
-location: https://github.com/ozmos343/specs
+location: https://github.com/casuconsulto/specs
 evidence: 200; 101 specs
 
 ## agent-onboarding — this system
 kind: repo  tier: public  reachability: direct
 contains: spec, inventory, manifest for agent onboarding + knowledge store
-location: https://github.com/ozmos343/agent-onboarding
+location: https://github.com/casuconsulto/agent-onboarding
 evidence: 200; front door WELCOME.md not yet served
 
 ## code-primer — code primer pilot

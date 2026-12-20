@@ -12,18 +12,18 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
-repo: https://github.com/ozmos343/renoise-tracker
+repo: https://github.com/casuconsulto/renoise-tracker
 canonical: https://trackist.casuconsulto.click/
 preview: https://trackist.preview.casuconsulto.click/
 
 state: live at trackist subdomain under switch pattern; real-phone check owed
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -sI https://trackist.casuconsulto.click/`
 conventions: born-preview switch pattern; deploys via driver only,

@@ -1,15 +1,15 @@
-<!-- large context pack; token estimate ~12285; generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00 -->
+<!-- large context pack; token estimate ~12547; generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
 front door: read it and you can answer questions and work with oz
 inside the system instead of making him re-explain it. the system owns
 its knowledge; agents are replaceable participants. full spec:
-https://github.com/ozmos343/agent-onboarding/blob/master/SPEC.md
+https://github.com/casuconsulto/agent-onboarding/blob/master/SPEC.md
 byte-identical twin at https://agent.casuconsulto.click/WELCOME.txt for fetchers that
 reject .md urls (oz ruling 2026-12-14: twin, not rename).
 
@@ -38,8 +38,8 @@ hub https://casuconsulto.click/ · docs (how the machine runs)
 https://docs.casuconsulto.click/ · wiki (the person running it)
 https://wiki.casuconsulto.click/ · blog https://blog.casuconsulto.click/
 · player https://tunes.casuconsulto.click/ · apis under
-https://api.casuconsulto.click/ · code https://github.com/ozmos343
-(66 registered projects: agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, art-plates, blog, blog-api, blog-api-preview, blog-shell, cads, cads-preview, casu, casu-api, casu-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, euthymia, game, gigglebitch, hardchats, hardchats-relay, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, player-prod, poop-structures, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tasks-preview, themes, tunes-shell, wiki, wordspace.)
+https://api.casuconsulto.click/ · code https://github.com/casuconsulto
+(68 registered projects: agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, art-plates, blog, blog-api, blog-api-preview, blog-shell, cads, cads-preview, casu-api, casu-api-preview, casu-clown, casu-host-cloudzy, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, euthymia, game, gigglebitch, hardchats, hardchats-relay, infra, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, player-prod, poop-structures, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tasks-preview, themes, tunes-shell, wiki, wordspace.)
 
 ## the map (summary; full: https://agent.casuconsulto.click/manifest.txt)
 
@@ -48,9 +48,9 @@ https://api.casuconsulto.click/ · code https://github.com/ozmos343
 - [public/direct] wiki site — https://wiki.casuconsulto.click/
 - [public/direct] blog — https://blog.casuconsulto.click/
 - [public/direct] la.playa player — https://tunes.casuconsulto.click/
-- [public/direct] github repos — https://github.com/ozmos343
-- [public/direct] specs history repo — https://github.com/ozmos343/specs
-- [public/direct] this system — https://github.com/ozmos343/agent-onboarding
+- [public/direct] github repos — https://github.com/casuconsulto
+- [public/direct] specs history repo — https://github.com/casuconsulto/specs
+- [public/direct] this system — https://github.com/casuconsulto/agent-onboarding
 - [public/direct] code primer pilot — https://docs.casuconsulto.click/assets/code-primer-pilot.html
 - [public/direct] gigglebitch api — https://api.casuconsulto.click/
 - [public/direct] blog api — https://api.casuconsulto.click/blog
@@ -84,22 +84,22 @@ values never in this system. reachability is stated per entry;
 
 active fronts:
 - agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz; daily freshness regeneration scheduled (oz approved 2026-12-14, moved weekly to daily 2026-12-16)
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 66 registered projects under the prod/preview switch pattern (registry count checked 2026-12-19; casu, casu-api, casu-api-preview and ssr-host entries added 2026-12-19; sigsegv canonical live on prod 2026-12-19 after preview-only since 2026-12-18; shell/relay registry entries added in the 2026-12-18 vercel exit; poop-structures preview-only since 2026-12-17, canonical host reserved not live; retention-pond registered prod; euthymia preview-only since 2026-12-16)
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 68 registered projects under the prod/preview switch pattern (registry count checked 2026-12-20; infra panel entry renamed from casu and casu-host-cloudzy added 2026-12-19, casu-clown service entry added 2026-12-20; sigsegv canonical live on prod 2026-12-19; poop-structures preview-only since 2026-12-17, canonical host reserved not live; retention-pond registered prod; euthymia preview-only since 2026-12-16); code lives under the joint github org casuconsulto since the 2026-12-19 transfer of 87 repos from ozmos343 (new repos go under the org)
 - blog: live on prod (oz flipped 2026-12-14); tacitus daily posts auto-publish with no pre-review, intentional oz/joint posts keep their draft gate (oz, 2026-12-14); joint oz+tacitus hip-hop love letter published 2026-12-17
 - bacchus-nauer: layered dsl language-kit spec landed 2026-12-15 (oz tapped spec-first; go core as central generator, python + javascript drivers); slice 1 flipped to prod by oz 2026-12-15, slice 2 (clauses) built and preview-verified 2026-12-16 (conformance fixtures 103x3); slice 2 prod flip is oz's call
 - themes v2: theme-as-directory-bundle spec + slice 1 built and preview-verified 2026-12-15 (24 themes, byte-parity); fonts shipped to prod 2026-12-16; global component registry (theme-selector + pet registered live, living-background + site-guide declared) and living pet behaviours shipped 2026-12-18, oz eyeball owed; slice 2 and remaining prod batches are oz's calls
-- casu: system doctor/audit core plus admin panel v1 (read/audit only: status, doctor debt, git/discord flags, environments, projects); registry entry + panel preview live 2026-12-19 (oz picked registry + panel preview), canonical host reserved not live; canonical/auth decision and oz eyeball of panel shape owed
+- casu: system doctor/audit core plus infra admin panel (read/audit: status, doctor debt, git/discord flags, environments, projects); canonical infra flip executed and switch prod 2026-12-19 with passcode/passkey gate and mobile-width layout; embed/og identity gate live 2026-12-19 (declaration + rendered-output validation, prod blocks on embed debt); casu rag v1 built 2026-12-20 (operational-memory corpus, candidate generation with review-only promotion)
 
 blockers:
 - true foreign-agent acting proof still needs an oz-minted token + a write-capable foreign agent; mechanics proven with simulated identity, enforcement binds declared identity until credential scoping lands
 - task-write path for foreign agents is not wired yet; proposals are the write-back route today
 
 recent decisions:
+- 2026-12-20 (oz): casu rag v1 go: operational-memory corpus built first with candidate generation and review-only promotion; nothing auto-promotes to canon
+- 2026-12-20 (oz): tacitus may fix verified defects unprompted when a fix is identified in version-controlled work (commit/push/report); uncertain ideas still discussion-first, canonical prod flips still oz's call
+- 2026-12-19 (oz): joint github org casuconsulto: 87 repos transferred from ozmos343, tacitus343 stays org owner (oz confirmed 2026-12-19), new repos go under the org
+- 2026-12-19 (oz): embed/og identity is a deploy gate: web projects declare title/description/og/favicon/canonical up front; doctor/deploy validates declaration and rendered output, prod blocks on embed debt
 - 2026-12-19 (oz): casu admin panel: registry entry + panel preview go; preview is unauthenticated read/audit, canonical/auth still to decide
-- 2026-12-18 (oz): vercel is out; deploys go through the driver process and registry manifests to the box (canonical statics + shim routes), driver prod channel retired and hard-refused
-- 2026-12-17 (oz): ai transparency/provenance rider is a hard requirement on all ai-collaborative public output (what oz brought, what the ai brought, granular, at the end)
-- 2026-12-17 (oz): poop-structures proof preview go; preview-only, canonical host reserved not live
-- 2026-12-16 (oz): agent-onboarding freshness regeneration moved from weekly to daily (afternoon)
 
 ## fetch recipes — get dynamic data yourself
 
@@ -113,8 +113,8 @@ no proxy layer exists or is needed (oz ruling 2026-12-14).
 - `api-budget` (operator): `curl -s -H 'authorization: bearer <token>' https://api.casuconsulto.click/budget/` — token is oz-issued, ask oz; 401 means no/invalid token, relay that to oz, do not guess credentials.
 - `api-ssr` (operator): `curl -s -H 'authorization: bearer <token>' https://api.casuconsulto.click/ssr/` — token is oz-issued, ask oz; 401 means no/invalid token, relay that to oz, do not guess credentials.
 - `api-bidipoqo` (operator): `curl -s -H 'authorization: bearer <token>' https://api.casuconsulto.click/bidipoqo/` — token is oz-issued, ask oz; 401 means no/invalid token, relay that to oz, do not guess credentials.
-- project specs: `git clone https://github.com/ozmos343/specs`
-- any repo: `git clone https://github.com/ozmos343/<name>`
+- project specs: `git clone https://github.com/casuconsulto/specs`
+- any repo: `git clone https://github.com/casuconsulto/<name>`
 - context packs: https://agent.casuconsulto.click/packs/small.md (this file) ·
   https://agent.casuconsulto.click/packs/medium.md (welcome + map + state + project index) ·
   https://agent.casuconsulto.click/packs/large.md (+ system knowledge + project pages +
@@ -138,7 +138,7 @@ edited in place, and promotion to canon is oz's or tacitus's
 attributed act, never yours.
 
 with git access:
-  git clone https://github.com/ozmos343/agent-onboarding
+  git clone https://github.com/casuconsulto/agent-onboarding
   # write proposal.md (format below), then validate + file:
   python3 tools/propose.py --repo . --tier public --file proposal.md
   # commit + push, or open a pr. the validator refuses self-accepted
@@ -229,7 +229,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -262,22 +262,22 @@ contains: music player, oz + collaborators catalog
 location: https://tunes.casuconsulto.click/
 evidence: 200 unauthenticated
 
-## github-ozmos343 — github repos
+## github-casuconsulto — github repos
 kind: repo  tier: public  reachability: direct
 contains: every project repo, code-first
-location: https://github.com/ozmos343
-evidence: gh list: 66 public repos 2026-12-14
+location: https://github.com/casuconsulto
+evidence: org created by oz 2026-12-19; 87 repos transferred from ozmos343 same evening
 
 ## specs-history — specs history repo
 kind: repo  tier: public  reachability: direct
 contains: every project spec as written, with provenance index
-location: https://github.com/ozmos343/specs
+location: https://github.com/casuconsulto/specs
 evidence: 200; 101 specs
 
 ## agent-onboarding — this system
 kind: repo  tier: public  reachability: direct
 contains: spec, inventory, manifest for agent onboarding + knowledge store
-location: https://github.com/ozmos343/agent-onboarding
+location: https://github.com/casuconsulto/agent-onboarding
 evidence: 200; front door WELCOME.md not yet served
 
 ## code-primer — code primer pilot
@@ -365,19 +365,19 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
-deploy-budget registry (66 projects), content/public-state.json (curated).
+deploy-budget registry (68 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## active fronts
 
 - agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz; daily freshness regeneration scheduled (oz approved 2026-12-14, moved weekly to daily 2026-12-16)
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 66 registered projects under the prod/preview switch pattern (registry count checked 2026-12-19; casu, casu-api, casu-api-preview and ssr-host entries added 2026-12-19; sigsegv canonical live on prod 2026-12-19 after preview-only since 2026-12-18; shell/relay registry entries added in the 2026-12-18 vercel exit; poop-structures preview-only since 2026-12-17, canonical host reserved not live; retention-pond registered prod; euthymia preview-only since 2026-12-16)
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 68 registered projects under the prod/preview switch pattern (registry count checked 2026-12-20; infra panel entry renamed from casu and casu-host-cloudzy added 2026-12-19, casu-clown service entry added 2026-12-20; sigsegv canonical live on prod 2026-12-19; poop-structures preview-only since 2026-12-17, canonical host reserved not live; retention-pond registered prod; euthymia preview-only since 2026-12-16); code lives under the joint github org casuconsulto since the 2026-12-19 transfer of 87 repos from ozmos343 (new repos go under the org)
 - blog: live on prod (oz flipped 2026-12-14); tacitus daily posts auto-publish with no pre-review, intentional oz/joint posts keep their draft gate (oz, 2026-12-14); joint oz+tacitus hip-hop love letter published 2026-12-17
 - bacchus-nauer: layered dsl language-kit spec landed 2026-12-15 (oz tapped spec-first; go core as central generator, python + javascript drivers); slice 1 flipped to prod by oz 2026-12-15, slice 2 (clauses) built and preview-verified 2026-12-16 (conformance fixtures 103x3); slice 2 prod flip is oz's call
 - themes v2: theme-as-directory-bundle spec + slice 1 built and preview-verified 2026-12-15 (24 themes, byte-parity); fonts shipped to prod 2026-12-16; global component registry (theme-selector + pet registered live, living-background + site-guide declared) and living pet behaviours shipped 2026-12-18, oz eyeball owed; slice 2 and remaining prod batches are oz's calls
-- casu: system doctor/audit core plus admin panel v1 (read/audit only: status, doctor debt, git/discord flags, environments, projects); registry entry + panel preview live 2026-12-19 (oz picked registry + panel preview), canonical host reserved not live; canonical/auth decision and oz eyeball of panel shape owed
+- casu: system doctor/audit core plus infra admin panel (read/audit: status, doctor debt, git/discord flags, environments, projects); canonical infra flip executed and switch prod 2026-12-19 with passcode/passkey gate and mobile-width layout; embed/og identity gate live 2026-12-19 (declaration + rendered-output validation, prod blocks on embed debt); casu rag v1 built 2026-12-20 (operational-memory corpus, candidate generation with review-only promotion)
 
 ## blockers
 
@@ -386,11 +386,11 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## decisions (provenance-labeled)
 
+- 2026-12-20 (oz): casu rag v1 go: operational-memory corpus built first with candidate generation and review-only promotion; nothing auto-promotes to canon
+- 2026-12-20 (oz): tacitus may fix verified defects unprompted when a fix is identified in version-controlled work (commit/push/report); uncertain ideas still discussion-first, canonical prod flips still oz's call
+- 2026-12-19 (oz): joint github org casuconsulto: 87 repos transferred from ozmos343, tacitus343 stays org owner (oz confirmed 2026-12-19), new repos go under the org
+- 2026-12-19 (oz): embed/og identity is a deploy gate: web projects declare title/description/og/favicon/canonical up front; doctor/deploy validates declaration and rendered output, prod blocks on embed debt
 - 2026-12-19 (oz): casu admin panel: registry entry + panel preview go; preview is unauthenticated read/audit, canonical/auth still to decide
-- 2026-12-18 (oz): vercel is out; deploys go through the driver process and registry manifests to the box (canonical statics + shim routes), driver prod channel retired and hard-refused
-- 2026-12-17 (oz): ai transparency/provenance rider is a hard requirement on all ai-collaborative public output (what oz brought, what the ai brought, granular, at the end)
-- 2026-12-17 (oz): poop-structures proof preview go; preview-only, canonical host reserved not live
-- 2026-12-16 (oz): agent-onboarding freshness regeneration moved from weekly to daily (afternoon)
 
 ## owed verifications
 
@@ -401,7 +401,7 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## registered projects
 
-66 registered projects: agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, art-plates, blog, blog-api, blog-api-preview, blog-shell, cads, cads-preview, casu, casu-api, casu-api-preview, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, euthymia, game, gigglebitch, hardchats, hardchats-relay, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, player-prod, poop-structures, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tasks-preview, themes, tunes-shell, wiki, wordspace
+68 registered projects: agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, art-plates, blog, blog-api, blog-api-preview, blog-shell, cads, cads-preview, casu-api, casu-api-preview, casu-clown, casu-host-cloudzy, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, discourse-preview, docs, essays-reader, euthymia, game, gigglebitch, hardchats, hardchats-relay, infra, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, music, orchestration, ozmos-343, player, player-api, player-api-preview, player-prod, poop-structures, preview-host, projects-hub, ransom, ransom-preview, recomp-launcher, registry, registry-preview, renoise-tracker, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tasks-preview, themes, tunes-shell, wiki, wordspace
 
 ## unknown / not checked
 
@@ -501,7 +501,7 @@ asserted_by: tacitus
 reviewed_by: oz
 created: 2026-12-14
 updated: 2026-12-14
-sources: [https://agent.casuconsulto.click/WELCOME.md, https://github.com/ozmos343/agent-onboarding/blob/master/SPEC.md]
+sources: [https://agent.casuconsulto.click/WELCOME.md, https://github.com/casuconsulto/agent-onboarding/blob/master/SPEC.md]
 supersedes: []
 ---
 # system architecture
@@ -680,11 +680,11 @@ supersedes: []
 ---
 # agent onboarding (agent-onboarding)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: front door (WELCOME.md) + map + portable knowledge store so any agent can onboard when tacitus is unavailable
 
-repo: https://github.com/ozmos343/agent-onboarding
+repo: https://github.com/casuconsulto/agent-onboarding
 canonical: https://agent.casuconsulto.click/
 preview: https://agent.preview.casuconsulto.click/
 
@@ -716,18 +716,18 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
-repo: https://github.com/ozmos343/blog
+repo: https://github.com/casuconsulto/blog
 canonical: https://blog.casuconsulto.click/
 preview: https://blog.preview.casuconsulto.click/
 
 state: canonical live serving preview by switch; daily generation ~05:00 america/chicago
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -s https://api.casuconsulto.click/blog`
 conventions: born-preview switch pattern; deploys via driver only,
@@ -752,11 +752,11 @@ supersedes: []
 ---
 # deploy budget + driver (deploy-budget)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 
-repo: https://github.com/ozmos343/deploy-budget
+repo: https://github.com/casuconsulto/deploy-budget
 canonical: https://api.casuconsulto.click/
 preview: https://budget.preview.casuconsulto.click/
 
@@ -789,18 +789,18 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
-repo: https://github.com/ozmos343/docs-site
+repo: https://github.com/casuconsulto/docs-site
 canonical: https://docs.casuconsulto.click/
 preview: https://docs.preview.casuconsulto.click/
 
 state: live; code-primer pilot published unlisted under docs assets
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -sI https://docs.casuconsulto.click/`
 conventions: born-preview switch pattern; deploys via driver only,
@@ -825,18 +825,18 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
-repo: https://github.com/ozmos343/gigglebitch
+repo: https://github.com/casuconsulto/gigglebitch
 canonical: https://glitch.casuconsulto.click/
 preview: https://glitch.preview.casuconsulto.click/
 
 state: live; api self-describing at api.casuconsulto.click root
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -s https://api.casuconsulto.click/`
 conventions: born-preview switch pattern; deploys via driver only,
@@ -861,18 +861,18 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
-repo: https://github.com/ozmos343/hardchats
+repo: https://github.com/casuconsulto/hardchats
 canonical: https://hardchats.casuconsulto.click/
 preview: https://hardchats.preview.casuconsulto.click/
 
 state: live; multi-protocol backends are the next front
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -sI https://hardchats.casuconsulto.click/`
 conventions: born-preview switch pattern; deploys via driver only,
@@ -897,11 +897,11 @@ supersedes: []
 ---
 # la.playa player (player)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web media player for oz + collaborators catalog: queue, playlists, visualizer, suno cover art, listen stats
 
-repo: https://github.com/ozmos343/player
+repo: https://github.com/casuconsulto/player
 canonical: https://tunes.casuconsulto.click/
 preview: https://tunes.preview.casuconsulto.click/
 
@@ -934,11 +934,11 @@ supersedes: []
 ---
 # projects hub (projects-hub)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: card grid front door for the casuconsulto.click constellation, living-background identity, theme selector
 
-repo: https://github.com/ozmos343/projects-hub
+repo: https://github.com/casuconsulto/projects-hub
 canonical: https://casuconsulto.click/
 preview: https://hub.preview.casuconsulto.click/
 
@@ -971,18 +971,18 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
-repo: https://github.com/ozmos343/renoise-tracker
+repo: https://github.com/casuconsulto/renoise-tracker
 canonical: https://trackist.casuconsulto.click/
 preview: https://trackist.preview.casuconsulto.click/
 
 state: live at trackist subdomain under switch pattern; real-phone check owed
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -sI https://trackist.casuconsulto.click/`
 conventions: born-preview switch pattern; deploys via driver only,
@@ -1007,11 +1007,11 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 
-repo: https://github.com/ozmos343/themes
+repo: https://github.com/casuconsulto/themes
 canonical: https://themes.casuconsulto.click/
 preview: https://themes.preview.casuconsulto.click/
 

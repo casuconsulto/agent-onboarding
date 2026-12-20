@@ -12,18 +12,18 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
-repo: https://github.com/ozmos343/gigglebitch
+repo: https://github.com/casuconsulto/gigglebitch
 canonical: https://glitch.casuconsulto.click/
 preview: https://glitch.preview.casuconsulto.click/
 
 state: live; api self-describing at api.casuconsulto.click root
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -s https://api.casuconsulto.click/`
 conventions: born-preview switch pattern; deploys via driver only,

@@ -1,9 +1,9 @@
 {
  "manifest_version": 1,
  "status": "public view; non-public entries reduced to name/tier/reachability",
- "generated_at": "2026-12-19T22:05:48Z",
+ "generated_at": "2026-12-20T22:04:31Z",
  "verified_at": "2026-12-14T00:35:00-06:00",
- "source_hash": "c1445f21aae48681",
+ "source_hash": "18cdb73ce9a4319e",
  "entries": [
   {
    "contains": "card grid of casuconsulto.click projects",
@@ -57,10 +57,10 @@
   },
   {
    "contains": "every project repo, code-first",
-   "evidence": "gh list: 66 public repos 2026-12-14",
-   "id": "github-ozmos343",
+   "evidence": "org created by oz 2026-12-19; 87 repos transferred from ozmos343 same evening",
+   "id": "github-casuconsulto",
    "kind": "repo",
-   "location": "https://github.com/ozmos343",
+   "location": "https://github.com/casuconsulto",
    "name": "github repos",
    "reachability": "direct",
    "tier": "public"
@@ -70,7 +70,7 @@
    "evidence": "200; 101 specs",
    "id": "specs-history",
    "kind": "repo",
-   "location": "https://github.com/ozmos343/specs",
+   "location": "https://github.com/casuconsulto/specs",
    "name": "specs history repo",
    "reachability": "direct",
    "tier": "public"
@@ -80,7 +80,7 @@
    "evidence": "200; front door WELCOME.md not yet served",
    "id": "agent-onboarding",
    "kind": "repo",
-   "location": "https://github.com/ozmos343/agent-onboarding",
+   "location": "https://github.com/casuconsulto/agent-onboarding",
    "name": "this system",
    "reachability": "direct",
    "tier": "public"

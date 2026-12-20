@@ -12,18 +12,18 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
-repo: https://github.com/ozmos343/blog
+repo: https://github.com/casuconsulto/blog
 canonical: https://blog.casuconsulto.click/
 preview: https://blog.preview.casuconsulto.click/
 
 state: canonical live serving preview by switch; daily generation ~05:00 america/chicago
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -s https://api.casuconsulto.click/blog`
 conventions: born-preview switch pattern; deploys via driver only,

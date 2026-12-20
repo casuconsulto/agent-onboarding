@@ -7,7 +7,7 @@ asserted_by: tacitus
 reviewed_by: oz
 created: 2026-12-14
 updated: 2026-12-14
-sources: [https://agent.casuconsulto.click/WELCOME.md, https://github.com/ozmos343/agent-onboarding/blob/master/SPEC.md]
+sources: [https://agent.casuconsulto.click/WELCOME.md, https://github.com/casuconsulto/agent-onboarding/blob/master/SPEC.md]
 supersedes: []
 ---
 # system architecture

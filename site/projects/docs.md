@@ -12,18 +12,18 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
-repo: https://github.com/ozmos343/docs-site
+repo: https://github.com/casuconsulto/docs-site
 canonical: https://docs.casuconsulto.click/
 preview: https://docs.preview.casuconsulto.click/
 
 state: live; code-primer pilot published unlisted under docs assets
 
 specs:
-- no spec indexed under this slug; check https://github.com/ozmos343/specs
+- no spec indexed under this slug; check https://github.com/casuconsulto/specs
 
 verify live: `curl -sI https://docs.casuconsulto.click/`
 conventions: born-preview switch pattern; deploys via driver only,

@@ -12,11 +12,11 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-19T22:05:48Z · source-hash c1445f21aae48681 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-20T22:04:31Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 
-repo: https://github.com/ozmos343/themes
+repo: https://github.com/casuconsulto/themes
 canonical: https://themes.casuconsulto.click/
 preview: https://themes.preview.casuconsulto.click/
 
