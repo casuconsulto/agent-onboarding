@@ -12,7 +12,7 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-21T22:04:26Z · source-hash eacc948cdf11da54 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-21T22:05:14Z · source-hash eacc948cdf11da54 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 
