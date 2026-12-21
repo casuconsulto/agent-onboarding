@@ -1,5 +1,7 @@
 # agent-onboarding — index
 
+what it is: the front door for an ai agent working with oz inside casuconsulto.click. the system owns its knowledge; agents are replaceable participants.
+
 agents: read this first. generated 2026-12-20 from deploy-budget registry + directory listing (casu doctor debt batch); edit freely, facts over prose.
 
 registry projects served from this directory:
