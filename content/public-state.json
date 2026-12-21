@@ -1,7 +1,7 @@
 {
  "active_fronts": [
   "agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz; daily freshness regeneration scheduled (oz approved 2026-12-14, moved weekly to daily 2026-12-16)",
-  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 68 registered projects under the prod/preview switch pattern (registry count checked 2026-12-20; infra panel entry renamed from casu and casu-host-cloudzy added 2026-12-19, casu-clown service entry added 2026-12-20; sigsegv canonical live on prod 2026-12-19; poop-structures preview-only since 2026-12-17, canonical host reserved not live; retention-pond registered prod; euthymia preview-only since 2026-12-16); code lives under the joint github org casuconsulto since the 2026-12-19 transfer of 87 repos from ozmos343 (new repos go under the org)",
+  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 64 registered projects under the prod/preview switch pattern (registry checked 2026-12-21; preview twins merged into base properties, renoise-tracker renamed trackist, approve/harness-gate/rd2000-image-player added 2026-12-21, casu-gitlog 2026-12-20; sigsegv prod 2026-12-19; poop-structures preview-only since 2026-12-17; retention-pond prod; euthymia preview-only since 2026-12-16); code under joint github org casuconsulto since 2026-12-19 transfer of 87 repos from ozmos343",
   "blog: live on prod (oz flipped 2026-12-14); tacitus daily posts auto-publish with no pre-review, intentional oz/joint posts keep their draft gate (oz, 2026-12-14); joint oz+tacitus hip-hop love letter published 2026-12-17",
   "bacchus-nauer: layered dsl language-kit spec landed 2026-12-15 (oz tapped spec-first; go core as central generator, python + javascript drivers); slice 1 flipped to prod by oz 2026-12-15, slice 2 (clauses) built and preview-verified 2026-12-16 (conformance fixtures 103x3); slice 2 prod flip is oz's call",
   "themes v2: theme-as-directory-bundle spec + slice 1 built and preview-verified 2026-12-15 (24 themes, byte-parity); fonts shipped to prod 2026-12-16; global component registry (theme-selector + pet registered live, living-background + site-guide declared) and living pet behaviours shipped 2026-12-18, oz eyeball owed; slice 2 and remaining prod batches are oz's calls",
@@ -12,6 +12,21 @@
   "task-write path for foreign agents is not wired yet; proposals are the write-back route today"
  ],
  "decisions": [
+  {
+   "by": "oz",
+   "date": "2026-12-21",
+   "decision": "verify first, always: where a check exists (registry, source, live endpoint, git log), verify before asserting; memory is a pointer, never the check"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-20",
+   "decision": "mobile-first + sensible desktop on every project: mobile shows the core surface only, plumbing behind expandables, no overflow at 390px"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-20",
+   "decision": "passkeys are one credential everywhere: shared auth shape (discoverable, internal+hybrid transports, shared store, rp casuconsulto.click); new surfaces reuse it, never a fresh store"
+  },
   {
    "by": "oz",
    "date": "2026-12-20",
