@@ -12,13 +12,13 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-20T22:05:28Z · source-hash 18cdb73ce9a4319e · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-21T22:04:26Z · source-hash eacc948cdf11da54 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
 repo: https://github.com/casuconsulto/renoise-tracker
-canonical: https://trackist.casuconsulto.click/
-preview: https://trackist.preview.casuconsulto.click/
+canonical: none registered
+preview: none registered
 
 state: live at trackist subdomain under switch pattern; real-phone check owed
 

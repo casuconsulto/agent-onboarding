@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-20T22:05:28Z",
- "source_hash": "18cdb73ce9a4319e",
+ "generated_at": "2026-12-21T22:04:26Z",
+ "source_hash": "eacc948cdf11da54",
  "note": "static search index; grep/fetch yourself, no query service (spec principle 10)",
  "entries": [
   {
