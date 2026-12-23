@@ -1,6 +1,6 @@
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-22T22:06:41Z · source-hash 4ef1592a20e171e2 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-23T22:04:28Z · source-hash e6d783a276154f3d · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -37,7 +37,7 @@ https://docs.casuconsulto.click/ · wiki (the person running it)
 https://wiki.casuconsulto.click/ · blog https://blog.casuconsulto.click/
 · player https://tunes.casuconsulto.click/ · apis under
 https://api.casuconsulto.click/ · code https://github.com/casuconsulto
-(69 registered projects: affect-api, agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, approve, art-plates, blog, blog-api, blog-shell, cads, casu-api, casu-clown, casu-dl, casu-gitlog, casu-host-cloudzy, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, docs, essays-reader, euthymia, game, gigglebitch, hardchats, hardchats-relay, harness-gate, infra, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-mirror, metapoiesis, music, orchestration, ozmos-343, player, player-api, player-prod, poop-structures, preview-host, projects-hub, ransom, rd2000-image-player, reaction-prosthesis, recomp-launcher, redline, registry, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, themes, trackist, tunes-shell, wiki, wordspace.)
+(73 registered projects: affect-api, agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, approve, art-plates, blog, blog-api, blog-shell, cads, casu-api, casu-clown, casu-dl, casu-gitlog, casu-host-cloudzy, cybergnosis, daily, dashboard, deploy-budget, digest-api, discourse, docs, elicit, essays-reader, euthymia, game, gigglebitch, hardchats, hardchats-relay, harness-gate, infra, ipa-playground, journal-reader, kinesys, living-wiki-explorer, lyrics-database, markus-judge, markus-mirror, metapoiesis, music, orchestration, ozmos-343, player, player-api, player-prod, poop-structures, preview-host, projects-hub, ransom, rd2000-image-player, reaction-prosthesis, recomp-launcher, redline, registry, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, themes, trackist, trackist-projects, tunes-shell, vault, wiki, wordspace.)
 
 ## the map (summary; full: https://agent.casuconsulto.click/manifest.txt)
 
@@ -82,7 +82,7 @@ values never in this system. reachability is stated per entry;
 
 active fronts:
 - agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod (front door, tiered store/export, proposal inbox, scoped grants/audit, driver/propose grant checks); switch flipped to prod by oz; daily freshness regeneration scheduled (oz approved 2026-12-14, moved weekly to daily 2026-12-16)
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 69 registered projects under the prod/preview switch pattern (registry checked 2026-12-22; affect-api/casu-dl/metapoiesis/reaction-prosthesis/redline added 2026-12-22; sigsegv prod 2026-12-19; poop-structures preview-only since 2026-12-17; euthymia preview-only since 2026-12-16); code under joint github org casuconsulto since 2026-12-19
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes and 73 registered projects under the prod/preview switch pattern (registry checked 2026-12-23; elicit/markus-judge/trackist-projects/vault added 2026-12-23; affect-api/casu-dl/metapoiesis/reaction-prosthesis/redline added 2026-12-22; sigsegv prod 2026-12-19; poop-structures preview-only since 2026-12-17; euthymia preview-only since 2026-12-16); code under joint github org casuconsulto since 2026-12-19
 - blog: live on prod (oz flipped 2026-12-14); tacitus daily posts auto-publish with no pre-review, intentional oz/joint posts keep their draft gate (oz, 2026-12-14); joint oz+tacitus hip-hop love letter published 2026-12-17
 - bacchus-nauer: layered dsl language-kit spec landed 2026-12-15 (oz tapped spec-first; go core as central generator, python + javascript drivers); slice 1 flipped to prod by oz 2026-12-15, slice 2 (clauses) built and preview-verified 2026-12-16 (conformance fixtures 103x3); slice 2 prod flip is oz's call
 - themes v2: theme-as-directory-bundle spec + slice 1 built and preview-verified 2026-12-15 (24 themes, byte-parity); fonts shipped to prod 2026-12-16; global component registry (theme-selector + pet registered live, living-background + site-guide declared) and living pet behaviours shipped 2026-12-18, oz eyeball owed; slice 2 and remaining prod batches are oz's calls
@@ -94,11 +94,11 @@ blockers:
 - task-write path for foreign agents is not wired yet; proposals are the write-back route today
 
 recent decisions:
+- 2026-12-23 (oz): vertical cards are not the primary mobile aesthetic: scrolling is for text, not interface; switch units/panes instead of scrolling through interface, vertical stacks only where order is the meaning
+- 2026-12-23 (oz): no-mockup-wording and no-over-explaining scope widened beyond production ui to everything finished oz reads (pdfs, documents, decks, artifacts); dev/preview/internal working notes exempt
+- 2026-12-23 (oz): new infrastructure pieces are born visible in casu: at least a stub casu module (verb namespace + doctor debt-by-name) and an infra viewer entry if sensible
+- 2026-12-22 (oz): units get panes, scrolling is for reading: sidebar tabs desktop / hamburger slide-in mobile, each unit its own pane with a tab bar that reads as tabs; no scroll-through-chunks for sets of units
 - 2026-12-22 (oz): no mockup wording in production ui: prod chrome never narrates how it is built; plain canonical/preview + generated local time; dev/preview exempt
-- 2026-12-22 (oz): no over-explaining copy in production: prod copy does not do the reader's concluding; dev exempt
-- 2026-12-22 (oz): passkeys are per-host rp (supersedes 2026-12-20 one-credential-everywhere): rp = property host, residentKey required, internal+hybrid, shared store keyed by rp_id, re-enroll once per surface
-- 2026-12-21 (oz): verify first, always: where a check exists (registry, source, live endpoint, git log), verify before asserting; memory is a pointer, never the check
-- 2026-12-20 (oz): mobile-first + sensible desktop on every project: mobile shows the core surface only, plumbing behind expandables, no overflow at 390px
 
 ## fetch recipes — get dynamic data yourself
 
