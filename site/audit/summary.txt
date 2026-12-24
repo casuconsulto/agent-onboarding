@@ -1,5 +1,5 @@
 audit summary — public counts only
-generated 2026-12-24T22:03:35Z · source-hash 1845bfb4dd5cc3ae · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-24T22:05:00Z · source-hash 1845bfb4dd5cc3ae · manifest verified 2026-12-14T00:35:00-06:00
 events: 15 · agents: agent:drill-substitute, tacitus · last event: 2026-12-14T08:44:04Z
 by capability: {'propose': 6, 'preview-deploy': 6, 'switch-flip': 1, 'task-write': 1, 'prod-deploy': 1}
 by result: {'ok': 8, 'refused': 7}
