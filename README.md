@@ -39,7 +39,10 @@ agent-facing entry point. full design: [SPEC.md](SPEC.md).
   attributed act. proposed is not canon.
 - **proves it with drills.** `drills/` holds cold-agent exercises:
   onboarding is considered working when a foreign agent does real work
-  from the front door, not when the documentation merely exists.
+  from the front door, not when the documentation merely exists. a
+  foreign agent has onboarded cold through this door, retrieved, and
+  contributed a proposal with the boundary intact; the current state
+  of that proof is recorded in `content/public-state.json`.
 
 ## how it works
 
@@ -53,8 +56,10 @@ toolkit around the store: filing and promoting proposals
 (`token.py`, `grant.py`), classification of exports
 (`classify_export.py`), audit logs (`audit.py`), and reconciliation
 (`reconcile.py`). acting authority — letting a foreign agent actually
-do things, not just read and propose — is a later, grant-gated tier;
-see `docs/acting-tier.md` and `docs/token-issuance-design.md`. the
+do things, not just read and propose — is grant-gated: scoped tokens
+and grants exist (`token.py`, `grant.py`), and write-back runs
+through proposals; see `docs/acting-tier.md` and
+`docs/token-issuance-design.md`. the
 private operator-side state (grants log, audit log) lives in a
 separate private companion repo, not here.
 

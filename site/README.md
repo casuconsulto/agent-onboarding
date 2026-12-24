@@ -7,12 +7,13 @@ preview: https://agent.preview.casuconsulto.click/
 
 type: static · tier: personal-canonical · hosting: cloudzy-generic-preview
 
-static site, no build step unless a build script sits beside this file.
-deployments go through the casu deploy driver (deploy-budget registry,
-manifest slug `agent-onboarding`); success = driver token observed live, never a
-hand copy. agents: read `index.md` first where present — it carries the
-registry facts and directory map. casu plug-in declaration: `casu-plugin.js`
-where present; embed identity: `casu.json` where present.
+generated static site — regenerate with `python3 ../tools/generate.py`,
+do not hand-edit the generated pages. deployments go through the casu
+deploy driver (deploy-budget registry, manifest slug
+`agent-onboarding`); success = driver token observed live, never a
+hand copy. `index.md` carries the registry facts and directory map;
+`casu-plugin.js` is the casu plug-in declaration; `casu.json` is the
+embed identity.
 
 this directory is the generated static site face; the repo root (`../README.md`, `../SPEC.md`) carries the system docs, content, and tests.
 
@@ -46,5 +47,3 @@ vercel.json
 welcome.json
 ```
 
-readme generated 2026-12-21 (casu doctor missing-docs batch) from
-verified registry + index.md facts; edit freely, facts over prose.
