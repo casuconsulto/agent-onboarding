@@ -1,7 +1,7 @@
 {
  "name": "agent-onboarding",
- "generated_at": "2026-12-23T22:05:20Z",
- "source_hash": "e6d783a276154f3d",
+ "generated_at": "2026-12-24T03:37:17Z",
+ "source_hash": "02825a6fb168b03e",
  "front_door": "https://agent.casuconsulto.click/WELCOME.md",
  "front_door_txt": "https://agent.casuconsulto.click/WELCOME.txt",
  "manifest": "https://agent.casuconsulto.click/map.json",
@@ -27,5 +27,5 @@
   "https://agent.casuconsulto.click/projects/hardchats.md",
   "https://agent.casuconsulto.click/projects/themes.md"
  ],
- "welcome_token_estimate": 3999
+ "welcome_token_estimate": 3991
 }
