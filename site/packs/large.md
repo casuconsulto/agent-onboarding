@@ -1,8 +1,8 @@
-<!-- large context pack; token estimate ~12313; generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00 -->
+<!-- large context pack; token estimate ~12457; generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -39,7 +39,7 @@ https://docs.casuconsulto.click/ · wiki (the person running it)
 https://wiki.casuconsulto.click/ · blog https://blog.casuconsulto.click/
 · player https://tunes.casuconsulto.click/ · apis under
 https://api.casuconsulto.click/ · code https://github.com/casuconsulto
-(92 registered projects: 343-harness, affect-api, agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, approve, art-plates, bgutil-pot, bidipoqo, blog, blog-api, blog-shell, bownser, bownser-archive, cads, casu-api, casu-clown, casu-discord-admin, casu-dl, casu-gitlog, casu-host-cloudzy, casu-mcp, cybergnosis, daily, dashboard, deploy-budget, digest-api, diglet, discourse, docs, elicit, essays-reader, euthymia, game, gigglebitch, gigglebitch-api, gigglebitch-renderer, hardchats, hardchats-relay, harness-gate, host-router, infra, ipa-playground, journal-reader, kinesys, lazy-node-host, lazy-python-host, living-wiki-explorer, lyrics-database, markus-judge, markus-mirror, metapoiesis, music, orchestration, ozmos-343, pentest, player, player-api, player-prod, poop-structures, preview-host, projects-hub, ransom, rd2000-image-player, reaction-prosthesis, recomp-launcher, redline, registry, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tcpbot, themes, toys-host, trackist, trackist-projects, tunes-shell, up, vault, vercel-shim, wanderlust, wiki, wordspace.)
+(95 registered projects: 343-harness, affect-api, agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, approve, art-plates, bgutil-pot, bidipoqo, blog, blog-api, blog-shell, bownser, bownser-archive, cads, casu-api, casu-clown, casu-discord-admin, casu-dl, casu-gitlog, casu-host-cloudzy, casu-mcp, cybergnosis, daily, dashboard, deploy-budget, digest-api, diglet, discourse, docs, elicit, essays-reader, euthymia, game, gigglebitch, gigglebitch-api, gigglebitch-renderer, gmp, gmp-spike, hardchats, hardchats-relay, harness-gate, host-router, infra, ipa-playground, journal-reader, kinesys, lazy-node-host, lazy-python-host, living-wiki-explorer, lyrics-database, markus-judge, markus-mirror, metapoiesis, music, orchestration, ozmos-343, pentest, player, player-api, player-prod, poop-structures, preview-host, projects-hub, ransom, rd2000-image-player, reaction-prosthesis, recomp-launcher, redline, registry, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tcpbot, themes, toys-host, trackist, trackist-projects, tunes-shell, up, vault, vercel-shim, wanderlust, wanderlust-private, wiki, wordspace.)
 
 ## the map (summary; full: https://agent.casuconsulto.click/manifest.txt)
 
@@ -83,30 +83,31 @@ values never in this system. reachability is stated per entry;
 ## current state (full: https://agent.casuconsulto.click/state/current.md)
 
 active fronts:
+- casu-deck core extraction specced 2026-12-27: module owns its domain, shared logic gets a broker module (la.broker capability matching), core holds only shell; la.playa becomes its own module; build not started, surfaces/supervisor specs in parallel
+- gmod media player: slice 1 proven end-to-end on device 2026-12-26, jellyfin/library slice built, oz test owed; backend runs on host, joiners install nothing
 - foreign-agent proof done 2026-12-23: gemini onboarded cold via casu mcp narrow grant, retrieved, contributed; front door inside mcp (casu_welcome)
 - agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod; daily freshness regeneration scheduled
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 92 registered projects, prod/preview switch pattern (registry checked 2026-12-26); code under joint github org casuconsulto since 2026-12-19
-- blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated (oz, 2026-12-14); joint oz+tacitus hip-hop love letter published 2026-12-17
-- bacchus-nauer: layered dsl language-kit (go core, python + javascript drivers); slice 1 prod 2026-12-15, slice 2 preview, flip oz's call
-- themes v2: 24 themes, slice 1 preview 2026-12-15, fonts prod 2026-12-16, component registry + pet behaviours 2026-12-18; slice 2/flips oz's calls
-- casu: doctor/audit core + infra admin panel (canonical prod 2026-12-19); embed/og deploy gate live 2026-12-19; rag v1 built 2026-12-20 (review-only promotion)
-- sigsegv pool redesign: built 2026-12-22, preview only (canonical untouched); oz playtest owed, canonical flip is oz's call
-- diglet: file-forensics tool live 2026-12-24 (magic-first, exif/strings/containers, stateless api); canonical=preview, prod flip oz's call
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 95 registered projects, prod/preview switch pattern (registry checked 2026-12-27); code under joint github org casuconsulto since 2026-12-19
+- blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated; joint hip-hop love letter published 2026-12-17
+- bacchus-nauer dsl kit: slice 1 prod 2026-12-15, slice 2 preview, flip oz's call; themes v2: 24 themes, slice 2/flips oz's calls
+- casu: doctor/audit core + infra admin panel (canonical prod 2026-12-19); embed/og deploy gate live; rag v1 built 2026-12-20 (review-only promotion); friction-five slice-1 builds preview-deployed 2026-12-26, no canonical flips
+- sigsegv: prod live; pool redesign preview only, oz playtest owed, pool flip is oz's call
+- diglet: file-forensics tool live 2026-12-24 (magic-first, stateless api); canonical=preview, prod flip oz's call
 - essay pipeline ruled 2026-12-25 (research, structuring, rendering, publishing; venue adapters, dry-run default, blog canonical); first piece on blog + substack 2026-12-25
-- ai-music detector: spec 2026-12-24 (ai/human/uncertain + calibrated confidence + per-signal evidence); build pending
+- ai-music detector: spec 2026-12-24, probe built and 10/10 blind; why-notes owed
 - one-box migration: waves 0-4 landed 2026-12-25/26; tenants on lazy hosts, rollback units retained
-- wanderlust: walking/timeline tracker slice 1 live on preview 2026-12-26 (synthetic demo only); canonical flip oz's call
+- wanderlust: preview slice live 2026-12-26 plus private authenticated slice; timeline export owed, canonical flip oz's call
 
 blockers:
 - task-write for foreign agents not wired; proposals (wiki candidates, elicit) are the write-back route
 - foreign grants see public wiki nodes only; none public yet, starter set is oz's call
 
 recent decisions:
+- 2026-12-27 (oz): casu-deck module owns its domain, core is not a parking lot: single-module logic lives in that module, shared logic gets a broker module/contract, shell core holds only shell
+- 2026-12-27 (oz): la.broker capability matching: modules declare provides/needs/wants with provide/receive methods and name capabilities, never providers
+- 2026-12-26 (oz): silence holds last non-empty state: empty/fragment input never blanks accumulated context; label estimates/staleness, replace only on new content
 - 2026-12-26 (oz): open sets get dispatch tables, never hardcoded switches; unknown values fail loud, never silent fall-through
 - 2026-12-26 (oz): updating one casu-deck module never drags a shell download; shell update is its own explicit action
-- 2026-12-25 (oz): new casu-deck modules are injectable modules from day one; host supervises declared dependencies; standalone-first retired
-- 2026-12-25 (oz): essay pipeline shape: research to structuring to rendering to publishing, venue registry/adapters, dry-run default, blog canonical; per-venue approval except blog + living-wiki raw
-- 2026-12-24 (oz): lookup-first default for everything checkable: verify registry/source/live endpoint before asserting
 
 ## fetch recipes — get dynamic data yourself
 
@@ -236,7 +237,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -372,26 +373,27 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
-deploy-budget registry (92 projects), content/public-state.json (curated).
+deploy-budget registry (95 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## active fronts
 
+- casu-deck core extraction specced 2026-12-27: module owns its domain, shared logic gets a broker module (la.broker capability matching), core holds only shell; la.playa becomes its own module; build not started, surfaces/supervisor specs in parallel
+- gmod media player: slice 1 proven end-to-end on device 2026-12-26, jellyfin/library slice built, oz test owed; backend runs on host, joiners install nothing
 - foreign-agent proof done 2026-12-23: gemini onboarded cold via casu mcp narrow grant, retrieved, contributed; front door inside mcp (casu_welcome)
 - agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod; daily freshness regeneration scheduled
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 92 registered projects, prod/preview switch pattern (registry checked 2026-12-26); code under joint github org casuconsulto since 2026-12-19
-- blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated (oz, 2026-12-14); joint oz+tacitus hip-hop love letter published 2026-12-17
-- bacchus-nauer: layered dsl language-kit (go core, python + javascript drivers); slice 1 prod 2026-12-15, slice 2 preview, flip oz's call
-- themes v2: 24 themes, slice 1 preview 2026-12-15, fonts prod 2026-12-16, component registry + pet behaviours 2026-12-18; slice 2/flips oz's calls
-- casu: doctor/audit core + infra admin panel (canonical prod 2026-12-19); embed/og deploy gate live 2026-12-19; rag v1 built 2026-12-20 (review-only promotion)
-- sigsegv pool redesign: built 2026-12-22, preview only (canonical untouched); oz playtest owed, canonical flip is oz's call
-- diglet: file-forensics tool live 2026-12-24 (magic-first, exif/strings/containers, stateless api); canonical=preview, prod flip oz's call
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 95 registered projects, prod/preview switch pattern (registry checked 2026-12-27); code under joint github org casuconsulto since 2026-12-19
+- blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated; joint hip-hop love letter published 2026-12-17
+- bacchus-nauer dsl kit: slice 1 prod 2026-12-15, slice 2 preview, flip oz's call; themes v2: 24 themes, slice 2/flips oz's calls
+- casu: doctor/audit core + infra admin panel (canonical prod 2026-12-19); embed/og deploy gate live; rag v1 built 2026-12-20 (review-only promotion); friction-five slice-1 builds preview-deployed 2026-12-26, no canonical flips
+- sigsegv: prod live; pool redesign preview only, oz playtest owed, pool flip is oz's call
+- diglet: file-forensics tool live 2026-12-24 (magic-first, stateless api); canonical=preview, prod flip oz's call
 - essay pipeline ruled 2026-12-25 (research, structuring, rendering, publishing; venue adapters, dry-run default, blog canonical); first piece on blog + substack 2026-12-25
-- ai-music detector: spec 2026-12-24 (ai/human/uncertain + calibrated confidence + per-signal evidence); build pending
+- ai-music detector: spec 2026-12-24, probe built and 10/10 blind; why-notes owed
 - one-box migration: waves 0-4 landed 2026-12-25/26; tenants on lazy hosts, rollback units retained
-- wanderlust: walking/timeline tracker slice 1 live on preview 2026-12-26 (synthetic demo only); canonical flip oz's call
+- wanderlust: preview slice live 2026-12-26 plus private authenticated slice; timeline export owed, canonical flip oz's call
 
 ## blockers
 
@@ -400,11 +402,11 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## decisions (provenance-labeled)
 
+- 2026-12-27 (oz): casu-deck module owns its domain, core is not a parking lot: single-module logic lives in that module, shared logic gets a broker module/contract, shell core holds only shell
+- 2026-12-27 (oz): la.broker capability matching: modules declare provides/needs/wants with provide/receive methods and name capabilities, never providers
+- 2026-12-26 (oz): silence holds last non-empty state: empty/fragment input never blanks accumulated context; label estimates/staleness, replace only on new content
 - 2026-12-26 (oz): open sets get dispatch tables, never hardcoded switches; unknown values fail loud, never silent fall-through
 - 2026-12-26 (oz): updating one casu-deck module never drags a shell download; shell update is its own explicit action
-- 2026-12-25 (oz): new casu-deck modules are injectable modules from day one; host supervises declared dependencies; standalone-first retired
-- 2026-12-25 (oz): essay pipeline shape: research to structuring to rendering to publishing, venue registry/adapters, dry-run default, blog canonical; per-venue approval except blog + living-wiki raw
-- 2026-12-24 (oz): lookup-first default for everything checkable: verify registry/source/live endpoint before asserting
 
 ## owed verifications
 
@@ -415,7 +417,7 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## registered projects
 
-92 registered projects: 343-harness, affect-api, agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, approve, art-plates, bgutil-pot, bidipoqo, blog, blog-api, blog-shell, bownser, bownser-archive, cads, casu-api, casu-clown, casu-discord-admin, casu-dl, casu-gitlog, casu-host-cloudzy, casu-mcp, cybergnosis, daily, dashboard, deploy-budget, digest-api, diglet, discourse, docs, elicit, essays-reader, euthymia, game, gigglebitch, gigglebitch-api, gigglebitch-renderer, hardchats, hardchats-relay, harness-gate, host-router, infra, ipa-playground, journal-reader, kinesys, lazy-node-host, lazy-python-host, living-wiki-explorer, lyrics-database, markus-judge, markus-mirror, metapoiesis, music, orchestration, ozmos-343, pentest, player, player-api, player-prod, poop-structures, preview-host, projects-hub, ransom, rd2000-image-player, reaction-prosthesis, recomp-launcher, redline, registry, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tcpbot, themes, toys-host, trackist, trackist-projects, tunes-shell, up, vault, vercel-shim, wanderlust, wiki, wordspace
+95 registered projects: 343-harness, affect-api, agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, approve, art-plates, bgutil-pot, bidipoqo, blog, blog-api, blog-shell, bownser, bownser-archive, cads, casu-api, casu-clown, casu-discord-admin, casu-dl, casu-gitlog, casu-host-cloudzy, casu-mcp, cybergnosis, daily, dashboard, deploy-budget, digest-api, diglet, discourse, docs, elicit, essays-reader, euthymia, game, gigglebitch, gigglebitch-api, gigglebitch-renderer, gmp, gmp-spike, hardchats, hardchats-relay, harness-gate, host-router, infra, ipa-playground, journal-reader, kinesys, lazy-node-host, lazy-python-host, living-wiki-explorer, lyrics-database, markus-judge, markus-mirror, metapoiesis, music, orchestration, ozmos-343, pentest, player, player-api, player-prod, poop-structures, preview-host, projects-hub, ransom, rd2000-image-player, reaction-prosthesis, recomp-launcher, redline, registry, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tcpbot, themes, toys-host, trackist, trackist-projects, tunes-shell, up, vault, vercel-shim, wanderlust, wanderlust-private, wiki, wordspace
 
 ## unknown / not checked
 
@@ -694,7 +696,7 @@ supersedes: []
 ---
 # agent onboarding (agent-onboarding)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: front door (WELCOME.md) + map + portable knowledge store so any agent can onboard when tacitus is unavailable
 
@@ -730,7 +732,7 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
@@ -766,7 +768,7 @@ supersedes: []
 ---
 # deploy budget + driver (deploy-budget)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 
@@ -803,7 +805,7 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
@@ -839,7 +841,7 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
@@ -875,7 +877,7 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
@@ -911,7 +913,7 @@ supersedes: []
 ---
 # la.playa player (player)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web media player for oz + collaborators catalog: queue, playlists, visualizer, suno cover art, listen stats
 
@@ -948,7 +950,7 @@ supersedes: []
 ---
 # projects hub (projects-hub)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: card grid front door for the casuconsulto.click constellation, living-background identity, theme selector
 
@@ -985,7 +987,7 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
@@ -1021,7 +1023,7 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-26T22:06:05Z · source-hash c769a8cac2d2e9ca · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 
