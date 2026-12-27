@@ -1,24 +1,40 @@
 {
  "active_fronts": [
+  "casu-deck core extraction specced 2026-12-27: module owns its domain, shared logic gets a broker module (la.broker capability matching), core holds only shell; la.playa becomes its own module; build not started, surfaces/supervisor specs in parallel",
+  "gmod media player: slice 1 proven end-to-end on device 2026-12-26, jellyfin/library slice built, oz test owed; backend runs on host, joiners install nothing",
   "foreign-agent proof done 2026-12-23: gemini onboarded cold via casu mcp narrow grant, retrieved, contributed; front door inside mcp (casu_welcome)",
   "agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod; daily freshness regeneration scheduled",
-  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 92 registered projects, prod/preview switch pattern (registry checked 2026-12-26); code under joint github org casuconsulto since 2026-12-19",
-  "blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated (oz, 2026-12-14); joint oz+tacitus hip-hop love letter published 2026-12-17",
-  "bacchus-nauer: layered dsl language-kit (go core, python + javascript drivers); slice 1 prod 2026-12-15, slice 2 preview, flip oz's call",
-  "themes v2: 24 themes, slice 1 preview 2026-12-15, fonts prod 2026-12-16, component registry + pet behaviours 2026-12-18; slice 2/flips oz's calls",
-  "casu: doctor/audit core + infra admin panel (canonical prod 2026-12-19); embed/og deploy gate live 2026-12-19; rag v1 built 2026-12-20 (review-only promotion)",
-  "sigsegv pool redesign: built 2026-12-22, preview only (canonical untouched); oz playtest owed, canonical flip is oz's call",
-  "diglet: file-forensics tool live 2026-12-24 (magic-first, exif/strings/containers, stateless api); canonical=preview, prod flip oz's call",
+  "casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 95 registered projects, prod/preview switch pattern (registry checked 2026-12-27); code under joint github org casuconsulto since 2026-12-19",
+  "blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated; joint hip-hop love letter published 2026-12-17",
+  "bacchus-nauer dsl kit: slice 1 prod 2026-12-15, slice 2 preview, flip oz's call; themes v2: 24 themes, slice 2/flips oz's calls",
+  "casu: doctor/audit core + infra admin panel (canonical prod 2026-12-19); embed/og deploy gate live; rag v1 built 2026-12-20 (review-only promotion); friction-five slice-1 builds preview-deployed 2026-12-26, no canonical flips",
+  "sigsegv: prod live; pool redesign preview only, oz playtest owed, pool flip is oz's call",
+  "diglet: file-forensics tool live 2026-12-24 (magic-first, stateless api); canonical=preview, prod flip oz's call",
   "essay pipeline ruled 2026-12-25 (research, structuring, rendering, publishing; venue adapters, dry-run default, blog canonical); first piece on blog + substack 2026-12-25",
-  "ai-music detector: spec 2026-12-24 (ai/human/uncertain + calibrated confidence + per-signal evidence); build pending",
+  "ai-music detector: spec 2026-12-24, probe built and 10/10 blind; why-notes owed",
   "one-box migration: waves 0-4 landed 2026-12-25/26; tenants on lazy hosts, rollback units retained",
-  "wanderlust: walking/timeline tracker slice 1 live on preview 2026-12-26 (synthetic demo only); canonical flip oz's call"
+  "wanderlust: preview slice live 2026-12-26 plus private authenticated slice; timeline export owed, canonical flip oz's call"
  ],
  "blockers": [
   "task-write for foreign agents not wired; proposals (wiki candidates, elicit) are the write-back route",
   "foreign grants see public wiki nodes only; none public yet, starter set is oz's call"
  ],
  "decisions": [
+  {
+   "by": "oz",
+   "date": "2026-12-27",
+   "decision": "casu-deck module owns its domain, core is not a parking lot: single-module logic lives in that module, shared logic gets a broker module/contract, shell core holds only shell"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-27",
+   "decision": "la.broker capability matching: modules declare provides/needs/wants with provide/receive methods and name capabilities, never providers"
+  },
+  {
+   "by": "oz",
+   "date": "2026-12-26",
+   "decision": "silence holds last non-empty state: empty/fragment input never blanks accumulated context; label estimates/staleness, replace only on new content"
+  },
   {
    "by": "oz",
    "date": "2026-12-26",
