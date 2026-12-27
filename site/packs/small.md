@@ -2,7 +2,7 @@
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-27T22:05:00Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-27T22:06:28Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
