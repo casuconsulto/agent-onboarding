@@ -47,3 +47,9 @@ vercel.json
 welcome.json
 ```
 
+## glossary
+
+| term | meaning |
+|---|---|
+| casuconsulto | the org that owns these projects (and its domain) |
+| oz | the maintainer |
