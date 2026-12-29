@@ -1,8 +1,8 @@
-<!-- small context pack; token estimate ~3941 -->
+<!-- small context pack; token estimate ~3961 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-27T22:06:28Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-29T22:03:45Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -39,7 +39,7 @@ https://docs.casuconsulto.click/ · wiki (the person running it)
 https://wiki.casuconsulto.click/ · blog https://blog.casuconsulto.click/
 · player https://tunes.casuconsulto.click/ · apis under
 https://api.casuconsulto.click/ · code https://github.com/casuconsulto
-(95 registered projects: 343-harness, affect-api, agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, approve, art-plates, bgutil-pot, bidipoqo, blog, blog-api, blog-shell, bownser, bownser-archive, cads, casu-api, casu-clown, casu-discord-admin, casu-dl, casu-gitlog, casu-host-cloudzy, casu-mcp, cybergnosis, daily, dashboard, deploy-budget, digest-api, diglet, discourse, docs, elicit, essays-reader, euthymia, game, gigglebitch, gigglebitch-api, gigglebitch-renderer, gmp, gmp-spike, hardchats, hardchats-relay, harness-gate, host-router, infra, ipa-playground, journal-reader, kinesys, lazy-node-host, lazy-python-host, living-wiki-explorer, lyrics-database, markus-judge, markus-mirror, metapoiesis, music, orchestration, ozmos-343, pentest, player, player-api, player-prod, poop-structures, preview-host, projects-hub, ransom, rd2000-image-player, reaction-prosthesis, recomp-launcher, redline, registry, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tcpbot, themes, toys-host, trackist, trackist-projects, tunes-shell, up, vault, vercel-shim, wanderlust, wanderlust-private, wiki, wordspace.)
+(101 registered projects: 343-harness, affect-api, agenda, agent-onboarding, ai-or-nah, aohell, aohell-shell, approve, art-plates, bgutil-pot, bidipoqo, blog, blog-api, blog-shell, bownser, bownser-archive, cads, casu-api, casu-clown, casu-discord-admin, casu-dl, casu-gitlog, casu-host-cloudzy, casu-mcp, cybergnosis, daily, dashboard, dashboard-grammar, delegate-fetch, deploy-budget, digest-api, diglet, discourse, docs, elicit, essays-reader, euthymia, game, gigglebitch, gigglebitch-api, gigglebitch-renderer, gmp, gmp-spike, go, hardchats, hardchats-relay, harness-gate, host-router, infra, ipa-playground, journal-reader, kinesys, lazy-node-host, lazy-python-host, living-wiki-explorer, lyrics-database, markus-judge, markus-mirror, metapoiesis, music, noctis-remix, orchestration, ozmos-343, paste, pentest, player, player-api, player-prod, poop-structures, preview-host, projects-hub, ransom, rd2000-image-player, reaction-prosthesis, recomp-launcher, redline, registry, retention-pond, retention-pond-page, rhymecrafter, rng, roland-rack, sigsegv, ssr-host, suno-explorer, tacitus, tasks, tcpbot, themes, toys-host, trackist, trackist-projects, tri-surface, tunes-shell, up, vault, vercel-shim, wanderlust, wanderlust-private, wiki, wordspace.)
 
 ## the map (summary; full: https://agent.casuconsulto.click/manifest.txt)
 
@@ -83,31 +83,32 @@ values never in this system. reachability is stated per entry;
 ## current state (full: https://agent.casuconsulto.click/state/current.md)
 
 active fronts:
-- casu-deck core extraction specced 2026-12-27: module owns its domain, shared logic gets a broker module (la.broker capability matching), core holds only shell; la.playa becomes its own module; build not started, surfaces/supervisor specs in parallel
-- gmod media player: slice 1 proven end-to-end on device 2026-12-26, jellyfin/library slice built, oz test owed; backend runs on host, joiners install nothing
+- casu-shell: go core + javascript extensions, slices 1-3 shipped 2026-12-29 and now the operator login shell; casu-first mechanism so consulting casu always happens, friction dogfood log live
+- casu: front gate + librarian (registry, kb, rag, doctor, conventions, tx); api-surface audit closed 2026-12-28 at 63 verbs; conventions registry 165 ratified entries
+- dashboard: grammar build rolled back 2026-12-29, canonical old dashboard live; grammar preview-only until visual+functional parity and oz eyeball signoff
+- delegate-fetch: javascript/bun platform dispatch core live 2026-12-28/29 (media/instagram adapter post-endpoints only, byte-identical proof); ec2 is command-and-control delegator, tailnet routing proven
+- casu-deck/la.playa: snapshot 550, supervisor + component pull verified 2026-12-28; la.pet 0.4.138 module-channel 2026-12-29, device eyeball owed
+- noctis remix: slice 2 preview iterating 2026-12-28/29 (browser-native rebuild, touch layer, diegetic crt/vhs panels); canonical flip oz's call
+- elicit: prod 2026-12-27; sealed material never enters the store
+- hardchats/bownser live; joins bug prod-flipped 2026-12-27, first natural quit/nick fanout proof owed
 - foreign-agent proof done 2026-12-23: gemini onboarded cold via casu mcp narrow grant, retrieved, contributed; front door inside mcp (casu_welcome)
 - agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod; daily freshness regeneration scheduled
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 95 registered projects, prod/preview switch pattern (registry checked 2026-12-27); code under joint github org casuconsulto since 2026-12-19
-- blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated; joint hip-hop love letter published 2026-12-17
-- bacchus-nauer dsl kit: slice 1 prod 2026-12-15, slice 2 preview, flip oz's call; themes v2: 24 themes, slice 2/flips oz's calls
-- casu: doctor/audit core + infra admin panel (canonical prod 2026-12-19); embed/og deploy gate live; rag v1 built 2026-12-20 (review-only promotion); friction-five slice-1 builds preview-deployed 2026-12-26, no canonical flips
-- sigsegv: prod live; pool redesign preview only, oz playtest owed, pool flip is oz's call
-- diglet: file-forensics tool live 2026-12-24 (magic-first, stateless api); canonical=preview, prod flip oz's call
-- essay pipeline ruled 2026-12-25 (research, structuring, rendering, publishing; venue adapters, dry-run default, blog canonical); first piece on blog + substack 2026-12-25
-- ai-music detector: spec 2026-12-24, probe built and 10/10 blind; why-notes owed
-- one-box migration: waves 0-4 landed 2026-12-25/26; tenants on lazy hosts, rollback units retained
-- wanderlust: preview slice live 2026-12-26 plus private authenticated slice; timeline export owed, canonical flip oz's call
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 101 registered projects, prod/preview switch pattern (committed registry checked 2026-12-29); code under joint github org casuconsulto since 2026-12-19
+- blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated
+- sigsegv: prod live; preview ahead of prod, oz playtest/flip owed
+- gmod media player: slice 1 proven end-to-end on device 2026-12-26, jellyfin loop works, retest owed
+- wanderlust: private slice live; timeline blocked on iphone export, canonical flip oz's call
 
 blockers:
 - task-write for foreign agents not wired; proposals (wiki candidates, elicit) are the write-back route
 - foreign grants see public wiki nodes only; none public yet, starter set is oz's call
 
 recent decisions:
-- 2026-12-27 (oz): casu-deck module owns its domain, core is not a parking lot: single-module logic lives in that module, shared logic gets a broker module/contract, shell core holds only shell
-- 2026-12-27 (oz): la.broker capability matching: modules declare provides/needs/wants with provide/receive methods and name capabilities, never providers
-- 2026-12-26 (oz): silence holds last non-empty state: empty/fragment input never blanks accumulated context; label estimates/staleness, replace only on new content
-- 2026-12-26 (oz): open sets get dispatch tables, never hardcoded switches; unknown values fail loud, never silent fall-through
-- 2026-12-26 (oz): updating one casu-deck module never drags a shell download; shell update is its own explicit action
+- 2026-12-29 (oz): dashboard grammar preview-only until visual+functional parity; canonical flips need oz eyeball signoff (grammar rolled back same day)
+- 2026-12-28 (oz): prod-direct default (supersedes preview-first): dev = prototype with no subdomain, promotion is oz's call, preview opt-in for public/risky surfaces
+- 2026-12-28 (oz): javascript-only runtime where possible; go only where a compiled binary's benefits are the point; nothing new in python unless oz directs or ecosystem forces it, justification stated
+- 2026-12-28 (oz): delegation inside an installed adapter's schema/caps needs no approval; installing or widening scope is oz's decision
+- 2026-12-28 (oz): casu is the generic cli for everything: anything exposed as an api or wired into a property also gets a casu verb, or a named exception
 
 ## fetch recipes — get dynamic data yourself
 

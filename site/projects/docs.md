@@ -12,7 +12,7 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-27T22:06:28Z · source-hash b39c511ac834bfa1 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-29T22:03:45Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
