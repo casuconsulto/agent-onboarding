@@ -1,8 +1,8 @@
-<!-- large context pack; token estimate ~12505; generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00 -->
+<!-- large context pack; token estimate ~12541; generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -84,19 +84,19 @@ values never in this system. reachability is stated per entry;
 
 active fronts:
 - casu-shell: go core + javascript extensions, slices 1-3 shipped 2026-12-29 and now the operator login shell; casu-first mechanism so consulting casu always happens, friction dogfood log live
-- casu: front gate + librarian (registry, kb, rag, doctor, conventions, tx); api-surface audit closed 2026-12-28 at 63 verbs; conventions registry 165 ratified entries
-- dashboard: grammar build rolled back 2026-12-29, canonical old dashboard live; grammar preview-only until visual+functional parity and oz eyeball signoff
-- delegate-fetch: javascript/bun platform dispatch core live 2026-12-28/29 (media/instagram adapter post-endpoints only, byte-identical proof); ec2 is command-and-control delegator, tailnet routing proven
+- casu: front gate + librarian (registry, kb, rag, doctor, conventions, tx); transcribe verb live 2026-12-30 (captions first, whisper fallback, transient media); polybius central logging consult wiring 2026-12-30
+- dashboard: grammar re-flipped canonical 2026-12-30 (oz ruling, after 2026-12-29 rollback); old dashboard preserved at /legacy, api/assets unchanged
+- delegate-fetch: javascript/bun dispatch core live 2026-12-28/29 (instagram adapter post-endpoints only); stream delivery with range-resume/ack proven 2026-12-30, release oz's call; ec2 delegator, tailnet routing proven
 - casu-deck/la.playa: snapshot 550, supervisor + component pull verified 2026-12-28; la.pet 0.4.138 module-channel 2026-12-29, device eyeball owed
 - noctis remix: slice 2 preview iterating 2026-12-28/29 (browser-native rebuild, touch layer, diegetic crt/vhs panels); canonical flip oz's call
 - elicit: prod 2026-12-27; sealed material never enters the store
 - hardchats/bownser live; joins bug prod-flipped 2026-12-27, first natural quit/nick fanout proof owed
 - foreign-agent proof done 2026-12-23: gemini onboarded cold via casu mcp narrow grant, retrieved, contributed; front door inside mcp (casu_welcome)
 - agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod; daily freshness regeneration scheduled
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 101 registered projects, prod/preview switch pattern (committed registry checked 2026-12-29); code under joint github org casuconsulto since 2026-12-19
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 102 registered projects, prod/preview switch pattern (committed registry checked 2026-12-30); code under joint github org casuconsulto since 2026-12-19
 - blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated
 - sigsegv: prod live; preview ahead of prod, oz playtest/flip owed
-- gmod media player: slice 1 proven end-to-end on device 2026-12-26, jellyfin loop works, retest owed
+- essay-builder: v1 built 2026-12-29 (yaml/json/lua loaders to one resolved ir, lint, provenance rider render); casu essay verb wired
 - wanderlust: private slice live; timeline blocked on iphone export, canonical flip oz's call
 
 blockers:
@@ -104,11 +104,11 @@ blockers:
 - foreign grants see public wiki nodes only; none public yet, starter set is oz's call
 
 recent decisions:
+- 2026-12-30 (oz): discussion-first default: discuss/refine an idea before building, even while builds run; oz says so when immediate build is wanted
+- 2026-12-30 (oz): dashboard grammar re-flipped canonical, old dashboard at /legacy (supersedes 2026-12-29 preview-only hold)
 - 2026-12-29 (oz): dashboard grammar preview-only until visual+functional parity; canonical flips need oz eyeball signoff (grammar rolled back same day)
 - 2026-12-28 (oz): prod-direct default (supersedes preview-first): dev = prototype with no subdomain, promotion is oz's call, preview opt-in for public/risky surfaces
 - 2026-12-28 (oz): javascript-only runtime where possible; go only where a compiled binary's benefits are the point; nothing new in python unless oz directs or ecosystem forces it, justification stated
-- 2026-12-28 (oz): delegation inside an installed adapter's schema/caps needs no approval; installing or widening scope is oz's decision
-- 2026-12-28 (oz): casu is the generic cli for everything: anything exposed as an api or wired into a property also gets a casu verb, or a named exception
 
 ## fetch recipes — get dynamic data yourself
 
@@ -238,7 +238,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -374,7 +374,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (102 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
@@ -382,19 +382,19 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 ## active fronts
 
 - casu-shell: go core + javascript extensions, slices 1-3 shipped 2026-12-29 and now the operator login shell; casu-first mechanism so consulting casu always happens, friction dogfood log live
-- casu: front gate + librarian (registry, kb, rag, doctor, conventions, tx); api-surface audit closed 2026-12-28 at 63 verbs; conventions registry 165 ratified entries
-- dashboard: grammar build rolled back 2026-12-29, canonical old dashboard live; grammar preview-only until visual+functional parity and oz eyeball signoff
-- delegate-fetch: javascript/bun platform dispatch core live 2026-12-28/29 (media/instagram adapter post-endpoints only, byte-identical proof); ec2 is command-and-control delegator, tailnet routing proven
+- casu: front gate + librarian (registry, kb, rag, doctor, conventions, tx); transcribe verb live 2026-12-30 (captions first, whisper fallback, transient media); polybius central logging consult wiring 2026-12-30
+- dashboard: grammar re-flipped canonical 2026-12-30 (oz ruling, after 2026-12-29 rollback); old dashboard preserved at /legacy, api/assets unchanged
+- delegate-fetch: javascript/bun dispatch core live 2026-12-28/29 (instagram adapter post-endpoints only); stream delivery with range-resume/ack proven 2026-12-30, release oz's call; ec2 delegator, tailnet routing proven
 - casu-deck/la.playa: snapshot 550, supervisor + component pull verified 2026-12-28; la.pet 0.4.138 module-channel 2026-12-29, device eyeball owed
 - noctis remix: slice 2 preview iterating 2026-12-28/29 (browser-native rebuild, touch layer, diegetic crt/vhs panels); canonical flip oz's call
 - elicit: prod 2026-12-27; sealed material never enters the store
 - hardchats/bownser live; joins bug prod-flipped 2026-12-27, first natural quit/nick fanout proof owed
 - foreign-agent proof done 2026-12-23: gemini onboarded cold via casu mcp narrow grant, retrieved, contributed; front door inside mcp (casu_welcome)
 - agent-onboarding baseline complete 2026-12-14: phases 0-4 + enforcement wiring live on prod; daily freshness regeneration scheduled
-- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 101 registered projects, prod/preview switch pattern (committed registry checked 2026-12-29); code under joint github org casuconsulto since 2026-12-19
+- casuconsulto.click constellation: hub, docs, wiki, blog, tunes, 102 registered projects, prod/preview switch pattern (committed registry checked 2026-12-30); code under joint github org casuconsulto since 2026-12-19
 - blog: live on prod (oz flipped 2026-12-14); tacitus dailies auto-publish, oz/joint posts draft-gated
 - sigsegv: prod live; preview ahead of prod, oz playtest/flip owed
-- gmod media player: slice 1 proven end-to-end on device 2026-12-26, jellyfin loop works, retest owed
+- essay-builder: v1 built 2026-12-29 (yaml/json/lua loaders to one resolved ir, lint, provenance rider render); casu essay verb wired
 - wanderlust: private slice live; timeline blocked on iphone export, canonical flip oz's call
 
 ## blockers
@@ -404,11 +404,11 @@ stale_after: 7d — if generated-at is older, treat as history, not state.
 
 ## decisions (provenance-labeled)
 
+- 2026-12-30 (oz): discussion-first default: discuss/refine an idea before building, even while builds run; oz says so when immediate build is wanted
+- 2026-12-30 (oz): dashboard grammar re-flipped canonical, old dashboard at /legacy (supersedes 2026-12-29 preview-only hold)
 - 2026-12-29 (oz): dashboard grammar preview-only until visual+functional parity; canonical flips need oz eyeball signoff (grammar rolled back same day)
 - 2026-12-28 (oz): prod-direct default (supersedes preview-first): dev = prototype with no subdomain, promotion is oz's call, preview opt-in for public/risky surfaces
 - 2026-12-28 (oz): javascript-only runtime where possible; go only where a compiled binary's benefits are the point; nothing new in python unless oz directs or ecosystem forces it, justification stated
-- 2026-12-28 (oz): delegation inside an installed adapter's schema/caps needs no approval; installing or widening scope is oz's decision
-- 2026-12-28 (oz): casu is the generic cli for everything: anything exposed as an api or wired into a property also gets a casu verb, or a named exception
 
 ## owed verifications
 
@@ -698,7 +698,7 @@ supersedes: []
 ---
 # agent onboarding (agent-onboarding)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: front door (WELCOME.md) + map + portable knowledge store so any agent can onboard when tacitus is unavailable
 
@@ -734,7 +734,7 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
@@ -770,7 +770,7 @@ supersedes: []
 ---
 # deploy budget + driver (deploy-budget)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 
@@ -807,7 +807,7 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
@@ -843,7 +843,7 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
@@ -879,7 +879,7 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
@@ -915,7 +915,7 @@ supersedes: []
 ---
 # la.playa player (player)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web media player for oz + collaborators catalog: queue, playlists, visualizer, suno cover art, listen stats
 
@@ -952,7 +952,7 @@ supersedes: []
 ---
 # projects hub (projects-hub)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: card grid front door for the casuconsulto.click constellation, living-background identity, theme selector
 
@@ -989,7 +989,7 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
@@ -1025,7 +1025,7 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-29T22:04:08Z · source-hash b0bdeaed40d9b233 · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 
