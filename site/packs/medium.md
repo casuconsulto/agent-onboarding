@@ -2,7 +2,7 @@
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -238,7 +238,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -374,7 +374,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (102 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.

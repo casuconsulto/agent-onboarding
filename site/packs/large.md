@@ -1,8 +1,8 @@
-<!-- large context pack; token estimate ~12541; generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00 -->
+<!-- large context pack; token estimate ~12541; generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00 -->
 
 # welcome — agent onboarding for casuconsulto.click
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 you are an ai agent oz has pointed at this system, possibly because
 tacitus (the usual operator agent) is unavailable. this file is the
@@ -238,7 +238,7 @@ proper nouns and names — including your replies to oz.
 ---
 
 agent onboarding manifest — public view
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 31 entries. non-public entries: name/tier/reachability only.
 
 ## hub — projects hub
@@ -374,7 +374,7 @@ kind: files  tier: operator  reachability: missing
 
 # current state — public snapshot
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 sources: manifest.json (phase 0 inventory, verified 2026-12-14T00:35:00-06:00),
 deploy-budget registry (102 projects), content/public-state.json (curated).
 stale_after: 7d — if generated-at is older, treat as history, not state.
@@ -698,7 +698,7 @@ supersedes: []
 ---
 # agent onboarding (agent-onboarding)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: front door (WELCOME.md) + map + portable knowledge store so any agent can onboard when tacitus is unavailable
 
@@ -734,7 +734,7 @@ supersedes: []
 ---
 # blog (blog)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: oz topic/archive posts plus tacitus-generated daily narrative summaries, draft-gated, honest authorship labels
 
@@ -770,7 +770,7 @@ supersedes: []
 ---
 # deploy budget + driver (deploy-budget)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: deployment driver + budget ledger + prod/preview switch state for every project; manifests only, token-observed = success
 
@@ -807,7 +807,7 @@ supersedes: []
 ---
 # docs + wiki (docs)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: docs = how the machine runs (operators manual); wiki = the person running it; one renderer, two faces
 
@@ -843,7 +843,7 @@ supersedes: []
 ---
 # gigglebitch (gigglebitch)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: image glitch art tool: effect stack, presets, ascii parity, email signup; api at api root
 
@@ -879,7 +879,7 @@ supersedes: []
 ---
 # hardchats (hardchats)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web irc client + bouncer for #tcpdirect: history archive, ansi viewer, /ai chaining, command popup
 
@@ -915,7 +915,7 @@ supersedes: []
 ---
 # la.playa player (player)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: web media player for oz + collaborators catalog: queue, playlists, visualizer, suno cover art, listen stats
 
@@ -952,7 +952,7 @@ supersedes: []
 ---
 # projects hub (projects-hub)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: card grid front door for the casuconsulto.click constellation, living-background identity, theme selector
 
@@ -989,7 +989,7 @@ supersedes: []
 ---
 # trackist (renoise-tracker)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: browser tracker daw: step view, themes/palettes, on-screen piano, nanoloop drag modes
 
@@ -1025,7 +1025,7 @@ supersedes: []
 ---
 # themes (themes)
 
-generated 2026-12-30T22:03:57Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
+generated 2026-12-30T22:04:26Z · source-hash 236e356800f32c1c · manifest verified 2026-12-14T00:35:00-06:00
 
 what: shared theme/palette/font system: 24 themes with animation slots, material textures, selector on every hub property
 
