@@ -439,8 +439,14 @@ the system owns its knowledge; agents are replaceable participants.</p>
     for pc in project_content:
         slug = pc["slug"]
         reg = registry.get(slug, {})
-        canon = reg.get("canonical_host")
-        prev = reg.get("preview_host")
+        # registry v2: hosts live on component environments;
+        # primary component = named after the project, else first
+        comps = reg.get("components") or []
+        comp = next((c for c in comps if c.get("name") == slug),
+                    comps[0] if comps else {})
+        envs = comp.get("environments") or {}
+        canon = (envs.get("prod") or {}).get("host")
+        prev = (envs.get("preview") or {}).get("host")
         specs = spec_links(specs_readme, slug)
         spec_md = "\n".join(f"- {d}: {t} — {link}" for d, t, link in specs) or \
             "- no spec indexed under this slug; check https://github.com/casuconsulto/specs"
